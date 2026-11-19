@@ -1,0 +1,20 @@
+{"t":1794634557155,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"stage.enter","side":true,"from":"define","to":"bug","bug":"B002","at":null,"place":"Define · 8 of 8 · Concept Lock","state":{"pipeline":"bug","current":null,"status":"idle","results":{},"resultsBy":{},"retries":{},"finished":[],"skipped":[],"blocked":null,"startedAt":null,"given":{"bug":"B002"}}}
+{"t":1794634557478,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"checkpoint","step":"pick","files":[".planning/BUGS.md"]}
+{"t":1794634557483,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"step.start","step":"pick","kind":"script","attempt":1}
+{"t":1794634557881,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"script.ran","step":"pick","exitCode":0,"stdout":"✔ fixing B002 · Concept lock gate ignores \"lock it\" · P1 — a feature doesn't work"}
+{"t":1794634557886,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"step.done","step":"pick","kind":"script","result":null,"ms":411}
+{"t":1794634557901,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"show","step":"pick","path":".bmuz/bug/say-start.md"}
+{"t":1794634561830,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"said","step":"pick","lines":["show:.bmuz/bug/say-start.md"],"missing":[],"checked":"transcript"}
+{"t":1794634561835,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"step.start","step":"reproduce","kind":"talk","attempt":1}
+{"t":1794634590288,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"retry","step":"reproduce","attempt":2,"why":"the result has no \"test\"; give it in step_done's result"}
+{"t":1794634596513,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"turn.ended-open","step":"reproduce"}
+{"t":1794634596517,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"nudge","step":"reproduce","n":1,"question":null}
+{"t":1794634603529,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"deviation","step":"reproduce","tool":"AskUserQuestion","agentId":null,"why":"BMUZ engine: step reproduce (talk) may use only Read, Glob, Grep, Write, Edit; AskUserQuestion is out of order"}
+{"t":1794634617250,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"retry","step":"reproduce","attempt":3,"why":"the result has no \"test\"; give it in step_done's result"}
+{"t":1794634624131,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"turn.ended-open","step":"reproduce"}
+{"t":1794634624139,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"nudge","step":"reproduce","n":1,"question":null}
+{"t":1794634627896,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"turn.ended-open","step":"reproduce"}
+{"t":1794634627901,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"nudge","step":"reproduce","n":2,"question":null}
+{"t":1794634630228,"session":"ad6aa0c1-cd61-447d-8c53-fcfc566b972f","ev":"blocked","step":"reproduce","why":"the result has no \"test\"; give it in step_done's result","rolledBack":[]}
+{"t":1794640639920,"session":"a2850975-67d4-43e2-b524-a1a7b1a07a5e","ev":"session","interactive":false,"canAsk":false,"auto":true,"fields":{"cwd":"C:\\Users\\Muzzy\\Documents\\dev\\.scratch\\sirius-live4","isInteractive":false}}
+{"t":1794640640353,"session":"a2850975-67d4-43e2-b524-a1a7b1a07a5e","ev":"side.stop","bug":"B002","step":"reproduce","reopened":true}

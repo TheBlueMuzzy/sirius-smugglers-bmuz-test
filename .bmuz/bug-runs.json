@@ -1,0 +1,11 @@
+[
+  {
+    "n": 1,
+    "bug": "B002",
+    "from": "define",
+    "status": "blocked",
+    "outcome": "stopped",
+    "record": ".bmuz/bug-runs/1-B002",
+    "at": 1794640643583
+  }
+]

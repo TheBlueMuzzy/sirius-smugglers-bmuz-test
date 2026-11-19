@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- /sketch starter (BMUZ). The planner's Sketches tab uses the title as the tab name and the description as its blurb. -->
+<title>S03: Barter choice</title>
+<meta name="description" content="A Planet card and the four Barter choices: Take, Return, Face down, Face up. Look for: do you find the one you want at once, or hunt for it? Do greyed-out or hidden choices confuse you? Next gives a new situation; the timer shows how long you took.">
+<style>
+  :root { --bg: #05070d; --panel: #0b1224f0; --line: #1e293b; --ink: #e2e8f0; --dim: #64748b; --accent: #a855f7; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: #cbd5e1;
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif; user-select: none; -webkit-user-select: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .bar { position: fixed; left: 0; right: 0; margin: 0 auto; max-width: 560px; box-sizing: border-box;
+    display: flex; gap: 8px; align-items: center; padding: 10px 16px; z-index: 2; }
+  #top { top: 0; padding-top: max(10px, env(safe-area-inset-top)); }
+  #bottom { bottom: 0; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  button { flex: 1; min-height: 40px; padding: 0 6px; border-radius: 12px; border: 1px solid var(--line);
+    background: #0b1224d9; color: var(--ink); font: 600 14px system-ui, sans-serif; touch-action: manipulation; cursor: pointer; }
+  button:active { background: var(--line); }
+  button.on { border-color: var(--accent); color: #e9d5ff; }
+  #bottom button { min-height: 56px; font-size: 20px; }
+  #fps { flex: 0 0 64px; font: 700 13px ui-monospace, monospace; color: #4ade80; }
+  /* Knobs: beside the view on a wide screen (Muzzy tunes on the PC), a bottom sheet on a phone. Never over the view. */
+  #panel { position: fixed; z-index: 3; display: none; box-sizing: border-box; background: var(--panel); overflow-y: auto; }
+  #panel.open { display: block; }
+  body.side #panel { top: 0; bottom: 0; right: 0; width: 300px; border-left: 1px solid var(--line); padding: max(16px, env(safe-area-inset-top)) 16px 16px; }
+  body.side .bar { right: 300px; }
+  body.sheet #panel { left: 0; right: 0; bottom: 0; max-height: 40vh; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+  body.sheet #bottom { bottom: var(--sheet, 0px); padding-bottom: 8px; }
+  #panel h4 { margin: 6px 0 2px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  #panel label { display: flex; align-items: center; gap: 10px; font-size: 13px; margin: 6px 0; }
+  #panel label span { flex: 0 0 84px; }
+  #panel input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+  /* the value box: type any number, even past the slider's ends (the slider then sits at its end, the box turns amber) */
+  #panel input.num { flex: 0 0 52px; width: 52px; box-sizing: border-box; padding: 3px 4px; text-align: right; font: 600 12px ui-monospace, monospace;
+    color: #94a3b8; background: #0b1224; border: 1px solid var(--line); border-radius: 6px; -moz-appearance: textfield; }
+  #panel input.num::-webkit-inner-spin-button, #panel input.num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  #panel input.num:focus { outline: none; border-color: var(--accent); color: var(--ink); }
+  #panel input.num.over { color: #fbbf24; border-color: #fbbf2480; }
+  #panel .help { margin: -4px 0 8px; font-size: 11px; line-height: 1.35; color: var(--dim); }
+  #presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+  #presets button, #bCopy { flex: 0 0 auto; min-height: 32px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
+  #presets .pw { display: inline-flex; }
+  #presets .pw button { border-radius: 10px 0 0 10px; }
+  #presets .pw i { display: flex; align-items: center; padding: 0 8px; border: 1px solid var(--line); border-left: 0;
+    border-radius: 0 10px 10px 0; color: var(--dim); font-style: normal; cursor: pointer; }
+  #presets .pw i:hover { color: #fca5a5; }
+  #presets .add { border-style: dashed; color: #94a3b8; }
+  #bCopy { display: block; margin-top: 10px; width: 100%; }
+  /* the barter mock */
+  #stage { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+  #stage > * { position: absolute; box-sizing: border-box; }
+  .status { text-align: center; font-size: 14px; line-height: 1.3; color: #94a3b8; }
+  .status b { color: var(--ink); font-size: 16px; }
+  .status .warn { color: #fbbf24; }
+  .status .good { color: #4ade80; }
+  .planet { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #3b4a7a, #141b38 70%); box-shadow: 0 0 40px #4f46e540; }
+  .card { position: relative; box-sizing: border-box; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: 6px; font-weight: 700; color: var(--ink); box-shadow: 0 6px 18px #0008; animation: pop .25s ease-out; }
+  .card small { display: block; font-weight: 600; opacity: .75; margin-top: 4px; }
+  .card.back { background: repeating-linear-gradient(45deg, #2e1065 0 8px, #3b0764 8px 16px); border: 2px solid #a855f7; }
+  .card.back span { font-size: 2em; color: #e9d5ff; }
+  .card.contract { background: linear-gradient(#78350f, #451a03); border: 2px solid #fbbf24; color: #fde68a; }
+  .card.empty { border: 2px dashed #475569; color: var(--dim); box-shadow: none; font-weight: 600; }
+  .dots { display: flex; gap: 4px; margin-top: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; }
+  .tag { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; padding: 2px 8px;
+    border-radius: 8px; background: #0b1224; border: 1px solid var(--line); color: #e2e8f0; }
+  @keyframes pop { from { transform: scale(.85); opacity: .3; } to { transform: none; opacity: 1; } }
+  #stage button.opt { flex: none; min-height: 0; pointer-events: auto; display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 0 8px; border-radius: 12px; border: 2px solid #475569; background: #111a33; color: var(--ink); font-size: 15px; line-height: 1.1; }
+  #stage button.opt.round { border-radius: 50%; }
+  #stage button.opt.stack { flex-direction: column; gap: 2px; font-size: 12px; }
+  #stage button.opt svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #stage button.opt.on { border-color: var(--accent); background: #3b0764; }
+  #stage button.opt.off { opacity: .35; border-style: dashed; }
+  #stage .menu { pointer-events: auto; background: #0b1224f5; border: 1px solid #334155; border-radius: 14px; padding: 6px;
+    display: flex; flex-direction: column; gap: 6px; box-shadow: 0 8px 24px #000a; }
+  #stage .menu button.opt { position: static; justify-content: flex-start; text-align: left; min-height: 46px; }
+  #stage .menu button.opt.iconly { justify-content: center; }
+  #stage .menu button.opt em { display: block; font-style: normal; font-size: 11px; font-weight: 500; color: #94a3b8; }
+  .hand-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-align: center; }
+  .hcard { pointer-events: auto; border-radius: 8px; background: #111a33; border: 2px solid #334155; color: var(--ink);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 6px; font-weight: 700; text-align: center; cursor: default; }
+  .hcard i { display: block; height: 30%; border-radius: 4px; margin-bottom: auto; }
+  .hcard.pick { border-color: var(--accent); box-shadow: 0 0 0 3px #a855f760; cursor: pointer; animation: glow 1s ease-in-out infinite alternate; }
+  @keyframes glow { to { box-shadow: 0 0 0 6px #a855f730; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="stage"></div>
+<div class="bar" id="top">
+  <div id="fps">-- fps</div>
+  <button id="bReset">Reset</button><button id="bKnobs">Knobs</button>
+</div>
+<div id="panel"></div>
+<div class="bar" id="bottom">
+  <button id="bNext">Next</button>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+// ===== Tweakable values (the sketch's "content/*.json"). Every knob lives here. =====
+const GOO = {
+  layout: 0,        // 0 = row, 1 = radial, 2 = card menu
+  onlyAllowed: 0,   // 0 = show all four (greyed when not allowed), 1 = only the allowed ones
+  labels: 2,        // 0 = words, 1 = icons, 2 = both
+  cardSize: 120,    // Planet card width in px (shrinks to fit)
+};
+// [name, min, max, step] rows; a one-item row is a group heading. 5–8 sliders max.
+const KNOBS = [['Choices'], ['layout', 0, 2, 1], ['onlyAllowed', 0, 1, 1], ['labels', 0, 2, 1],
+  ['Look'], ['cardSize', 60, 220, 5]];
+// One line per knob: what it does IN THIS SKETCH, and when you'd notice it. A knob Muzzy can't see working gets fixed or cut.
+const KNOB_HELP = {
+  layout: '0 = a row under the card · 1 = around the card · 2 = a menu beside the card.',
+  onlyAllowed: '0 = all four show, the ones you can\'t use now are greyed · 1 = only the ones you can use.',
+  labels: '0 = words · 1 = icons · 2 = both.',
+  cardSize: 'How wide the Planet card is, in pixels. It shrinks to fit a small screen.',
+};
+
+// ===== The sketch itself: one Planet card, the four Barter choices, your hand =====
+const canvas = $('c'), ctx = canvas.getContext('2d'), stage = $('stage');
+let dpr = 1, viewW = 0, viewH = 0;
+const OPTS = {
+  take: { word: 'Take', hint: 'Into your hand', icon: '<path d="M12 3v11M7 9l5 5 5-5M4 20h16"/>' },
+  ret:  { word: 'Return', hint: 'Contract back, face up', icon: '<path d="M12 20V9M7 14l5-5 5 5M4 4h16"/>' },
+  down: { word: 'Face down', hint: 'Hide a card here', icon: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8l6 8M15 8l-6 8"/>' },
+  up:   { word: 'Face up', hint: 'Show a card, use it', icon: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L12 14.2l-2.5 1.4.6-2.8L8 10.9l2.8-.3z"/>' },
+};
+const ORDER = ['take', 'ret', 'down', 'up'];
+const COLORS = { 'Framed': '#ef4444', 'Inside Man': '#3b82f6', 'Stowaway': '#22c55e', 'Shady Dealings': '#eab308', 'High Alert': '#a855f7',
+  'Blackmail': '#ef4444', 'Chartered Ship': '#22c55e', 'Call In A Favor': '#3b82f6', 'Stolen Stash': '#eab308' };
+// Each situation: what lies on the Planet, your hand, and why a choice can't be used here (no reason = allowed).
+const SCENES = [
+  { name: 'A card on the Planet', planet: { kind: 'back', card: 'Shady Dealings' }, hand: ['Framed', 'Inside Man', 'Stowaway'],
+    why: { ret: 'Only a Contract you can\'t fill goes back.' } },
+  { name: 'You took a Contract you can\'t fill', planet: { kind: 'contract' }, hand: ['Framed', 'High Alert', 'Blackmail'],
+    why: { take: 'You don\'t have its 3 symbols.', down: 'Put the Contract back first.', up: 'Put the Contract back first.' } },
+  { name: 'An empty Planet', planet: null, hand: ['Chartered Ship', 'Call In A Favor', 'Inside Man'],
+    why: { take: 'Nothing here to take.', ret: 'No Contract to put back.' } },
+  { name: 'Your hand is empty', planet: { kind: 'back', card: 'Stolen Stash' }, hand: [],
+    why: { ret: 'Only a Contract you can\'t fill goes back.', down: 'No card in your hand.', up: 'No card in your hand.' } },
+];
+const S = { i: 0, planet: null, hand: [], mode: 'choose', chosen: null, t0: 0, found: 0, wrong: 0, msg: '', warn: '', times: [] };
+function loadScene() {
+  const sc = SCENES[S.i];
+  Object.assign(S, { planet: sc.planet && { ...sc.planet }, hand: sc.hand.slice(), mode: 'choose', chosen: null,
+    t0: performance.now(), found: 0, wrong: 0, msg: '', warn: '' });
+}
+function reset() { loadScene(); render(); }
+function next() { S.i = (S.i + 1) % SCENES.length; reset(); }
+const allowed = id => !(id in SCENES[S.i].why);
+const secs = ms => (ms / 1000).toFixed(1) + ' s';
+function choose(id) {
+  if (S.mode === 'done') return;
+  if (!allowed(id)) { S.wrong++; S.warn = 'Can\'t now: ' + SCENES[S.i].why[id]; render(); return; }
+  S.warn = '';
+  if (!S.found) { S.found = performance.now() - S.t0; S.times.push(S.found); }
+  if (id === 'take') { S.hand.push(S.planet.card || 'Contract'); S.planet = null; finish('Took it into your hand.'); }
+  else if (id === 'ret') { S.planet.kind = 'contractUp'; finish('Put the Contract back, face up.'); }
+  else { S.mode = 'pick'; S.chosen = id; render(); }
+}
+function pickHand(n) {
+  if (S.mode !== 'pick') return;
+  const card = S.hand.splice(n, 1)[0];
+  S.planet = { kind: S.chosen === 'down' ? 'back' : 'up', card };
+  finish(S.chosen === 'down' ? 'Hid ' + card + ' face down.' : 'Played ' + card + ' face up: its ability goes off.');
+}
+function finish(msg) { S.mode = 'done'; S.msg = msg; render(); }
+
+function knob(k, lo, hi) { return Math.min(hi, Math.max(lo, Math.round(GOO[k]))); }
+function cardHTML(p, w, h) {
+  const fs = Math.max(11, w * 0.13);
+  if (!p) return `<div class="card empty" style="width:${w}px;height:${h}px;font-size:${fs}px">Empty</div>`;
+  if (p.kind === 'back') return `<div class="card back" style="width:${w}px;height:${h}px;font-size:${fs}px"><span>?</span></div>`;
+  if (p.kind === 'contract' || p.kind === 'contractUp') return `<div class="card contract" style="width:${w}px;height:${h}px;font-size:${fs}px">`
+    + (p.kind === 'contractUp' ? '<div class="tag">Face up</div>' : '') + 'Contract<div class="dots"><i style="background:#ef4444"></i><i style="background:#3b82f6"></i><i style="background:#eab308"></i></div><small>needs 3</small></div>';
+  return `<div class="card" style="width:${w}px;height:${h}px;font-size:${fs}px;background:#111a33;border:2px solid ${COLORS[p.card] || '#64748b'}"><div class="tag">Face up</div>${p.card}<small>ability used</small></div>`;
+}
+function optHTML(id, style, cls, labels, inMenu) {
+  const o = OPTS[id], icon = `<svg viewBox="0 0 24 24">${o.icon}</svg>`;
+  const words = inMenu && labels !== 1 ? `<span>${o.word}<em>${o.hint}</em></span>` : `<span>${o.word}</span>`;
+  const inner = labels === 0 ? words : labels === 1 ? icon : icon + words;
+  const state = (allowed(id) ? '' : ' off') + (S.chosen === id ? ' on' : '');
+  return `<button class="opt ${cls}${state}" data-o="${id}" style="${style}" title="${o.word}: ${o.hint}" aria-label="${o.word}">${inner}</button>`;
+}
+function render() {
+  const lay = knob('layout', 0, 2), only = knob('onlyAllowed', 0, 1), labels = knob('labels', 0, 2);
+  const W = playW(), M = 12;
+  const top = $('top').getBoundingClientRect().bottom, bot = $('bottom').getBoundingClientRect().top;
+  const ids = ORDER.filter(id => !only || allowed(id)), showOpts = S.mode !== 'done';
+  let html = '';
+  // status lines
+  const sc = SCENES[S.i];
+  let line2 = S.mode === 'choose' ? 'Barter: pick what to do with this Planet.'
+    : S.mode === 'pick' ? 'Now tap a card in your hand.'
+    : `<span class="good">${S.msg}</span>`;
+  if (S.warn) line2 = `<span class="warn">${S.warn}</span>`;
+  let line3 = S.found ? `Found it in ${secs(S.found)} · wrong taps: ${S.wrong}` : '&nbsp;';
+  if (S.mode === 'done') line3 += ' · tap Next';
+  if (S.times.length > 1) line3 += ` · average ${secs(S.times.reduce((a, b) => a + b, 0) / S.times.length)}`;
+  html += `<div class="status" style="left:${M}px;width:${W - 2 * M}px;top:${top + 4}px"><b>${S.i + 1}/${SCENES.length} · ${sc.name}</b><br>${line2}<br>${line3}</div>`;
+  const areaTop = top + 78;
+  // hand along the bottom
+  const hn = Math.max(3, S.hand.length);
+  let hw = Math.min(100, (W - 2 * M - (hn - 1) * 10) / hn), hh = hw * 1.4;
+  const maxHH = (bot - areaTop) * 0.24; if (hh > maxHH) { hh = maxHH; hw = hh / 1.4; }
+  const handTop = bot - M - hh;
+  html += `<div class="hand-label" style="left:0;width:${W}px;top:${handTop - 18}px">Your hand${S.hand.length ? '' : ': empty'}</div>`;
+  const hx0 = W / 2 - (S.hand.length * hw + (S.hand.length - 1) * 10) / 2;
+  S.hand.forEach((c, n) => {
+    html += `<div class="hcard${S.mode === 'pick' ? ' pick' : ''}" data-h="${n}" style="left:${hx0 + n * (hw + 10)}px;top:${handTop}px;width:${hw}px;height:${hh}px;font-size:${Math.max(10, hw * 0.12)}px"><i style="background:${COLORS[c] || '#fbbf24'}"></i>${c}</div>`;
+  });
+  // board area: fit the card and its choices
+  const availH = handTop - 30 - areaTop, availW = W - 2 * M;
+  const bh = labels === 2 ? 58 : 48;                                  // row button height
+  const bw = labels === 1 ? 56 : labels === 0 ? 104 : 112;            // radial button width
+  const rd = labels === 1 ? 56 : 64;                                  // radial button height
+  const mw = labels === 1 ? 64 : 200, mh = ids.length * 52 + 6;       // menu size
+  let w = Math.max(40, GOO.cardSize), h, need, rowCols = ids.length, menuSide = true;
+  for (let t = 0; t < 12; t++) {
+    h = w * 1.4;
+    if (lay === 0) {
+      rowCols = ids.length;
+      if ((availW - (rowCols - 1) * 8) / rowCols < (labels === 1 ? 52 : 76)) rowCols = Math.ceil(ids.length / 2);
+      const rows = Math.ceil(ids.length / rowCols);
+      need = [w, h + 16 + rows * bh + (rows - 1) * 8];
+    } else if (lay === 1) need = [w + 2 * (14 + bw), Math.max(h, 2 * rd + 16)];
+    else {
+      menuSide = w + 14 + mw <= availW;
+      need = menuSide ? [w + 14 + mw, Math.max(h, mh)] : [Math.max(w, mw), h + 14 + mh];
+    }
+    if (need[0] <= availW && need[1] <= availH) break;
+    w *= 0.9;
+  }
+  const cx = lay === 2 && menuSide ? W / 2 - (14 + mw) / 2 : W / 2;
+  const blockTop = areaTop + Math.max(0, (availH - need[1]) / 2);
+  const cy = lay === 1 || (lay === 2 && menuSide) ? blockTop + need[1] / 2 : blockTop + h / 2;
+  const pr = h / 2 + 8;
+  html += `<div class="planet" style="left:${cx - pr}px;top:${cy - pr}px;width:${2 * pr}px;height:${2 * pr}px"></div>`;
+  html += `<div style="left:${cx - w / 2}px;top:${cy - h / 2}px">${cardHTML(S.planet, w, h)}</div>`;
+  if (showOpts && lay === 0) {
+    const rows = Math.ceil(ids.length / rowCols);
+    const cw = Math.min(labels === 1 ? 64 : 124, (availW - (rowCols - 1) * 8) / rowCols);
+    ids.forEach((id, n) => {
+      const r = Math.floor(n / rowCols), c = n % rowCols, inRow = Math.min(rowCols, ids.length - r * rowCols);
+      const x = W / 2 - (inRow * cw + (inRow - 1) * 8) / 2 + c * (cw + 8), y = cy + h / 2 + 16 + r * (bh + 8);
+      html += optHTML(id, `left:${x}px;top:${y}px;width:${cw}px;height:${bh}px`, labels === 2 ? 'stack' : '', labels, false);
+    });
+  } else if (showOpts && lay === 1) {
+    // fixed spots so each choice is always in the same place: Take / Return on the left, Face down / Face up on the right
+    const spot = { take: [-1, -1], ret: [-1, 1], down: [1, -1], up: [1, 1] };
+    const dx = w / 2 + 14 + bw / 2, dy = Math.max(rd / 2 + 6, Math.min(h / 2 - rd / 2, h * 0.3));
+    ids.forEach(id => {
+      const [sx, sy] = spot[id], x = cx + sx * dx - bw / 2, y = cy + sy * dy - rd / 2;
+      html += optHTML(id, `left:${x}px;top:${y}px;width:${bw}px;height:${rd}px`, (labels === 1 ? 'round' : '') + (labels === 2 ? ' stack' : ''), labels, false);
+    });
+  } else if (showOpts && lay === 2) {
+    const x = menuSide ? cx + w / 2 + 14 : W / 2 - mw / 2, y = menuSide ? cy - mh / 2 : cy + h / 2 + 14;
+    html += `<div class="menu" style="left:${x}px;top:${y}px;width:${mw}px">`
+      + ids.map(id => optHTML(id, '', labels === 1 ? 'iconly' : '', labels, true)).join('') + '</div>';
+  }
+  stage.innerHTML = html;
+}
+stage.addEventListener('click', e => {
+  const o = e.target.closest('[data-o]'), h = e.target.closest('[data-h]');
+  if (o) choose(o.dataset.o); else if (h) pickHand(+h.dataset.h);
+});
+
+// starry backdrop on the canvas
+const STARS = Array.from({ length: 140 }, () => [Math.random(), Math.random(), Math.random() * 1.4 + 0.3, Math.random() * 6]);
+let tNow = 0, sig = '';
+function update(dt) { tNow += dt; }
+function draw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#05070d'; ctx.fillRect(0, 0, innerWidth, innerHeight);
+  for (const [x, y, r, p] of STARS) {
+    ctx.globalAlpha = 0.35 + 0.3 * Math.sin(tNow * 1.5 + p); ctx.fillStyle = '#cbd5e1';
+    ctx.beginPath(); ctx.arc(x * viewW, y * viewH, r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // knobs changed (slider or typed box) -> redraw the mock
+  const s = JSON.stringify(readKnobs()) + innerWidth + 'x' + innerHeight + $('bottom').getBoundingClientRect().top;
+  if (s !== sig) { sig = s; render(); }
+}
+function layout() {
+  dockKnobs();
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr);
+  viewW = playW(); viewH = innerHeight; // the view lives left of the docked knobs, at full size
+  render();
+}
+$('bReset').onclick = reset; $('bNext').onclick = next;
+loadScene(); // the kit's layout() below draws it
+
+// ===== Sketch kit (keep as is): docked knobs, presets, copy values, help lines, fps =====
+const SIDE = 300;
+function dockKnobs() {
+  const p = $('panel'), open = p.classList.contains('open'), wide = innerWidth >= 700;
+  document.body.classList.toggle('side', open && wide);
+  document.body.classList.toggle('sheet', open && !wide);
+  document.body.style.setProperty('--sheet', open && !wide ? p.offsetHeight + 'px' : '0px');
+}
+function playW() { return document.body.classList.contains('side') ? innerWidth - SIDE : innerWidth; }
+$('panel').innerHTML = '<div id="presets"></div>' + KNOBS.map(([k, lo, hi, st]) => lo === undefined ? `<h4>${k}</h4>` :
+  `<label><span>${k}</span><input type="range" id="k_${k}" min="${lo}" max="${hi}" step="${st}" value="${GOO[k]}"><input class="num" type="number" inputmode="decimal" id="v_${k}" step="${st}" value="${GOO[k]}" title="Type any value, even past the slider's ends"></label>`
+  + (KNOB_HELP[k] ? `<div class="help">${KNOB_HELP[k]}</div>` : '')).join('')
+  + '<button id="bCopy">Copy values for Claude</button>';
+// show a value in both the slider (pinned at its end when past it) and the box (amber when past the slider's ends)
+function showKnob(k) {
+  const row = KNOBS.find(r => r[0] === k), v = GOO[k], box = $('v_' + k);
+  $('k_' + k).value = v; if (document.activeElement !== box) box.value = v;
+  box.classList.toggle('over', v < row[1] || v > row[2]);
+}
+// typing in the box updates the sketch live; Enter or leaving the box applies, Escape puts back what was there
+for (const [k, lo] of KNOBS) if (lo !== undefined) {
+  const box = $('v_' + k); let before = GOO[k];
+  $('k_' + k).oninput = e => { GOO[k] = +e.target.value; showKnob(k); };
+  box.onfocus = () => { before = GOO[k]; };
+  box.oninput = () => { const v = parseFloat(box.value); if (Number.isFinite(v)) { GOO[k] = v; showKnob(k); } };
+  box.onkeydown = e => {
+    if (e.key === 'Enter') box.blur();
+    if (e.key === 'Escape') { GOO[k] = before; box.value = before; showKnob(k); box.blur(); }
+  };
+  box.onblur = () => { box.value = GOO[k]; showKnob(k); };
+}
+$('bKnobs').onclick = () => {
+  $('panel').classList.toggle('open'); $('bKnobs').classList.toggle('on'); layout();
+  try { localStorage.setItem('sketch-knobs-open', $('panel').classList.contains('open') ? '1' : '0'); } catch (e) {}
+};
+// Presets: + Preset saves the current knobs (up to 3); tap one to load it; × deletes. Stored in this browser only.
+const PKEY = 'sketch-presets:' + location.pathname.split('/').pop();
+function readKnobs() { const v = {}; for (const [k, lo] of KNOBS) if (lo !== undefined) v[k] = GOO[k]; return v; }
+function setKnobs(v) { for (const [k, lo] of KNOBS) if (lo !== undefined && k in v) { GOO[k] = v[k]; showKnob(k); } }
+const DEFAULTS = readKnobs();
+let presets = [], activePreset = 'd';
+try { presets = JSON.parse(localStorage.getItem(PKEY)) || []; } catch (e) {}
+function savePresets() { try { localStorage.setItem(PKEY, JSON.stringify(presets)); } catch (e) {} }
+function drawPresets() {
+  $('presets').innerHTML = `<button data-i="d" class="${activePreset === 'd' ? 'on' : ''}">Default</button>`
+    + presets.map((p, i) => `<span class="pw"><button data-i="${i}" class="${activePreset === i ? 'on' : ''}">${p.name}</button><i data-x="${i}" title="Delete">&times;</i></span>`).join('')
+    + (presets.length < 3 ? '<button data-i="+" class="add">+ Preset</button>' : '');
+}
+$('presets').onclick = e => {
+  const x = e.target.dataset.x, i = e.target.dataset.i;
+  if (x !== undefined) { presets.splice(+x, 1); activePreset = null; savePresets(); }
+  else if (i === 'd') { setKnobs(DEFAULTS); activePreset = 'd'; }
+  else if (i === '+') {
+    let n = 1; while (presets.some(p => p.name === 'Preset ' + n)) n++;
+    presets.push({ name: 'Preset ' + n, values: readKnobs() }); activePreset = presets.length - 1; savePresets();
+  }
+  else if (i !== undefined) { setKnobs(presets[+i].values); activePreset = +i; }
+  drawPresets();
+};
+drawPresets();
+$('bCopy').onclick = () => {
+  const text = document.title + String.fromCharCode(10) + JSON.stringify({ now: readKnobs(), presets }, null, 1);
+  const done = ok => { $('bCopy').textContent = ok ? 'Copied! Paste it in the chat' : 'Copy blocked: open full screen and try again';
+    setTimeout(() => $('bCopy').textContent = 'Copy values for Claude', 2500); };
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => done(true), () => done(false));
+};
+try { if (innerWidth >= 700 && localStorage.getItem('sketch-knobs-open') !== '0') { $('panel').classList.add('open'); $('bKnobs').classList.add('on'); } } catch (e) {}
+addEventListener('resize', layout);
+layout();
+// fixed-step loop + fps (one-second average)
+let last = performance.now(), acc = 0, frames = 0, fpsT = 0;
+const STEP = 1 / 120;
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
+  draw();
+  frames++; fpsT += dt; if (fpsT >= 1) { $('fps').textContent = Math.round(frames / fpsT) + ' fps'; frames = 0; fpsT = 0; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.sketch = { GOO, readKnobs, setKnobs }; // for Playwright checks
+</script>
+</body>
+</html>

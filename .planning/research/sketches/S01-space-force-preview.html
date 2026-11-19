@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- /sketch starter (BMUZ). The planner's Sketches tab uses the title as the tab name and the description as its blurb. -->
+<title>S01: Space Force preview</title>
+<meta name="description" content="Pick a move, and before you tap Go, say where the Space Force will land and whose Evidence it grabs, without counting Planets. Try ghost, arrow and highlight. Watch the rival's move too.">
+<style>
+  :root { --bg: #05070d; --panel: #0b1224f0; --line: #1e293b; --ink: #e2e8f0; --dim: #64748b; --accent: #a855f7; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: #cbd5e1;
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif; user-select: none; -webkit-user-select: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .bar { position: fixed; left: 0; right: 0; margin: 0 auto; max-width: 560px; box-sizing: border-box;
+    display: flex; gap: 8px; align-items: center; padding: 10px 16px; z-index: 2; }
+  #top { top: 0; padding-top: max(10px, env(safe-area-inset-top)); }
+  #bottom { bottom: 0; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  button { flex: 1; min-height: 40px; padding: 0 6px; border-radius: 12px; border: 1px solid var(--line);
+    background: #0b1224d9; color: var(--ink); font: 600 14px system-ui, sans-serif; touch-action: manipulation; cursor: pointer; }
+  button:active { background: var(--line); }
+  button.on { border-color: var(--accent); color: #e9d5ff; }
+  #bottom button { min-height: 56px; font-size: 20px; }
+  #fps { flex: 0 0 64px; font: 700 13px ui-monospace, monospace; color: #4ade80; }
+  /* Knobs: beside the view on a wide screen (Muzzy tunes on the PC), a bottom sheet on a phone. Never over the view. */
+  #panel { position: fixed; z-index: 3; display: none; box-sizing: border-box; background: var(--panel); overflow-y: auto; }
+  #panel.open { display: block; }
+  body.side #panel { top: 0; bottom: 0; right: 0; width: 300px; border-left: 1px solid var(--line); padding: max(16px, env(safe-area-inset-top)) 16px 16px; }
+  body.side .bar { right: 300px; }
+  body.sheet #panel { left: 0; right: 0; bottom: 0; max-height: 40vh; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+  body.sheet #bottom { bottom: var(--sheet, 0px); padding-bottom: 8px; }
+  #panel h4 { margin: 6px 0 2px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  #panel label { display: flex; align-items: center; gap: 10px; font-size: 13px; margin: 6px 0; }
+  #panel label span { flex: 0 0 84px; }
+  #panel input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+  /* the value box: type any number, even past the slider's ends (the slider then sits at its end, the box turns amber) */
+  #panel input.num { flex: 0 0 52px; width: 52px; box-sizing: border-box; padding: 3px 4px; text-align: right; font: 600 12px ui-monospace, monospace;
+    color: #94a3b8; background: #0b1224; border: 1px solid var(--line); border-radius: 6px; -moz-appearance: textfield; }
+  #panel input.num::-webkit-inner-spin-button, #panel input.num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  #panel input.num:focus { outline: none; border-color: var(--accent); color: var(--ink); }
+  #panel input.num.over { color: #fbbf24; border-color: #fbbf2480; }
+  #panel .help { margin: -4px 0 8px; font-size: 11px; line-height: 1.35; color: var(--dim); }
+  #presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+  #presets button, #bCopy { flex: 0 0 auto; min-height: 32px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
+  #presets .pw { display: inline-flex; }
+  #presets .pw button { border-radius: 10px 0 0 10px; }
+  #presets .pw i { display: flex; align-items: center; padding: 0 8px; border: 1px solid var(--line); border-left: 0;
+    border-radius: 0 10px 10px 0; color: var(--dim); font-style: normal; cursor: pointer; }
+  #presets .pw i:hover { color: #fca5a5; }
+  #presets .add { border-style: dashed; color: #94a3b8; }
+  #bCopy { display: block; margin-top: 10px; width: 100%; }
+  button:disabled { opacity: .35; cursor: default; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="bar" id="top">
+  <div id="fps">-- fps</div>
+  <button id="bReset">Reset</button><button id="bKnobs">Knobs</button>
+</div>
+<div id="panel"></div>
+<div class="bar" id="bottom">
+  <button id="bBoost">Boost +0</button><button id="bGo">Go</button>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+// ===== Tweakable values (the sketch's "content/*.json"). Every knob lives here. =====
+const GOO = {
+  style: 0,       // 0 ghost, 1 arrow, 2 highlight
+  strength: 0.7,  // how loud the preview is (0..1)
+  grab: 1,        // 1 = show whose Evidence it would grab
+  speed: 2,       // Space Force flight speed, Planets per second
+};
+// [name, min, max, step] rows; a one-item row is a group heading. 5–8 sliders max.
+const KNOBS = [['Preview'], ['style', 0, 2, 1], ['strength', 0.1, 1, 0.05], ['grab', 0, 1, 1],
+  ['Motion'], ['speed', 0.5, 8, 0.5]];
+// One line per knob: what it does IN THIS SKETCH, and when you'd notice it. A knob Muzzy can't see working gets fixed or cut.
+const KNOB_HELP = {
+  style: '0 = ghost (a see-through Space Force where it lands) · 1 = arrow · 2 = the landing Planet lights up.',
+  strength: 'How loud the preview is. Low = a faint hint; high = hard to miss.',
+  grab: '1 = ring the Evidence it would take and say whose. 0 = you work it out yourself.',
+  speed: 'How fast the Space Force flies, in Planets per second. Slow = easy to follow.',
+};
+
+// ===== The sketch itself: 12 Planets round the sun, you vs a rival, the Space Force follows each move =====
+// Rules used (from the GDD): Shuttle = 1 Planet left/right (+1 per Booster spent), gain 1 Booster; the Space Force
+// then shuttles 1 Planet toward you (not at all if straight across the sun). Hypergate = take the gate on your Planet's
+// left or right; the Space Force takes the same side's gate on its Planet (the other side if you spent a Booster).
+// When it lands it takes all Evidence there, plus 1 from any Smuggler standing there.
+// Stand-in for Barter: after each move, the mover recovers their Evidence there and drops 1.
+const canvas = $('c'), ctx = canvas.getContext('2d');
+let dpr = 1, viewW = 0, viewH = 0, cx = 0, cy = 0, R = 100, pr = 13, topY = 60, botY = 600, T = 0;
+const N = 12, YOU = 0, RIVAL = 1, WHO = ['You', 'Rival'], COL = ['#facc15', '#fb7185'], SFCOL = '#38bdf8';
+const PCOL = ['#475569', '#0f766e', '#6d28d9', '#a16207', '#1d4ed8', '#be185d', '#4d7c0f', '#7e22ce', '#0e7490', '#b45309', '#334155', '#c2410c'];
+const wrap = i => ((i % N) + N) % N;
+const STARS = Array.from({ length: 110 }, () => [Math.random(), Math.random(), Math.random()]);
+let S, fx = [];
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// gate spot k sits between Planet k and k+1; it names a Planet that isn't next to it
+function makeGates() {
+  for (;;) { const d = shuffle([...Array(N).keys()]); if (d.every((t, k) => t !== k && t !== wrap(k + 1))) return d; }
+}
+function reset() {
+  S = { sf: 0, pos: [3, 9], boost: [2, 2], left: [6, 6], taken: [0, 0], ev: Array.from({ length: N }, () => [0, 0]),
+    gates: makeGates(), turn: YOU, phase: 'pick', sel: null, hover: null, use: 0, queue: [], anim: null, wait: 0, msg: '' };
+  const spots = shuffle([1, 2, 4, 5, 6, 7, 8, 10, 11]);
+  for (let j = 0; j < 6; j++) { const q = j < 3 ? YOU : RIVAL; S.ev[spots[j]][q]++; S.left[q]--; }
+  fx = []; drawButtons();
+}
+// the 4 moves from a Planet: shuttle left, shuttle right, gate left, gate right
+function movesFor(p, use) {
+  const at = S.pos[p];
+  return [{ kind: 'shuttle', dir: -1, steps: 1 + use, from: at, to: wrap(at - 1 - use) },
+    { kind: 'shuttle', dir: 1, steps: 1 + use, from: at, to: wrap(at + 1 + use) },
+    { kind: 'gate', side: 0, from: at, to: S.gates[wrap(at - 1)] },
+    { kind: 'gate', side: 1, from: at, to: S.gates[at] }];
+}
+function sfPlan(m, use) {
+  const from = S.sf;
+  if (m.kind === 'gate') { const side = use > 0 ? 1 - m.side : m.side; return { kind: 'gate', from, to: S.gates[side ? from : wrap(from - 1)] }; }
+  const d = wrap(m.to - from);
+  if (d === 0 || d === 6) return { kind: 'stay', from, to: from };
+  const dir = d < 6 ? 1 : -1;
+  return { kind: 'shuttle', from, to: wrap(from + dir), dir, steps: 1 };
+}
+function grabsFor(p, m, plan) {
+  const g = [0, 0]; if (plan.kind === 'stay') return g;
+  for (const q of [YOU, RIVAL]) {
+    g[q] += S.ev[plan.to][q];
+    if ((q === p ? m.to : S.pos[q]) === plan.to && S.left[q] > 0) g[q] += 1;
+  }
+  return g;
+}
+function go(p, idx, use) {
+  const m = movesFor(p, use)[idx], plan = sfPlan(m, use);
+  S.boost[p] -= use; if (m.kind === 'shuttle') S.boost[p] = Math.min(S.boost[p] + 1, 12);
+  S.phase = 'anim'; S.sel = null; S.hover = null; S.use = 0;
+  const q = [Object.assign({ who: p, dur: m.kind === 'gate' ? 0.5 : 0.22 * m.steps }, m)];
+  if (plan.kind !== 'stay') q.push(Object.assign({ who: 'sf', dur: (plan.kind === 'gate' ? 1.5 : 1) / Math.max(0.1, GOO.speed) }, plan));
+  q.push({ done: () => resolve(p, plan) });
+  S.queue = q; drawButtons();
+}
+function resolve(p, plan) {
+  if (plan.kind !== 'stay') for (const q of [YOU, RIVAL]) {
+    let n = S.ev[plan.to][q]; S.ev[plan.to][q] = 0;
+    if (S.pos[q] === plan.to && S.left[q] > 0) { S.left[q]--; n++; }
+    if (n) { S.taken[q] += n; fx.push({ at: plan.to, text: WHO[q] + ' -' + n, col: COL[q], t: 0 }); }
+  }
+  const here = S.pos[p]; S.left[p] += S.ev[here][p]; S.ev[here][p] = 0;   // recover your Evidence here
+  if (S.left[p] > 0) { S.ev[here][p]++; S.left[p]--; }                     // stand-in Barter: drop 1
+  const caught = [YOU, RIVAL].find(q => S.taken[q] >= 6);
+  if (caught !== undefined) { S.phase = 'over'; S.msg = caught === RIVAL ? 'Rival caught: you win!' : 'You got caught!'; drawButtons(); return; }
+  S.turn = 1 - p;
+  if (S.turn === RIVAL) { const c = rivalPick(); S.sel = c.idx; S.use = c.use; S.phase = 'think'; S.wait = 1.4; }
+  else S.phase = 'pick';
+  drawButtons();
+}
+// the rival likes moves that make the Space Force land on your Evidence
+function rivalPick() {
+  let best = null;
+  for (let use = 0; use <= Math.min(1, S.boost[RIVAL]); use++) movesFor(RIVAL, use).forEach((m, idx) => {
+    const g = grabsFor(RIVAL, m, sfPlan(m, use)), sc = g[YOU] * 2 - g[RIVAL] * 3 - use * 0.5 + Math.random() * 1.2;
+    if (!best || sc > best.sc) best = { idx, use, sc };
+  });
+  return best;
+}
+function update(dt) {
+  T += dt;
+  for (const f of fx) f.t += dt; fx = fx.filter(f => f.t < 1.6);
+  if (S.phase === 'think') { S.wait -= dt; if (S.wait <= 0) go(RIVAL, S.sel, S.use); return; }
+  if (!S.anim && S.queue.length) { S.anim = S.queue.shift(); S.anim.t = 0; if (S.anim.done) { const d = S.anim.done; S.anim = null; d(); return; } }
+  if (S.anim) {
+    S.anim.t += dt;
+    if (S.anim.t >= S.anim.dur) { if (S.anim.who === 'sf') S.sf = S.anim.to; else S.pos[S.anim.who] = S.anim.to; S.anim = null; }
+  }
+}
+
+// ----- geometry -----
+const ang = i => -Math.PI / 2 + i * 2 * Math.PI / N;
+const ringXY = (a, r) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+const planetXY = i => ringXY(ang(i), R);
+const tokR = () => R - pr * 1.45;
+// token spots on the sun side of a Planet: slot -1 you, 0 Space Force, 1 rival
+const tokenXY = (a, slot) => ringXY(a + slot * pr * 0.95 / tokR(), tokR());
+const slotOf = who => who === 'sf' ? 0 : who === YOU ? -1 : 1;
+function bend(p0, p1) {
+  const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2, dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy) || 1;
+  let px = -dy / L, py = dx / L; if ((mx - cx) * px + (my - cy) * py < 0) { px = -px; py = -py; }
+  return [mx + px * L * 0.2, my + py * L * 0.2];
+}
+// a point k (0..1) along a move, for a token in a slot
+function pathPoint(s, slot, k) {
+  if (s.kind === 'shuttle') return tokenXY(ang(s.from) + s.dir * s.steps * k * 2 * Math.PI / N, slot);
+  const p0 = tokenXY(ang(s.from), slot), p1 = tokenXY(ang(s.to), slot), c = bend(p0, p1), u = 1 - k;
+  return [u * u * p0[0] + 2 * u * k * c[0] + k * k * p1[0], u * u * p0[1] + 2 * u * k * c[1] + k * k * p1[1]];
+}
+const ease = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+function whereIs(who) {
+  const a = S.anim;
+  if (a && a.who === who) return pathPoint(a, slotOf(who), ease(Math.min(a.t / a.dur, 1)));
+  return tokenXY(ang(who === 'sf' ? S.sf : S.pos[who]), slotOf(who));
+}
+function evDots(i) {
+  const out = [], list = [];
+  for (const q of [YOU, RIVAL]) for (let n = 0; n < S.ev[i][q]; n++) list.push(q);
+  const a = ang(i);
+  list.forEach((q, j) => {
+    const col = j % 4, row = Math.floor(j / 4), rr = R + pr * 1.45 + row * pr * 0.6;
+    const [x, y] = ringXY(a + (col - 1.5) * pr * 0.62 / rr, rr); out.push({ x, y, q });
+  });
+  return out;
+}
+function planetAt(x, y) {
+  let best = -1, bd = Infinity;
+  for (let i = 0; i < N; i++) { const [px, py] = planetXY(i), d = Math.hypot(px - x, py - y); if (d < bd) { bd = d; best = i; } }
+  return bd < pr * 1.9 ? best : -1;
+}
+
+// ----- drawing -----
+function disc(x, y, r, fill, stroke, lw) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(); } }
+function text(t, x, y, size, col, weight) { ctx.font = `${weight || 700} ${size}px system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y); }
+function drawPath(s, slot, from, to) { ctx.beginPath(); for (let j = 0; j <= 30; j++) { const k = from + (to - from) * j / 30, [x, y] = pathPoint(s, slot, k); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+function drawSF(x, y, alpha, scale) {
+  ctx.globalAlpha = alpha; const r = pr * 0.52 * (scale || 1);
+  ctx.beginPath(); for (let j = 0; j < 6; j++) { const a = Math.PI / 6 + j * Math.PI / 3; ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } ctx.closePath();
+  ctx.fillStyle = SFCOL; ctx.fill(); ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.5; ctx.stroke();
+  text('SF', x, y + 0.5, Math.max(8, r * 0.85), '#082f49', 800); ctx.globalAlpha = 1;
+}
+function drawSmuggler(q, x, y, alpha) {
+  ctx.globalAlpha = alpha; disc(x, y, pr * 0.4, COL[q], '#0b1224', 2); text(q === YOU ? 'Y' : 'R', x, y + 0.5, Math.max(8, pr * 0.45), '#0b1224', 800); ctx.globalAlpha = 1;
+}
+// a pill with coloured parts: [[text, colour], ...]
+function tag(parts, x, y) {
+  const size = Math.max(12, Math.min(16, pr * 0.7)); ctx.font = `700 ${size}px system-ui, sans-serif`;
+  const w = parts.reduce((s, p) => s + ctx.measureText(p[0]).width, 0), h = size + 10;
+  x = Math.max(w / 2 + 8, Math.min(viewW - w / 2 - 8, x)); y = Math.max(topY + 46 + h / 2, Math.min(botY - h / 2, y));
+  ctx.fillStyle = '#05070de6'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
+  ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - w / 2 - 8, y - h / 2, w + 16, h, h / 2); else ctx.rect(x - w / 2 - 8, y - h / 2, w + 16, h);
+  ctx.fill(); ctx.stroke();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; let tx = x - w / 2;
+  for (const [t, c] of parts) { ctx.fillStyle = c; ctx.fillText(t, tx, y + 0.5); tx += ctx.measureText(t).width; }
+}
+// what the preview is showing right now: your hovered/picked move, or the rival's planned one
+function current() {
+  if (S.phase === 'think') return { p: RIVAL, m: movesFor(RIVAL, S.use)[S.sel], use: S.use };
+  if (S.phase !== 'pick') return null;
+  const idx = S.hover !== null ? S.hover : S.sel; if (idx === null) return null;
+  return { p: YOU, m: movesFor(YOU, S.use)[idx], use: S.use };
+}
+function draw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#05070d'; ctx.fillRect(0, 0, innerWidth, innerHeight);
+  for (const [sx, sy, sb] of STARS) { ctx.fillStyle = `rgba(203,213,225,${0.15 + sb * 0.35})`; ctx.fillRect(sx * viewW, sy * viewH, 1.2, 1.2); }
+  const pulse = 0.5 + 0.5 * Math.sin(T * 5), st = ((Math.round(GOO.style) % 3) + 3) % 3, s = Math.max(0, Math.min(1.5, GOO.strength));
+  // sun + orbit
+  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.42); g.addColorStop(0, '#fde68a'); g.addColorStop(0.35, '#f59e0b'); g.addColorStop(1, '#f59e0b00');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 0.42, 0, Math.PI * 2); ctx.fill();
+  disc(cx, cy, R, null, '#1e293b', 1.5);
+  const cur = current(), plan = cur ? sfPlan(cur.m, cur.use) : null;
+  // your two gate routes, faint, on your turn
+  if (S.phase === 'pick') {
+    ctx.setLineDash([3, 5]); ctx.strokeStyle = '#94a3b855'; ctx.lineWidth = 1.5;
+    for (const m of movesFor(YOU, 0).slice(2)) drawPath(m, 0, 0, 1);
+    ctx.setLineDash([]);
+  }
+  // gate tokens between the Planets (each shows the Planet it leads to)
+  for (let k = 0; k < N; k++) {
+    const [x, y] = ringXY(ang(k) + Math.PI / N, R), h = pr * 0.46;
+    const mine = S.phase === 'pick' && (k === S.pos[YOU] || k === wrap(S.pos[YOU] - 1));
+    ctx.beginPath(); ctx.moveTo(x, y - h); ctx.lineTo(x + h, y); ctx.lineTo(x, y + h); ctx.lineTo(x - h, y); ctx.closePath();
+    ctx.fillStyle = '#111827'; ctx.fill(); ctx.strokeStyle = mine ? '#e2e8f0' : '#475569'; ctx.lineWidth = mine ? 2 : 1; ctx.stroke();
+    text(String(S.gates[k] + 1), x, y + 0.5, Math.max(8, pr * 0.5), mine ? '#e2e8f0' : '#94a3b8', 700);
+  }
+  // preview, highlight style: under the Planet
+  if (plan && plan.kind !== 'stay' && st === 2) {
+    const [x, y] = planetXY(plan.to);
+    ctx.globalAlpha = 0.15 + 0.5 * s; disc(x, y, pr * (1.35 + 0.5 * s + 0.08 * pulse), SFCOL + '55', SFCOL, 2 + 4 * s); ctx.globalAlpha = 1;
+  }
+  // Planets
+  for (let i = 0; i < N; i++) {
+    const [x, y] = planetXY(i);
+    disc(x, y, pr, PCOL[i], '#0b1224', 2);
+    if (i % 2 === 0) { ctx.beginPath(); ctx.ellipse(x, y, pr * 1.5, pr * 0.42, -0.35, 0, Math.PI * 2); ctx.strokeStyle = '#cbd5e1aa'; ctx.lineWidth = 2; ctx.stroke(); }
+    text(String(i + 1), x, y + 0.5, Math.max(10, pr * 0.8), '#f8fafc', 800);
+  }
+  // where you can go
+  if (S.phase === 'pick') {
+    const ms = movesFor(YOU, S.use), pick = S.hover !== null ? S.hover : S.sel;
+    ctx.setLineDash([4, 4]);
+    for (const m of ms) { const [x, y] = planetXY(m.to); disc(x, y, pr * 1.28, null, COL[YOU] + 'aa', 1.5); }
+    ctx.setLineDash([]);
+    if (pick !== null) {
+      const m = ms[pick], [x, y] = planetXY(m.to); disc(x, y, pr * 1.28, null, COL[YOU], 3);
+      const [gx, gy] = tokenXY(ang(m.to), -1); drawSmuggler(YOU, gx, gy, 0.45);
+    }
+  }
+  // Evidence
+  for (let i = 0; i < N; i++) for (const d of evDots(i)) disc(d.x, d.y, Math.max(3, pr * 0.22), COL[d.q], '#0b1224', 1);
+  // preview, ghost / arrow styles
+  if (plan && plan.kind !== 'stay') {
+    if (st === 0) {
+      ctx.setLineDash([2, 6]); ctx.strokeStyle = SFCOL; ctx.globalAlpha = 0.2 + 0.4 * s; ctx.lineWidth = 2; drawPath(plan, 0, 0, 1); ctx.setLineDash([]);
+      const [x, y] = tokenXY(ang(plan.to), 0); drawSF(x, y, 0.2 + 0.55 * s, 1 + 0.1 * pulse);
+    } else if (st === 1) {
+      const lw = 2 + 5 * s, [ex, ey] = pathPoint(plan, 0, 0.88), [hx, hy] = pathPoint(plan, 0, 0.8);
+      ctx.globalAlpha = 0.35 + 0.65 * Math.min(1, s); ctx.strokeStyle = SFCOL; ctx.lineWidth = lw; ctx.lineCap = 'round'; drawPath(plan, 0, 0.16, 0.8);
+      const a = Math.atan2(ey - hy, ex - hx), hs = lw * 1.4 + 6;
+      ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex - Math.cos(a - 0.5) * hs, ey - Math.sin(a - 0.5) * hs); ctx.lineTo(ex - Math.cos(a + 0.5) * hs, ey - Math.sin(a + 0.5) * hs); ctx.closePath();
+      ctx.fillStyle = SFCOL; ctx.fill(); ctx.globalAlpha = 1; ctx.lineCap = 'butt';
+    }
+  }
+  // tokens
+  const [sx, sy] = whereIs('sf'); drawSF(sx, sy, 1, 1);
+  for (const q of [YOU, RIVAL]) { const [x, y] = whereIs(q); drawSmuggler(q, x, y, 1); }
+  // what it would grab / that it stays
+  if (plan) {
+    const out = ringXY(ang(plan.to), R + pr * 3.2);
+    if (plan.kind === 'stay') { disc(sx, sy, pr * (0.75 + 0.1 * pulse), null, SFCOL, 2); tag([['Space Force stays put', SFCOL]], out[0], out[1]); }
+    else if (GOO.grab >= 0.5) {
+      const gr = grabsFor(cur.p, cur.m, plan);
+      for (const d of evDots(plan.to)) disc(d.x, d.y, Math.max(3, pr * 0.22) + 3 + 2 * pulse, null, '#f8fafc', 1.5);
+      for (const q of [YOU, RIVAL]) if ((q === cur.p ? cur.m.to : S.pos[q]) === plan.to && S.left[q] > 0) {
+        const [x, y] = tokenXY(ang(plan.to), slotOf(q)); disc(x, y, pr * 0.4 + 3 + 2 * pulse, null, '#f8fafc', 1.5);
+      }
+      const parts = [['Grabs: ', '#e2e8f0']];
+      if (!gr[0] && !gr[1]) parts.push(['nothing', '#94a3b8']);
+      [YOU, RIVAL].filter(q => gr[q]).forEach((q, j) => { if (j) parts.push([' · ', '#64748b']); parts.push([WHO[q] + ' ' + gr[q], COL[q]]); });
+      tag(parts, out[0], out[1]);
+    }
+    if (cur.p === YOU && S.phase === 'pick') {
+      const [lx, ly] = ringXY(ang(cur.m.to), R - pr * 2.6);
+      text(cur.m.kind === 'gate' ? 'by Hypergate' : 'by Shuttle', lx, ly, Math.max(10, pr * 0.55), COL[YOU], 700);
+    }
+    if (cur.p === RIVAL) {
+      const [x, y] = planetXY(cur.m.to), [gx, gy] = tokenXY(ang(cur.m.to), 1);
+      disc(x, y, pr * 1.28, null, COL[RIVAL], 3); drawSmuggler(RIVAL, gx, gy, 0.45);
+    }
+  }
+  // floating results
+  for (const f of fx) { const [x, y] = ringXY(ang(f.at), R + pr * 2.4); ctx.globalAlpha = Math.max(0, 1 - f.t / 1.6); tag([[f.text, f.col]], x, y - f.t * 30); ctx.globalAlpha = 1; }
+  // status
+  const msg = S.phase === 'over' ? S.msg + ' Tap to play again.'
+    : S.phase === 'think' ? "Rival's move: watch the preview"
+    : S.phase === 'anim' ? 'Moving...'
+    : S.sel === null ? 'Your move: tap a Planet with a ring' : 'Tap Go to move';
+  text(msg, viewW / 2, topY + 14, Math.max(13, Math.min(16, viewW / 28)), S.phase === 'think' ? COL[RIVAL] : '#e2e8f0', 700);
+  text(`Caught Evidence: You ${S.taken[0]}/6 · Rival ${S.taken[1]}/6 · Boosters ${S.boost[YOU]}`, viewW / 2, topY + 34, 12, '#94a3b8', 600);
+}
+function setBtn(id, label, off) { const b = $(id); if (b.textContent !== label) b.textContent = label; b.disabled = off; }
+function drawButtons() {
+  const mine = S.turn === YOU && S.phase === 'pick', idx = S.sel;
+  const gate = mine && idx !== null && idx >= 2;
+  const u = mine ? S.use : 0;
+  setBtn('bBoost', u === 0 ? 'Boost +0' : gate ? 'Boost: flip' : 'Boost +' + u, !mine || S.boost[YOU] === 0);
+  setBtn('bGo', S.phase === 'think' ? 'Rival...' : 'Go', !mine || idx === null);
+}
+function layout() {
+  dockKnobs();
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr);
+  viewW = playW(); viewH = innerHeight; // the view lives left of the docked knobs, at full size
+  topY = $('top').getBoundingClientRect().bottom; botY = $('bottom').getBoundingClientRect().top;
+  const areaTop = topY + 46, availH = Math.max(120, botY - 6 - areaTop);
+  R = Math.min(viewW, availH) / 2 / 1.36; pr = R * 0.13;
+  cx = viewW / 2; cy = areaTop + availH / 2;
+}
+$('bReset').onclick = reset;
+$('bBoost').onclick = () => { if (S.phase !== 'pick') return; S.use = (S.use + 1) % (Math.min(S.boost[YOU], 3) + 1); drawButtons(); };
+$('bGo').onclick = () => { if (S.phase === 'pick' && S.turn === YOU && S.sel !== null) go(YOU, S.sel, S.use); };
+function hitsAt(e) { const i = planetAt(e.clientX, e.clientY); return movesFor(YOU, S.use).map((m, k) => m.to === i ? k : -1).filter(k => k >= 0); }
+canvas.addEventListener('pointerdown', e => {
+  if (S.phase === 'over') { reset(); return; }
+  if (S.turn !== YOU || S.phase !== 'pick') return;
+  const hits = hitsAt(e);           // a Planet you can reach two ways: tap again to switch
+  S.sel = hits.length ? hits[(hits.indexOf(S.sel) + 1) % hits.length] : null;
+  drawButtons();
+});
+canvas.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || !S || S.phase !== 'pick') return;
+  const hits = hitsAt(e); S.hover = hits.length ? (hits.includes(S.sel) ? S.sel : hits[0]) : null;
+});
+canvas.addEventListener('pointerleave', () => { if (S) S.hover = null; });
+reset();
+
+// ===== Sketch kit (keep as is): docked knobs, presets, copy values, help lines, fps =====
+const SIDE = 300;
+function dockKnobs() {
+  const p = $('panel'), open = p.classList.contains('open'), wide = innerWidth >= 700;
+  document.body.classList.toggle('side', open && wide);
+  document.body.classList.toggle('sheet', open && !wide);
+  document.body.style.setProperty('--sheet', open && !wide ? p.offsetHeight + 'px' : '0px');
+}
+function playW() { return document.body.classList.contains('side') ? innerWidth - SIDE : innerWidth; }
+$('panel').innerHTML = '<div id="presets"></div>' + KNOBS.map(([k, lo, hi, st]) => lo === undefined ? `<h4>${k}</h4>` :
+  `<label><span>${k}</span><input type="range" id="k_${k}" min="${lo}" max="${hi}" step="${st}" value="${GOO[k]}"><input class="num" type="number" inputmode="decimal" id="v_${k}" step="${st}" value="${GOO[k]}" title="Type any value, even past the slider's ends"></label>`
+  + (KNOB_HELP[k] ? `<div class="help">${KNOB_HELP[k]}</div>` : '')).join('')
+  + '<button id="bCopy">Copy values for Claude</button>';
+// show a value in both the slider (pinned at its end when past it) and the box (amber when past the slider's ends)
+function showKnob(k) {
+  const row = KNOBS.find(r => r[0] === k), v = GOO[k], box = $('v_' + k);
+  $('k_' + k).value = v; if (document.activeElement !== box) box.value = v;
+  box.classList.toggle('over', v < row[1] || v > row[2]);
+}
+// typing in the box updates the sketch live; Enter or leaving the box applies, Escape puts back what was there
+for (const [k, lo] of KNOBS) if (lo !== undefined) {
+  const box = $('v_' + k); let before = GOO[k];
+  $('k_' + k).oninput = e => { GOO[k] = +e.target.value; showKnob(k); };
+  box.onfocus = () => { before = GOO[k]; };
+  box.oninput = () => { const v = parseFloat(box.value); if (Number.isFinite(v)) { GOO[k] = v; showKnob(k); } };
+  box.onkeydown = e => {
+    if (e.key === 'Enter') box.blur();
+    if (e.key === 'Escape') { GOO[k] = before; box.value = before; showKnob(k); box.blur(); }
+  };
+  box.onblur = () => { box.value = GOO[k]; showKnob(k); };
+}
+$('bKnobs').onclick = () => {
+  $('panel').classList.toggle('open'); $('bKnobs').classList.toggle('on'); layout();
+  try { localStorage.setItem('sketch-knobs-open', $('panel').classList.contains('open') ? '1' : '0'); } catch (e) {}
+};
+// Presets: + Preset saves the current knobs (up to 3); tap one to load it; × deletes. Stored in this browser only.
+const PKEY = 'sketch-presets:' + location.pathname.split('/').pop();
+function readKnobs() { const v = {}; for (const [k, lo] of KNOBS) if (lo !== undefined) v[k] = GOO[k]; return v; }
+function setKnobs(v) { for (const [k, lo] of KNOBS) if (lo !== undefined && k in v) { GOO[k] = v[k]; showKnob(k); } }
+const DEFAULTS = readKnobs();
+let presets = [], activePreset = 'd';
+try { presets = JSON.parse(localStorage.getItem(PKEY)) || []; } catch (e) {}
+function savePresets() { try { localStorage.setItem(PKEY, JSON.stringify(presets)); } catch (e) {} }
+function drawPresets() {
+  $('presets').innerHTML = `<button data-i="d" class="${activePreset === 'd' ? 'on' : ''}">Default</button>`
+    + presets.map((p, i) => `<span class="pw"><button data-i="${i}" class="${activePreset === i ? 'on' : ''}">${p.name}</button><i data-x="${i}" title="Delete">&times;</i></span>`).join('')
+    + (presets.length < 3 ? '<button data-i="+" class="add">+ Preset</button>' : '');
+}
+$('presets').onclick = e => {
+  const x = e.target.dataset.x, i = e.target.dataset.i;
+  if (x !== undefined) { presets.splice(+x, 1); activePreset = null; savePresets(); }
+  else if (i === 'd') { setKnobs(DEFAULTS); activePreset = 'd'; }
+  else if (i === '+') {
+    let n = 1; while (presets.some(p => p.name === 'Preset ' + n)) n++;
+    presets.push({ name: 'Preset ' + n, values: readKnobs() }); activePreset = presets.length - 1; savePresets();
+  }
+  else if (i !== undefined) { setKnobs(presets[+i].values); activePreset = +i; }
+  drawPresets();
+};
+drawPresets();
+$('bCopy').onclick = () => {
+  const text = document.title + String.fromCharCode(10) + JSON.stringify({ now: readKnobs(), presets }, null, 1);
+  const done = ok => { $('bCopy').textContent = ok ? 'Copied! Paste it in the chat' : 'Copy blocked: open full screen and try again';
+    setTimeout(() => $('bCopy').textContent = 'Copy values for Claude', 2500); };
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => done(true), () => done(false));
+};
+try { if (innerWidth >= 700 && localStorage.getItem('sketch-knobs-open') !== '0') { $('panel').classList.add('open'); $('bKnobs').classList.add('on'); } } catch (e) {}
+addEventListener('resize', layout);
+layout();
+// fixed-step loop + fps (one-second average)
+let last = performance.now(), acc = 0, frames = 0, fpsT = 0;
+const STEP = 1 / 120;
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
+  draw();
+  frames++; fpsT += dt; if (fpsT >= 1) { $('fps').textContent = Math.round(frames / fpsT) + ' fps'; frames = 0; fpsT = 0; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.sketch = { GOO, readKnobs, setKnobs }; // for Playwright checks
+</script>
+</body>
+</html>

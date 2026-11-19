@@ -1,0 +1,29 @@
+{
+  "platform.first": [
+    {
+      "chapter": 5,
+      "line": "Clear: computer, the phone might require too much extra tech (my reading)",
+      "kind": "read",
+      "step": "rules-open",
+      "day": "2026-11-14"
+    }
+  ],
+  "platform.where": [
+    {
+      "chapter": 5,
+      "line": "Clear: since this will likely be built for github pages, someone on the phone can also access it. (my reading)",
+      "kind": "read",
+      "step": "rules-open",
+      "day": "2026-11-14"
+    }
+  ],
+  "players.who": [
+    {
+      "chapter": 11,
+      "line": "Clear: local against AI, online against friends/ai (my reading)",
+      "kind": "read",
+      "step": "rules-open",
+      "day": "2026-11-14"
+    }
+  ]
+}

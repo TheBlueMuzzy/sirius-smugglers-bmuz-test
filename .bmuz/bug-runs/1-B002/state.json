@@ -1,0 +1,31 @@
+{
+  "pipeline": "bug",
+  "current": "reproduce",
+  "status": "blocked",
+  "results": {},
+  "resultsBy": {},
+  "retries": {
+    "reproduce": 3
+  },
+  "finished": [
+    "pick"
+  ],
+  "skipped": [],
+  "blocked": {
+    "step": "reproduce",
+    "why": "the result has no \"test\"; give it in step_done's result"
+  },
+  "startedAt": 1794634561831,
+  "given": {
+    "bug": "B002"
+  },
+  "said": {
+    "step": "reproduce",
+    "lines": []
+  },
+  "flow": null,
+  "ask": null,
+  "boxes": [],
+  "opened": null,
+  "back": null
+}

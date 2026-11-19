@@ -1,0 +1,26 @@
+{
+  "steps": {
+    "sketch-build": {
+      ".planning/research/sketches/S03-barter-choice.html": {
+        "after": "7664d10d",
+        "keys": null,
+        "created": false
+      },
+      ".planning/research/sketches/S02-action-picker.html": {
+        "after": "75d15dd5",
+        "keys": null,
+        "created": false
+      },
+      ".planning/research/sketches/S04-trap-reveal.html": {
+        "after": "0f817432",
+        "keys": null,
+        "created": false
+      },
+      ".planning/research/sketches/S01-space-force-preview.html": {
+        "after": "47654a35",
+        "keys": null,
+        "created": false
+      }
+    }
+  }
+}

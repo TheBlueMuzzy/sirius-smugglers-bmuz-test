@@ -1,0 +1,164 @@
+{
+  "pipeline": "design",
+  "current": "sketch-play",
+  "status": "working",
+  "results": {
+    "ok": "shown",
+    "plan": [
+      {
+        "id": "S01",
+        "name": "Space Force preview",
+        "question": "Before you move, can you see at a glance where the Space Force will go and whose Evidence it will grab?",
+        "test": "before each move you can say where the Space Force will land and whose Evidence it grabs, without counting Planets",
+        "numbers": false,
+        "knobs": [
+          "Preview style (ghost / arrow / highlight)",
+          "Preview strength",
+          "Show Evidence it would grab",
+          "Space Force move speed"
+        ]
+      },
+      {
+        "id": "S02",
+        "name": "Action picker",
+        "question": "Does picking 2 of 3 actions, with last turn's second one locked, feel quick and clear on a screen?",
+        "test": "you play five turns picking 2 of 3 actions and never tap a locked one by mistake",
+        "numbers": false,
+        "knobs": [
+          "Button size",
+          "Locked look (dim / X / hidden)",
+          "Picker position",
+          "Confirm step on or off"
+        ]
+      },
+      {
+        "id": "S03",
+        "name": "Barter choice",
+        "question": "Are the four Barter options clear on a screen?",
+        "test": "shown a Planet card, you pick take, return, place face down or place face up and use it without hunting for the button",
+        "numbers": false,
+        "knobs": [
+          "Layout (row / radial / card menu)",
+          "Show only allowed options",
+          "Label style (words / icons / both)",
+          "Card size"
+        ]
+      },
+      {
+        "id": "S04",
+        "name": "Trap reveal",
+        "question": "Does springing a Trap feel like a moment?",
+        "test": "when a Trap springs you notice it straight away, and it feels like a gotcha rather than a popup",
+        "numbers": false,
+        "knobs": [
+          "Flip speed",
+          "Hit-stop length",
+          "Screen shake",
+          "Flash colour",
+          "Hold time before it resolves"
+        ]
+      }
+    ],
+    "build": "yes"
+  },
+  "resultsBy": {
+    "welcome": {
+      "ok": "shown"
+    },
+    "sketches": {
+      "plan": [
+        {
+          "id": "S01",
+          "name": "Space Force preview",
+          "question": "Before you move, can you see at a glance where the Space Force will go and whose Evidence it will grab?",
+          "test": "before each move you can say where the Space Force will land and whose Evidence it grabs, without counting Planets",
+          "numbers": false,
+          "knobs": [
+            "Preview style (ghost / arrow / highlight)",
+            "Preview strength",
+            "Show Evidence it would grab",
+            "Space Force move speed"
+          ]
+        },
+        {
+          "id": "S02",
+          "name": "Action picker",
+          "question": "Does picking 2 of 3 actions, with last turn's second one locked, feel quick and clear on a screen?",
+          "test": "you play five turns picking 2 of 3 actions and never tap a locked one by mistake",
+          "numbers": false,
+          "knobs": [
+            "Button size",
+            "Locked look (dim / X / hidden)",
+            "Picker position",
+            "Confirm step on or off"
+          ]
+        },
+        {
+          "id": "S03",
+          "name": "Barter choice",
+          "question": "Are the four Barter options clear on a screen?",
+          "test": "shown a Planet card, you pick take, return, place face down or place face up and use it without hunting for the button",
+          "numbers": false,
+          "knobs": [
+            "Layout (row / radial / card menu)",
+            "Show only allowed options",
+            "Label style (words / icons / both)",
+            "Card size"
+          ]
+        },
+        {
+          "id": "S04",
+          "name": "Trap reveal",
+          "question": "Does springing a Trap feel like a moment?",
+          "test": "when a Trap springs you notice it straight away, and it feels like a gotcha rather than a popup",
+          "numbers": false,
+          "knobs": [
+            "Flip speed",
+            "Hit-stop length",
+            "Screen shake",
+            "Flash colour",
+            "Hold time before it resolves"
+          ]
+        }
+      ],
+      "build": "yes"
+    }
+  },
+  "retries": {},
+  "finished": [
+    "welcome",
+    "sketches",
+    "sketch-prep",
+    "sketch-build",
+    "sims"
+  ],
+  "skipped": [],
+  "blocked": null,
+  "startedAt": 1794722085263,
+  "given": {},
+  "entered": null,
+  "said": {
+    "step": "sketch-play",
+    "lines": [
+      "design.sketch.ready",
+      "design.sketch.answered"
+    ]
+  },
+  "opened": "sketch-play",
+  "shownOpening": "sketches",
+  "flow": null,
+  "ask": {
+    "step": "sketch-play",
+    "line": "design.sketch.answered",
+    "text": "Did S02 answer the question?"
+  },
+  "boxes": [],
+  "back": null,
+  "activeAt": 1794723151744,
+  "lastAsk": {
+    "step": "sketch-play",
+    "lines": [
+      "design.sketch.answered"
+    ]
+  }
+}

@@ -1,0 +1,419 @@
+{
+  "pipeline": "define",
+  "current": null,
+  "status": "done",
+  "results": {
+    "clashes": null,
+    "platform": "computer (web browser) first; one computer against the computer, or online against friends or the computer; the computer opponent must be good",
+    "research": null,
+    "brief": null,
+    "convert": "yes",
+    "fresh": "no",
+    "ok": "welcome shown",
+    "chapters": {
+      "6": "**Must:** The rules as written (with the Booster rule: shuttle gains 1, spend any number for +1 Planet each, the Space Force still moves 1, a Booster spent on a Hypergate sends the Space Force out the opposite Hypergate) · Online play with friends (and the computer) · Space Force preview (see where it will land before you move) · Traps\n**Should:** Computer opponent (a good one)\n**Could:** Tutorial with progressive hints\n**Won't:** Asymmetrical powers (everyone plays the same rules: keeps it Fast & Simple) · Player aid (the screen shows card abilities and where the Space Force goes) · Booster on Evidence capture (an old test rule, dropped) · Undercover Agent mode (\"it just doesn't work. i'm abandoning it\")\n**Smallest version that still gives \"the challenge of outthinking everyone, and the drama of a cat-and-mouse chase\":** the vertical slice below\n**Someday platforms:** phones eventually; if this goes well, a Unity version on Steam someday\n\n| Idea | MoSCoW | Effort | Impact | Box |\n|---|---|---|---|---|\n| The rules as written | Must | High (the whole rules engine: Planets, Hypergates, Space Force, 10 card abilities, two ways to win) | High | Big project |\n| Online play with friends | Must | High (a game server, rooms, each player's hand kept secret) | High | Big project |\n| Space Force preview | Must | Low (the rules engine already works out its move; draw it on the board) | High | Quick win |\n| Traps | Must | Low (one more card type, the art already exists) | High | Quick win |\n| Computer opponent (a good one) | Should | High (it has to plan ahead and bluff with hidden cards) | High | Big project |\n| Tutorial with progressive hints | Could | High (scripted lessons and hints, best built after playtests) | Low | Avoid for now |\n| Asymmetrical powers | Won't | High | Low | Avoid |\n| Player aid | Won't | Low | Low | Fill-in |\n| Booster on Evidence capture | Won't | Low | Low | Fill-in |\n\n**Vertical slice:**\n- The full board: 12 Planets, the random Hypergate links and the cards dealt face down\n- 2 players on one computer: you against a simple stand-in computer player, so your hand stays hidden\n- Your turn: pick 2 of 3 actions (Shuttle, Hypergate, Barter), with last turn's second action locked\n- Boosters, with your Booster rule: spend for +1 Planet each, one spent on a Hypergate sends the Space Force out the other one\n- The Space Force following every move, with the preview showing where it will land and whose Evidence it grabs\n- Evidence: placing it, recovering it, the Space Force collecting it\n- Both ways to win: fill a Contract, or be the cleanest smuggler when someone is caught\n- 3 Contraband abilities that steer the heat: Inside Man, Framed, Chartered Ship\n- Traps\n- Not yet: the other 7 Contraband abilities, online play, the good computer opponent, 3-4 players, the tutorial",
+      "7": "- The Undercover Agent mode detracted from the core game (it's cut)\n- A good computer opponent is hard when hands and Planet cards are hidden\n- Online play must keep each hand secret from the others\n- Space Force edge cases still open (straight across the sun, High Alert direction)\n- The 12 Planets, Hypergate links and Contract recipes aren't written down yet (the board is in an unread PDF)\n- The 12-Planet board has to stay readable on a smaller screen\n- Open: What worries you most about the game on a screen compared with at a table?\n- Needs research: How digital board games build computer players that handle hidden cards\n- Needs research: How to run online rooms that keep each player's hand secret\n- Needs research: How digital board games show a rival's move so you can follow it"
+    },
+    "feelings": [
+      "Challenge: outthinking everyone, 2-4 turns ahead",
+      "Drama: steering the Space Force onto a rival"
+    ],
+    "feeling": "outthinking rivals while steering the heat onto them",
+    "pillars": [
+      {
+        "name": "Fast & Simple",
+        "means": "2 of 3 actions a turn, one contract wins, done in 15-35 minutes",
+        "settles": "keep turns short and the rules light"
+      },
+      {
+        "name": "Steer the Heat",
+        "means": "every Shuttle and Hypergate also moves the Space Force, so each move is a chance to point it at a rival",
+        "settles": "the player must always be able to see and plan where the Space Force goes"
+      },
+      {
+        "name": "Hidden Deals",
+        "means": "secret hands and face-down cards on the Planets; peeking, swapping and bluffing about what's where",
+        "settles": "keep cards hidden unless a rule reveals them"
+      }
+    ],
+    "oneliner": "Race rival smugglers to fill one secret contract while you steer the Space Force onto their trail",
+    "loop": "You pick 2 of your 3 actions to move and barter, then the Space Force follows your move, so you can gather the right Contraband for a Contract while the heat lands on someone else",
+    "musts": [
+      "The rules as written (with the Booster rule)",
+      "Online play with friends (and the computer)",
+      "Space Force preview",
+      "Traps"
+    ],
+    "slice": [
+      "The full board: 12 Planets, the random Hypergate links and the cards dealt face down",
+      "2 players on one computer: you against a simple stand-in computer player, so your hand stays hidden",
+      "Your turn: pick 2 of 3 actions (Shuttle, Hypergate, Barter), with last turn's second action locked",
+      "Boosters, with your Booster rule: spend for +1 Planet each, one spent on a Hypergate sends the Space Force out the other one",
+      "The Space Force following every move, with the preview showing where it will land and whose Evidence it grabs",
+      "Evidence: placing it, recovering it, the Space Force collecting it",
+      "Both ways to win: fill a Contract, or be the cleanest smuggler when someone is caught",
+      "3 Contraband abilities that steer the heat: Inside Man, Framed, Chartered Ship",
+      "Traps",
+      "Not yet: the other 7 Contraband abilities, online play, the good computer opponent, 3-4 players, the tutorial"
+    ],
+    "sketches": [
+      {
+        "name": "S03 Barter choice",
+        "question": "Are the four Barter options clear on a screen?"
+      },
+      {
+        "name": "S04 Trap reveal",
+        "question": "Does springing a Trap feel like a moment?"
+      }
+    ],
+    "questions": [
+      "How do digital board games build computer players that handle hidden cards?",
+      "How do you run online rooms that keep each player's hand secret?",
+      "How do digital board games show a rival's move so you can follow it?"
+    ],
+    "later": [
+      "Does anything carry over between games (stats, unlocks), or is each game on its own?",
+      "What should it sound like?"
+    ]
+  },
+  "resultsBy": {
+    "path": {
+      "convert": "yes",
+      "fresh": "no"
+    },
+    "welcome": {},
+    "welcome-rules": {
+      "ok": "welcome shown"
+    },
+    "decides": {
+      "chapters": {
+        "1": "**The feeling:** the challenge of outthinking everyone (\"think 2-4 turns ahead\") — challenge: planning moves that also steer the Space Force; and the drama of a cat-and-mouse chase — drama: steering the Space Force onto a rival instead of you\n**We'll know when:** players pause to count where the Space Force will land before they move, and the table groans or laughs when it lands on someone else's Evidence\n**Not this game:** a hidden traitor; the Undercover Agent mode is abandoned",
+        "2": "- **Fast & Simple**: 2 of 3 actions a turn, one contract wins, done in 15-35 minutes. When we argue about adding a rule or step, it says keep turns short and the rules light.\n- **Steer the Heat**: every Shuttle and Hypergate also moves the Space Force, so each move is a chance to point it at a rival. When we argue about movement or the Space Force, it says the player must always be able to see and plan where it goes.\n- **Hidden Deals**: secret hands and face-down cards on the Planets; peeking, swapping and bluffing about what's where. When we argue about what to show on screen, it says keep each player's cards and the Planet cards hidden unless a rule reveals them.",
+        "3": "You're a smuggler new to the Sirius system, out to make your name with one big score.\nYou hop between 12 Planets by Shuttle and Hypergate, bartering for the right Contraband.\nEvery trade leaves Evidence behind, and the Space Force follows every move you make.\nSo you lead them onto your rivals' trail instead of yours.\nFill one Contract and you win, or be the cleanest smuggler left when someone else gets caught.\n**One line:** Race rival smugglers to fill one secret contract while you steer the Space Force onto their trail",
+        "4": "**You pick 2 of your 3 actions to move and barter, then the Space Force follows your move, so you can gather the right Contraband for a Contract while the heat lands on someone else**\n- **Most often:** Barter\n- **Each step:** the Space Force and your locked action are in the way; you Shuttle, Hypergate or Barter; you get a new card (or the Contract), and the Space Force moves toward or away from rivals' Evidence"
+      },
+      "feelings": [
+        "Challenge: outthinking everyone, 2-4 turns ahead",
+        "Drama: steering the Space Force onto a rival"
+      ],
+      "feeling": "outthinking rivals while steering the heat onto them",
+      "pillars": [
+        {
+          "name": "Fast & Simple",
+          "means": "2 of 3 actions a turn, one contract wins, done in 15-35 minutes",
+          "settles": "keep turns short and the rules light"
+        },
+        {
+          "name": "Steer the Heat",
+          "means": "every Shuttle and Hypergate also moves the Space Force, so each move is a chance to point it at a rival",
+          "settles": "the player must always be able to see and plan where the Space Force goes"
+        },
+        {
+          "name": "Hidden Deals",
+          "means": "secret hands and face-down cards on the Planets; peeking, swapping and bluffing about what's where",
+          "settles": "keep cards hidden unless a rule reveals them"
+        }
+      ],
+      "oneliner": "Race rival smugglers to fill one secret contract while you steer the Space Force onto their trail",
+      "loop": "You pick 2 of your 3 actions to move and barter, then the Space Force follows your move, so you can gather the right Contraband for a Contract while the heat lands on someone else"
+    },
+    "feelings": {},
+    "feelings-gdd": {},
+    "pillars": {},
+    "pillars-gdd": {},
+    "pitch-ask": {
+      "research": null,
+      "brief": null
+    },
+    "prior-art": {},
+    "pitch": {},
+    "pitch-gdd": {},
+    "loop": {},
+    "loop-gdd": {},
+    "platform": {
+      "platform": null
+    },
+    "platform-gdd": {},
+    "platform-rules": {
+      "chapters": {
+        "5": "- **Where:** at a computer in a web browser (GitHub Pages), and someone on a phone can open it too\n- **First:** computer; the phone might need too much extra tech\n- **Who plays:** on one computer against the computer; online against friends or the computer\n- **The computer as opponent:** yes, and it has to be good"
+      },
+      "platform": "computer (web browser) first; one computer against the computer, or online against friends or the computer; the computer opponent must be good"
+    },
+    "clash": {},
+    "clash-review": {},
+    "clashes": {
+      "clashes": null
+    },
+    "clashes-gdd": {},
+    "scope": {
+      "chapters": "**Must:** The rules as written (with the Booster rule: shuttle gains 1, spend any number for +1 Planet each, the Space Force still moves 1, a Booster spent on a Hypergate sends the Space Force out the opposite Hypergate) · Online play with friends (and the computer) · Space Force preview (see where it will land before you move) · Traps\n**Should:** Computer opponent (a good one)\n**Could:** Tutorial with progressive hints\n**Won't:** Asymmetrical powers (everyone plays the same rules: keeps it Fast & Simple) · Player aid (the screen shows card abilities and where the Space Force goes) · Booster on Evidence capture (an old test rule, dropped) · Undercover Agent mode (\"it just doesn't work. i'm abandoning it\")\n**Smallest version that still gives \"the challenge of outthinking everyone, and the drama of a cat-and-mouse chase\":** the slice, next\n**Someday platforms:** phones eventually; if this goes well, a Unity version on Steam someday\n\n| Idea | MoSCoW | Effort | Impact | Box |\n|---|---|---|---|---|\n| The rules as written | Must | High (the whole rules engine: Planets, Hypergates, Space Force, 10 card abilities, two ways to win) | High | Big project |\n| Online play with friends | Must | High (a game server, rooms, each player's hand kept secret) | High | Big project |\n| Space Force preview | Must | Low (the rules engine already works out its move; draw it on the board) | High | Quick win |\n| Traps | Must | Low (one more card type, the art already exists) | High | Quick win |\n| Computer opponent (a good one) | Should | High (it has to plan ahead and bluff with hidden cards) | High | Big project |\n| Tutorial with progressive hints | Could | High (scripted lessons and hints, best built after playtests) | Low | Avoid for now |\n| Asymmetrical powers | Won't | High | Low | Avoid |\n| Player aid | Won't | Low | Low | Fill-in |\n| Booster on Evidence capture | Won't | Low | Low | Fill-in |",
+      "musts": [
+        "The rules as written (with the Booster rule)",
+        "Online play with friends (and the computer)",
+        "Space Force preview",
+        "Traps"
+      ]
+    },
+    "slice": {
+      "chapters": {
+        "6": "**Must:** The rules as written (with the Booster rule: shuttle gains 1, spend any number for +1 Planet each, the Space Force still moves 1, a Booster spent on a Hypergate sends the Space Force out the opposite Hypergate) · Online play with friends (and the computer) · Space Force preview (see where it will land before you move) · Traps\n**Should:** Computer opponent (a good one)\n**Could:** Tutorial with progressive hints\n**Won't:** Asymmetrical powers (everyone plays the same rules: keeps it Fast & Simple) · Player aid (the screen shows card abilities and where the Space Force goes) · Booster on Evidence capture (an old test rule, dropped) · Undercover Agent mode (\"it just doesn't work. i'm abandoning it\")\n**Smallest version that still gives \"the challenge of outthinking everyone, and the drama of a cat-and-mouse chase\":** the vertical slice below\n**Someday platforms:** phones eventually; if this goes well, a Unity version on Steam someday\n\n| Idea | MoSCoW | Effort | Impact | Box |\n|---|---|---|---|---|\n| The rules as written | Must | High (the whole rules engine: Planets, Hypergates, Space Force, 10 card abilities, two ways to win) | High | Big project |\n| Online play with friends | Must | High (a game server, rooms, each player's hand kept secret) | High | Big project |\n| Space Force preview | Must | Low (the rules engine already works out its move; draw it on the board) | High | Quick win |\n| Traps | Must | Low (one more card type, the art already exists) | High | Quick win |\n| Computer opponent (a good one) | Should | High (it has to plan ahead and bluff with hidden cards) | High | Big project |\n| Tutorial with progressive hints | Could | High (scripted lessons and hints, best built after playtests) | Low | Avoid for now |\n| Asymmetrical powers | Won't | High | Low | Avoid |\n| Player aid | Won't | Low | Low | Fill-in |\n| Booster on Evidence capture | Won't | Low | Low | Fill-in |\n\n**Vertical slice:**\n- The full board: 12 Planets, the random Hypergate links and the cards dealt face down\n- 2 players on one computer: you against a simple stand-in computer player, so your hand stays hidden\n- Your turn: pick 2 of 3 actions (Shuttle, Hypergate, Barter), with last turn's second action locked\n- Boosters, with your Booster rule: spend for +1 Planet each, one spent on a Hypergate sends the Space Force out the other one\n- The Space Force following every move, with the preview showing where it will land and whose Evidence it grabs\n- Evidence: placing it, recovering it, the Space Force collecting it\n- Both ways to win: fill a Contract, or be the cleanest smuggler when someone is caught\n- 3 Contraband abilities that steer the heat: Inside Man, Framed, Chartered Ship\n- Traps\n- Not yet: the other 7 Contraband abilities, online play, the good computer opponent, 3-4 players, the tutorial",
+        "7": "- The Undercover Agent mode detracted from the core game (it's cut)\n- A good computer opponent is hard when hands and Planet cards are hidden\n- Online play must keep each hand secret from the others\n- Space Force edge cases still open (straight across the sun, High Alert direction)\n- The 12 Planets, Hypergate links and Contract recipes aren't written down yet (the board is in an unread PDF)\n- The 12-Planet board has to stay readable on a smaller screen\n- Open: What worries you most about the game on a screen compared with at a table?\n- Needs research: How digital board games build computer players that handle hidden cards\n- Needs research: How to run online rooms that keep each player's hand secret\n- Needs research: How digital board games show a rival's move so you can follow it"
+      },
+      "slice": [
+        "The full board: 12 Planets, the random Hypergate links and the cards dealt face down",
+        "2 players on one computer: you against a simple stand-in computer player, so your hand stays hidden",
+        "Your turn: pick 2 of 3 actions (Shuttle, Hypergate, Barter), with last turn's second action locked",
+        "Boosters, with your Booster rule: spend for +1 Planet each, one spent on a Hypergate sends the Space Force out the other one",
+        "The Space Force following every move, with the preview showing where it will land and whose Evidence it grabs",
+        "Evidence: placing it, recovering it, the Space Force collecting it",
+        "Both ways to win: fill a Contract, or be the cleanest smuggler when someone is caught",
+        "3 Contraband abilities that steer the heat: Inside Man, Framed, Chartered Ship",
+        "Traps",
+        "Not yet: the other 7 Contraband abilities, online play, the good computer opponent, 3-4 players, the tutorial"
+      ],
+      "sketches": [
+        {
+          "name": "S03 Barter choice",
+          "question": "Are the four Barter options clear on a screen?"
+        },
+        {
+          "name": "S04 Trap reveal",
+          "question": "Does springing a Trap feel like a moment?"
+        }
+      ],
+      "questions": [
+        "How do digital board games build computer players that handle hidden cards?",
+        "How do you run online rooms that keep each player's hand secret?",
+        "How do digital board games show a rival's move so you can follow it?"
+      ],
+      "later": [
+        "Does anything carry over between games (stats, unlocks), or is each game on its own?",
+        "What should it sound like?"
+      ]
+    },
+    "change": {}
+  },
+  "retries": {},
+  "finished": [
+    "path",
+    "welcome",
+    "welcome-rules",
+    "decides",
+    "decides-gdd",
+    "feelings",
+    "feelings-gdd",
+    "pillars",
+    "pillars-gdd",
+    "pitch-ask",
+    "prior-art",
+    "pitch",
+    "pitch-gdd",
+    "loop",
+    "loop-gdd",
+    "platform",
+    "platform-gdd",
+    "platform-rules",
+    "platform-rules-gdd",
+    "clash",
+    "clash-review",
+    "clashes",
+    "clashes-gdd",
+    "scope",
+    "scope-gdd",
+    "slice",
+    "slice-gdd",
+    "change",
+    "change-gdd",
+    "lock-show",
+    "lock",
+    "locked"
+  ],
+  "skipped": [
+    "welcome",
+    "feelings",
+    "feelings-gdd",
+    "pillars",
+    "pillars-gdd",
+    "pitch-ask",
+    "prior-art",
+    "pitch",
+    "pitch-gdd",
+    "loop",
+    "loop-gdd",
+    "platform",
+    "platform-gdd",
+    "clash",
+    "clash-review",
+    "clashes",
+    "clashes-gdd",
+    "change"
+  ],
+  "blocked": null,
+  "startedAt": null,
+  "given": {},
+  "entered": null,
+  "said": null,
+  "flow": null,
+  "ask": null,
+  "boxes": [],
+  "opened": null,
+  "back": null,
+  "asked": {
+    "decides": {
+      "decision": "ask",
+      "title": "What Your Rulebook Decides",
+      "fields": [
+        {
+          "field": "feel.target",
+          "what": "The feelings",
+          "line": "define.rules.ok",
+          "status": "missing",
+          "why": "not in the design document yet"
+        },
+        {
+          "field": "feel.know",
+          "what": "How we'll know a player feels it",
+          "line": "define.rules.ok",
+          "status": "missing",
+          "why": "not in the design document yet"
+        },
+        {
+          "field": "pillars",
+          "what": "The 3 pillars",
+          "line": "define.rules.ok",
+          "status": "missing",
+          "why": "not in the design document yet"
+        },
+        {
+          "field": "pitch.oneliner",
+          "what": "The one-liner",
+          "line": "define.rules.ok",
+          "status": "missing",
+          "why": "not in the design document yet"
+        },
+        {
+          "field": "pitch.lines",
+          "what": "The pitch, in a few lines",
+          "line": "define.rules.ok",
+          "status": "missing",
+          "why": "not in the design document yet"
+        },
+        {
+          "field": "loop",
+          "what": "The core loop",
+          "line": "define.rules.ok",
+          "status": "missing",
+          "why": "not in the design document yet"
+        }
+      ],
+      "said": [
+        "define.rules",
+        "define.rules.ok"
+      ]
+    },
+    "platform-rules": {
+      "decision": "confirm",
+      "title": "Platform & Play",
+      "fields": [
+        {
+          "field": "platform.where",
+          "what": "Where it's played, and what the player holds",
+          "line": "define.platform.where",
+          "status": "unsure",
+          "why": "the design document has \"since this will likely be built for github pages, someone on the phone can also access it. (my reading)\", not settled"
+        },
+        {
+          "field": "platform.first",
+          "what": "The first platform",
+          "line": "define.platform.first",
+          "status": "unsure",
+          "why": "the design document has \"computer, the phone might require too much extra tech (my reading)\", not settled"
+        },
+        {
+          "field": "players.who",
+          "what": "Who else plays",
+          "line": "define.platform.who",
+          "status": "unsure",
+          "why": "the design document has \"local against AI, online against friends/ai (my reading)\", not settled"
+        },
+        {
+          "field": "computer.ai",
+          "what": "Whether the computer must play it",
+          "line": "define.platform.ai",
+          "status": "missing",
+          "why": "not in the design document yet"
+        }
+      ],
+      "said": [
+        "define.platform.now",
+        "any.keep",
+        "define.platform.where",
+        "define.platform.first",
+        "define.platform.who",
+        "define.platform.ai"
+      ]
+    },
+    "scope": {
+      "decision": "ask",
+      "title": "Scope, First Pass",
+      "fields": [
+        {
+          "field": "scope.smallest",
+          "what": "The smallest version that still gives the feeling (a new idea; a finished game gets a proposed slice instead)",
+          "line": "define.scope.first",
+          "status": "missing",
+          "why": "not in the design document yet"
+        },
+        {
+          "field": "scope.musts",
+          "what": "Must, should, could or won't, for each idea",
+          "line": "define.scope.need",
+          "status": "missing",
+          "why": "not in the design document yet"
+        },
+        {
+          "field": "platform.someday",
+          "what": "The someday platforms (asked once the features are sorted)",
+          "line": "define.scope.someday",
+          "status": "missing",
+          "why": "not in the design document yet"
+        }
+      ],
+      "said": [
+        "define.scope.intro",
+        "define.scope.need",
+        "define.scope.someday",
+        "define.scope.wont",
+        "any.keep"
+      ]
+    },
+    "slice": {
+      "decision": "ask",
+      "title": "Scope, First Pass",
+      "fields": [
+        {
+          "field": "scope.slice",
+          "what": "The vertical slice",
+          "line": "define.scope.slice.ok",
+          "status": "missing",
+          "why": "not in the design document yet"
+        }
+      ],
+      "said": [
+        "define.scope.chart.here",
+        "define.scope.slice.list",
+        "define.scope.slice.ok",
+        "define.scope.report"
+      ]
+    }
+  },
+  "lastAsk": {
+    "step": "slice",
+    "lines": [
+      "define.scope.slice.ok"
+    ]
+  },
+  "activeAt": 1794721572613,
+  "shownOpening": "scope"
+}

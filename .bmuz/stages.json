@@ -1,0 +1,22 @@
+[
+  {
+    "n": 1,
+    "pipeline": "ideate",
+    "status": "done",
+    "finished": 22,
+    "record": ".bmuz/stages/1-ideate",
+    "movedOn": 1794632454295,
+    "to": "define",
+    "at": null
+  },
+  {
+    "n": 2,
+    "pipeline": "define",
+    "status": "done",
+    "finished": 32,
+    "record": ".bmuz/stages/2-define",
+    "movedOn": 1794721655558,
+    "to": "design",
+    "at": null
+  }
+]

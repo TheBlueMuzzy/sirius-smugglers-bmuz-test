@@ -1,0 +1,18 @@
+{
+  "id": "B002",
+  "level": "P1",
+  "title": "Concept lock gate ignores \"lock it\"",
+  "bug": "B002 · Concept lock gate ignores \"lock it\" · P1 — a feature doesn't work",
+  "dirtyAtPick": [
+    ".planning/GDD.md",
+    ".planning/project-page.html",
+    ".planning/research/define-lock.md",
+    ".planning/research/fields.json",
+    ".planning/research/ideate-page.md",
+    ".planning/research/ideate-so-far.json",
+    ".planning/research/ideate-so-far.md",
+    ".planning/research/shared.json",
+    ".planning/research/shared.md",
+    "bmuz.json"
+  ]
+}

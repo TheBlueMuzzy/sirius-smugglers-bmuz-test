@@ -1,0 +1,1199 @@
+{
+  "pipeline": "ideate",
+  "current": null,
+  "status": "done",
+  "results": {
+    "rounds": null,
+    "chapters": {
+      "6": [
+        {
+          "text": "Clear: ignore the other tabs in the rules regarding the secret sabateuer mode. it just doesn't work. i'm abandoning it and dont' want to pursue it.",
+          "his": true
+        }
+      ]
+    },
+    "moments": null,
+    "choice": null,
+    "more": null,
+    "idea": "i've got a game that's already completed (board game) and I'm ready to turn it into a digital game. I've got a google drive for you to look at that includes rules and content files as well as art assets",
+    "spark": "",
+    "unsure": false,
+    "name": "Sirius Smugglers",
+    "links": [
+      "https://drive.google.com/drive/folders/0B6wW-qObcSYFZEtBcldPU1BnTWs"
+    ],
+    "files": [],
+    "pasted": [],
+    "stands": "a finished game: written rules, played",
+    "finished": true,
+    "played": true,
+    "sofar": {
+      "1": {
+        "fixed": [
+          {
+            "text": "fast, simple, deep strategy game",
+            "his": true,
+            "source": "SiriusSmugglers/Rules/Rules.txt"
+          },
+          {
+            "text": "Enjoy, and think 2-4 turns ahead!",
+            "his": true,
+            "source": "SiriusSmugglers/Rules/Rules.txt"
+          },
+          {
+            "text": "Unfortunately, every trade for contraband on a planet leaves behind evidence to be found. Fortunately, you can tip off the Space Force for where to find someone else's evidence.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          "The tension: race to find and fill one contract while the Space Force closes in, and steer it onto your rivals instead of you."
+        ],
+        "ideas": [],
+        "open": []
+      },
+      "3": {
+        "fixed": [
+          {
+            "text": "This system is as corrupt as dark matter is dark. You’ll fit right in, I’m sure.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "You’ll be runnin’ from the Space Force the whole time, though. Unless, of course, you can give ‘em the scent of a rival smuggler to track.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "You're a smuggler, new to the Sirius system. To make a name for yourself, you'll need to scour the planets for a contract and stay one hyperjump ahead of the Space Force tracking your every move.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "You win by completing a single contract, or having the least heat when another Smuggler is caught by the Space Force.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "a competitive game of hidden information gathering, set collection, pick up and deliver, and path optimization, with a splash of take that",
+            "his": true,
+            "source": "SiriusSmugglers/Video Outline - long"
+          },
+          "Earlier versions were called Black Market (rockets, communal contracts, 2-symbol contracts); the current Sirius Smugglers rules replace them."
+        ],
+        "ideas": [
+          "A Cowboy Bebop themed version was brainstormed once (lists of goods, planets and characters in a Cowboy Bebop folder)."
+        ],
+        "open": []
+      },
+      "4": {
+        "fixed": [
+          {
+            "text": "Shuttle, Hypergate, and Barter your way to become a legend as a Sirius Smuggler.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Whenever possible, try to manipulate the Space Force so that they collect the other players’ Evidence tokens!",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          "Each turn: pick 2 of 3 actions (Shuttle, Hypergate, Barter); your second one is locked next turn. Barter to dig for the right Contraband and find a Contract, leaving Evidence behind; move so the Space Force follows someone else."
+        ],
+        "ideas": [],
+        "open": []
+      },
+      "5": {
+        "fixed": [
+          {
+            "text": "Player Count: 2-4",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Duration: 15-35 minutes",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          "A Tabletopia (online tabletop) version was made: its card images and templates are in the Tabletopia folder."
+        ],
+        "ideas": [],
+        "open": [
+          "Where is the digital game played first: computer, phone, or both?",
+          "Do people play together online, live or taking turns over hours, or on one screen passed around?",
+          "Each player has a secret hand: on one shared screen, how do players keep their hands hidden?"
+        ]
+      },
+      "6": {
+        "fixed": [],
+        "ideas": [],
+        "open": [
+          "Is the optional Undercover Agent mode part of the digital game, later, or out?",
+          "What's the smallest version you'd want to play first: 2 players, or all 2-4 right away?"
+        ]
+      },
+      "7": {
+        "fixed": [
+          {
+            "text": "Unfortunately this just isn't quite right and I think It detracts from the core game a little too much.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          "That comment is about the Undercover Agent mode."
+        ],
+        "ideas": [],
+        "open": [
+          "What worries you most about the game on a screen compared with at a table?"
+        ]
+      },
+      "8": {
+        "fixed": [
+          {
+            "text": "1 Board",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "10 Contract cards",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "50 Contraband cards",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "12 Hypergate tokens",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "12 Booster tokens",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "24 Evidence tokens (6/player)",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          "Also: 4 Smuggler figurines, 1 Space Force figurine, a 2nd Action ('X') token per player, 1 Cosmo token (first action), 5 optional Undercover tokens.",
+          {
+            "text": "Without looking at them, shuffle 2 Contract cards and 10 Contraband cards together. Randomly place those cards face down around the board, one on each of the 12 Planets.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "From the Contraband deck, deal 3 Contraband cards to each player to form their hand.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Randomly place the Hypergate tokens face up on the Hypergate spots between Planets. Ensure that no Hypergates are next to their named Planet.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Place the Space Force figurine on Planet Atmo.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Each player chooses their Smuggler figurine and takes the 6 Evidence tokens of the same color. They also take the matching 2nd Action token.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Starting with that player, in clockwise order each player places their Smuggler figurine on any unoccupied non-ringed Planet.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Place the Cosmo token on any of your uncovered Action spaces. Then perform that Action.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Place your 2nd Action token on any of your uncovered Action spaces. Then perform that Action.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Pass the Cosmo token to the player on your left. Your turn is over.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Each turn you will leave one action covered by your ‘X’ token.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Move one Planet left or right and gain a Booster token.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Move one Planet left or right and discard any number of your Booster tokens. For each Booster token you discard, move an additional Planet in the same direction.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "There are only 12 Booster tokens. If the supply runs out, you do not collect one.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Choose one of the two Hypergates connected to the Planet you are on. Move to the Planet marked on that Hypergate.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Place one of your remaining Evidence tokens on this Planet.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Take the card on this Planet, and put it into your hand.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "If you already have the three correct Contraband in your hand, reveal the contract card - YOU WIN!",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "If you don’t have the correct Contraband cards in your hand, return the contract card to that Planet FACE UP.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Place any one of the cards in your hand on the Planet face down.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Place any one of the cards in your hand on the Planet face up and then perform the ability on the card.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Whenever they land on a Planet with Evidence tokens, they collect them. If a player is on a Planet they land on, they’ll collect an Evidence token directly from them as well.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "After a player uses the Shuttle action, the Space Force will shuttle one Planet towards that player.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "They will never shuttle more than one Planet, even if the player shuttles multiple Planets by discarding their Booster tokens.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "If the Space Force and the active player are on directly opposite sides of the sun, the Space Force will not move.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "The Space Force will mimic which Hypergate the player uses on their respective Planet.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "However, any movement from using an ability on a Contraband card will not cause the Space Force to move.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "The Space Force will only collect Evidence the moment when they land on a Planet.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "If you have no more Evidence tokens to place, you do not place one.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Whenever you land on a Planet with one of your Evidence tokens, recover it.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Players do this by performing the Barter action on a Planet with a Contract card while holding the 3 matching Contraband symbols.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "The Space Force collects all 6 of at least one player’s Evidence tokens, but you have the least Evidence collected.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "The UA works for the Space Force, and so will secretly be working against the other players.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Have both Contracts in your hand.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "You cannot lose by having your Evidence tokens collected by the Space Force.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          }
+        ],
+        "ideas": [
+          {
+            "text": "Use a booster to prevent the Spaceforce from moving…. Or maybe the spaceforce goes out the opposite hypergate?",
+            "his": true
+          },
+          {
+            "text": "Start on any planet that shares a color with your meeple",
+            "his": true
+          },
+          {
+            "text": "Asymmetrical Powers",
+            "his": true
+          },
+          {
+            "text": "Gain 1 Booster whenever any evidence token is captured",
+            "his": true
+          },
+          {
+            "text": "IDEA: TRAPS. Players start with 2 Traps and 1 Contraband. Traps are played face down. When someone barters on a Trap, they must show it. The action is resolved and the card is discarded.",
+            "his": true
+          },
+          {
+            "text": "Comet token? Orbit token?",
+            "his": true
+          },
+          "Trap card art A–H already exists in the Tabletopia and print folders."
+        ],
+        "open": [
+          "Your rules say the first player is whoever most recently stole something. Who goes first in the digital game?",
+          "Your rules say the player with the least Evidence collected wins when someone is arrested. What if two players tie for least?",
+          "Your Blackmail card says peek at their hand and exchange 1 card with them. Do you pick both cards, or does the other player choose what they give?",
+          "High Alert moves every Smuggler one Planet away from the Space Force. Which way does a Smuggler go who's on the Space Force's Planet, or straight across from it?"
+        ]
+      },
+      "9": {
+        "fixed": [
+          {
+            "text": "Blackmail - Choose another Smuggler. Peek at their hand and exchange 1 card with them.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Call In A Favor - Choose ringed or non-ringed. Swap two cards on Planets of that type.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Chartered Ship - Move 2 Planets left or right. Gain 2 Boosters if you move towards the Space Force.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Cover Your Tracks - Spend 0-6 Boosters to collect that much of your Evidence from any Planets.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Framed - Move another Smuggler’s Evidence token to this Planet and collect yours.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "High Alert - All Smugglers move one Planet away from the Space Force and lose a Booster.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Inside Man - Move the Space Force one Planet left or right. Peek at the card on that Planet.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Shady Dealings - Peek at a card on any Planet. You may exchange it with a card from your hand.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Stolen Stash - Steal 1 Booster from each Smuggler and clear your Action tokens.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          {
+            "text": "Stowaway - Hypergate. Gain 1 Booster for each Smuggler on that Planet, including you.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          "The Tabletopia card art matches this list: 10 abilities in 5 colours (R, Y, P, G, B) = 50 Contraband cards.",
+          "10 Contract card images exist, each named for a crime boss (Etyp Rowg, Veshar Keev, Anook Leshev, Nahan Salg, Muzilius Aul, Wexlain Nol, Demgin Frow, Mibdar Blod, Slevin Grex, Baxal Kalax): the images weren't looked at."
+        ],
+        "ideas": [],
+        "open": [
+          "Your rules list 10 Contraband abilities; the card spreadsheets hold older lists (Double Or Nothing, Sabotage, Spy Network…). Is the rules list the final one?",
+          "Which 3 Contraband symbols does each of the 10 Contracts need?",
+          "What are the 12 Planets' names, which are ringed, and which Planet does each Hypergate lead to? (Only Atmo is named in the rules; the board is in a PDF that wasn't read.)"
+        ]
+      },
+      "10": {
+        "fixed": [
+          "Every game deals the 12 Planets' cards and the Hypergate links at random, so each board is different."
+        ],
+        "ideas": [],
+        "open": [
+          "Does anything carry over between games (stats, unlocks), or is each game on its own?"
+        ]
+      },
+      "11": {
+        "fixed": [],
+        "ideas": [],
+        "open": [
+          "Can you play against the computer? If so, how good should it be?",
+          "Online with other people: friends by invite code, strangers, or both?"
+        ]
+      },
+      "12": {
+        "fixed": [
+          {
+            "text": "Good luck, Smuggler… You’ll need it!",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          },
+          "Finished card and board art exists for print and Tabletopia (Contraband, Contracts, Traps, card backs, board, sell sheet, Illustrator files): listed but not looked at yet."
+        ],
+        "ideas": [],
+        "open": [
+          "Should the digital game use your existing card and board art as it is, or a new look?",
+          "What should it sound like?"
+        ]
+      },
+      "14": {
+        "fixed": [
+          {
+            "text": "It is often best to use the Barter action as your first action each turn, however there will be times where using Shuttle and Hypergate in the same turn is strategically better.",
+            "his": true,
+            "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+          }
+        ],
+        "ideas": [
+          {
+            "text": "Create player aid cards for key elements",
+            "his": true
+          }
+        ],
+        "open": []
+      }
+    },
+    "convert": "yes",
+    "fresh": "no",
+    "rulesask": "no",
+    "questions": [
+      "When two players tie for least Evidence, is it a shared win or does the most Boosters break the tie? (Rulebook)",
+      "How good should the computer opponent be? (Players & Opponents)"
+    ],
+    "sketches": [
+      {
+        "name": "Space Force preview",
+        "question": "Before you move, can you see at a glance where the Space Force will go and whose Evidence it will grab?"
+      },
+      {
+        "name": "Action picker",
+        "question": "Does picking 2 of 3 actions, with last turn's second one locked, feel quick and clear on a screen?"
+      }
+    ],
+    "onward": "define"
+  },
+  "resultsBy": {
+    "idea": {
+      "idea": "i've got a game that's already completed (board game) and I'm ready to turn it into a digital game. I've got a google drive for you to look at that includes rules and content files as well as art assets",
+      "spark": "",
+      "unsure": false,
+      "name": ""
+    },
+    "material": {
+      "links": [
+        "https://drive.google.com/drive/folders/0B6wW-qObcSYFZEtBcldPU1BnTWs"
+      ],
+      "files": [],
+      "pasted": []
+    },
+    "read": {
+      "name": "Sirius Smugglers",
+      "stands": "a finished game: written rules, played",
+      "finished": true,
+      "played": true,
+      "sofar": {
+        "1": {
+          "fixed": [
+            {
+              "text": "fast, simple, deep strategy game",
+              "his": true,
+              "source": "SiriusSmugglers/Rules/Rules.txt"
+            },
+            {
+              "text": "Enjoy, and think 2-4 turns ahead!",
+              "his": true,
+              "source": "SiriusSmugglers/Rules/Rules.txt"
+            },
+            {
+              "text": "Unfortunately, every trade for contraband on a planet leaves behind evidence to be found. Fortunately, you can tip off the Space Force for where to find someone else's evidence.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            "The tension: race to find and fill one contract while the Space Force closes in, and steer it onto your rivals instead of you."
+          ],
+          "ideas": [],
+          "open": []
+        },
+        "3": {
+          "fixed": [
+            {
+              "text": "This system is as corrupt as dark matter is dark. You’ll fit right in, I’m sure.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "You’ll be runnin’ from the Space Force the whole time, though. Unless, of course, you can give ‘em the scent of a rival smuggler to track.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "You're a smuggler, new to the Sirius system. To make a name for yourself, you'll need to scour the planets for a contract and stay one hyperjump ahead of the Space Force tracking your every move.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "You win by completing a single contract, or having the least heat when another Smuggler is caught by the Space Force.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "a competitive game of hidden information gathering, set collection, pick up and deliver, and path optimization, with a splash of take that",
+              "his": true,
+              "source": "SiriusSmugglers/Video Outline - long"
+            },
+            "Earlier versions were called Black Market (rockets, communal contracts, 2-symbol contracts); the current Sirius Smugglers rules replace them."
+          ],
+          "ideas": [
+            "A Cowboy Bebop themed version was brainstormed once (lists of goods, planets and characters in a Cowboy Bebop folder)."
+          ],
+          "open": []
+        },
+        "4": {
+          "fixed": [
+            {
+              "text": "Shuttle, Hypergate, and Barter your way to become a legend as a Sirius Smuggler.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Whenever possible, try to manipulate the Space Force so that they collect the other players’ Evidence tokens!",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            "Each turn: pick 2 of 3 actions (Shuttle, Hypergate, Barter); your second one is locked next turn. Barter to dig for the right Contraband and find a Contract, leaving Evidence behind; move so the Space Force follows someone else."
+          ],
+          "ideas": [],
+          "open": []
+        },
+        "5": {
+          "fixed": [
+            {
+              "text": "Player Count: 2-4",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Duration: 15-35 minutes",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            "A Tabletopia (online tabletop) version was made: its card images and templates are in the Tabletopia folder."
+          ],
+          "ideas": [],
+          "open": [
+            "Where is the digital game played first: computer, phone, or both?",
+            "Do people play together online, live or taking turns over hours, or on one screen passed around?",
+            "Each player has a secret hand: on one shared screen, how do players keep their hands hidden?"
+          ]
+        },
+        "6": {
+          "fixed": [],
+          "ideas": [],
+          "open": [
+            "Is the optional Undercover Agent mode part of the digital game, later, or out?",
+            "What's the smallest version you'd want to play first: 2 players, or all 2-4 right away?"
+          ]
+        },
+        "7": {
+          "fixed": [
+            {
+              "text": "Unfortunately this just isn't quite right and I think It detracts from the core game a little too much.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            "That comment is about the Undercover Agent mode."
+          ],
+          "ideas": [],
+          "open": [
+            "What worries you most about the game on a screen compared with at a table?"
+          ]
+        },
+        "8": {
+          "fixed": [
+            {
+              "text": "1 Board",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "10 Contract cards",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "50 Contraband cards",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "12 Hypergate tokens",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "12 Booster tokens",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "24 Evidence tokens (6/player)",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            "Also: 4 Smuggler figurines, 1 Space Force figurine, a 2nd Action ('X') token per player, 1 Cosmo token (first action), 5 optional Undercover tokens.",
+            {
+              "text": "Without looking at them, shuffle 2 Contract cards and 10 Contraband cards together. Randomly place those cards face down around the board, one on each of the 12 Planets.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "From the Contraband deck, deal 3 Contraband cards to each player to form their hand.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Randomly place the Hypergate tokens face up on the Hypergate spots between Planets. Ensure that no Hypergates are next to their named Planet.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Place the Space Force figurine on Planet Atmo.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Each player chooses their Smuggler figurine and takes the 6 Evidence tokens of the same color. They also take the matching 2nd Action token.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Starting with that player, in clockwise order each player places their Smuggler figurine on any unoccupied non-ringed Planet.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Place the Cosmo token on any of your uncovered Action spaces. Then perform that Action.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Place your 2nd Action token on any of your uncovered Action spaces. Then perform that Action.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Pass the Cosmo token to the player on your left. Your turn is over.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Each turn you will leave one action covered by your ‘X’ token.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Move one Planet left or right and gain a Booster token.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Move one Planet left or right and discard any number of your Booster tokens. For each Booster token you discard, move an additional Planet in the same direction.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "There are only 12 Booster tokens. If the supply runs out, you do not collect one.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Choose one of the two Hypergates connected to the Planet you are on. Move to the Planet marked on that Hypergate.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Place one of your remaining Evidence tokens on this Planet.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Take the card on this Planet, and put it into your hand.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "If you already have the three correct Contraband in your hand, reveal the contract card - YOU WIN!",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "If you don’t have the correct Contraband cards in your hand, return the contract card to that Planet FACE UP.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Place any one of the cards in your hand on the Planet face down.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Place any one of the cards in your hand on the Planet face up and then perform the ability on the card.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Whenever they land on a Planet with Evidence tokens, they collect them. If a player is on a Planet they land on, they’ll collect an Evidence token directly from them as well.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "After a player uses the Shuttle action, the Space Force will shuttle one Planet towards that player.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "They will never shuttle more than one Planet, even if the player shuttles multiple Planets by discarding their Booster tokens.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "If the Space Force and the active player are on directly opposite sides of the sun, the Space Force will not move.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "The Space Force will mimic which Hypergate the player uses on their respective Planet.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "However, any movement from using an ability on a Contraband card will not cause the Space Force to move.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "The Space Force will only collect Evidence the moment when they land on a Planet.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "If you have no more Evidence tokens to place, you do not place one.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Whenever you land on a Planet with one of your Evidence tokens, recover it.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Players do this by performing the Barter action on a Planet with a Contract card while holding the 3 matching Contraband symbols.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "The Space Force collects all 6 of at least one player’s Evidence tokens, but you have the least Evidence collected.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "The UA works for the Space Force, and so will secretly be working against the other players.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Have both Contracts in your hand.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "You cannot lose by having your Evidence tokens collected by the Space Force.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            }
+          ],
+          "ideas": [
+            {
+              "text": "Use a booster to prevent the Spaceforce from moving…. Or maybe the spaceforce goes out the opposite hypergate?",
+              "his": true
+            },
+            {
+              "text": "Start on any planet that shares a color with your meeple",
+              "his": true
+            },
+            {
+              "text": "Asymmetrical Powers",
+              "his": true
+            },
+            {
+              "text": "Gain 1 Booster whenever any evidence token is captured",
+              "his": true
+            },
+            {
+              "text": "IDEA: TRAPS. Players start with 2 Traps and 1 Contraband. Traps are played face down. When someone barters on a Trap, they must show it. The action is resolved and the card is discarded.",
+              "his": true
+            },
+            {
+              "text": "Comet token? Orbit token?",
+              "his": true
+            },
+            "Trap card art A–H already exists in the Tabletopia and print folders."
+          ],
+          "open": [
+            "Your rules say the first player is whoever most recently stole something. Who goes first in the digital game?",
+            "Your rules say the player with the least Evidence collected wins when someone is arrested. What if two players tie for least?",
+            "Your Blackmail card says peek at their hand and exchange 1 card with them. Do you pick both cards, or does the other player choose what they give?",
+            "High Alert moves every Smuggler one Planet away from the Space Force. Which way does a Smuggler go who's on the Space Force's Planet, or straight across from it?"
+          ]
+        },
+        "9": {
+          "fixed": [
+            {
+              "text": "Blackmail - Choose another Smuggler. Peek at their hand and exchange 1 card with them.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Call In A Favor - Choose ringed or non-ringed. Swap two cards on Planets of that type.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Chartered Ship - Move 2 Planets left or right. Gain 2 Boosters if you move towards the Space Force.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Cover Your Tracks - Spend 0-6 Boosters to collect that much of your Evidence from any Planets.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Framed - Move another Smuggler’s Evidence token to this Planet and collect yours.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "High Alert - All Smugglers move one Planet away from the Space Force and lose a Booster.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Inside Man - Move the Space Force one Planet left or right. Peek at the card on that Planet.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Shady Dealings - Peek at a card on any Planet. You may exchange it with a card from your hand.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Stolen Stash - Steal 1 Booster from each Smuggler and clear your Action tokens.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            {
+              "text": "Stowaway - Hypergate. Gain 1 Booster for each Smuggler on that Planet, including you.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            "The Tabletopia card art matches this list: 10 abilities in 5 colours (R, Y, P, G, B) = 50 Contraband cards.",
+            "10 Contract card images exist, each named for a crime boss (Etyp Rowg, Veshar Keev, Anook Leshev, Nahan Salg, Muzilius Aul, Wexlain Nol, Demgin Frow, Mibdar Blod, Slevin Grex, Baxal Kalax): the images weren't looked at."
+          ],
+          "ideas": [],
+          "open": [
+            "Your rules list 10 Contraband abilities; the card spreadsheets hold older lists (Double Or Nothing, Sabotage, Spy Network…). Is the rules list the final one?",
+            "Which 3 Contraband symbols does each of the 10 Contracts need?",
+            "What are the 12 Planets' names, which are ringed, and which Planet does each Hypergate lead to? (Only Atmo is named in the rules; the board is in a PDF that wasn't read.)"
+          ]
+        },
+        "10": {
+          "fixed": [
+            "Every game deals the 12 Planets' cards and the Hypergate links at random, so each board is different."
+          ],
+          "ideas": [],
+          "open": [
+            "Does anything carry over between games (stats, unlocks), or is each game on its own?"
+          ]
+        },
+        "11": {
+          "fixed": [],
+          "ideas": [],
+          "open": [
+            "Can you play against the computer? If so, how good should it be?",
+            "Online with other people: friends by invite code, strangers, or both?"
+          ]
+        },
+        "12": {
+          "fixed": [
+            {
+              "text": "Good luck, Smuggler… You’ll need it!",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            },
+            "Finished card and board art exists for print and Tabletopia (Contraband, Contracts, Traps, card backs, board, sell sheet, Illustrator files): listed but not looked at yet."
+          ],
+          "ideas": [],
+          "open": [
+            "Should the digital game use your existing card and board art as it is, or a new look?",
+            "What should it sound like?"
+          ]
+        },
+        "14": {
+          "fixed": [
+            {
+              "text": "It is often best to use the Barter action as your first action each turn, however there will be times where using Shuttle and Hypergate in the same turn is strategically better.",
+              "his": true,
+              "source": "SiriusSmugglers/Sirius Smugglers - Rules"
+            }
+          ],
+          "ideas": [
+            {
+              "text": "Create player aid cards for key elements",
+              "his": true
+            }
+          ],
+          "open": []
+        }
+      }
+    },
+    "so-far": {
+      "convert": "yes",
+      "fresh": "no",
+      "rulesask": "no"
+    },
+    "rules-ask": {
+      "more": null
+    },
+    "rules-fetch": {},
+    "rules-read": {},
+    "rules-so-far": {},
+    "next": {
+      "choice": null
+    },
+    "next-gdd": {},
+    "feelings": {
+      "chapters": null,
+      "moments": null
+    },
+    "feelings-gdd": {},
+    "open-ideas": {
+      "rounds": null
+    },
+    "open-gdd": {},
+    "rules-open": {
+      "chapters": {
+        "5": [
+          {
+            "text": "Clear: computer, the phone might require too much extra tech",
+            "his": true,
+            "field": "platform.first"
+          },
+          {
+            "text": "Clear: since this will likely be built for github pages, someone on the phone can also access it.",
+            "his": true,
+            "field": "platform.where"
+          }
+        ],
+        "8": [
+          {
+            "text": "Idea: shared win - OR - most number of boosters (rockets)",
+            "his": true
+          },
+          "Open: When two players tie for least Evidence, is it a shared win or does the most Boosters break the tie?",
+          {
+            "text": "Clear: you pick their card to take, and they pick a random one from you.",
+            "his": true
+          },
+          {
+            "text": "Clear: it has to check if you're using a booster first during a hypergate because it will cause the space force to go out the other direction.",
+            "his": true
+          }
+        ],
+        "11": [
+          {
+            "text": "Clear: local against AI, online against friends/ai",
+            "his": true,
+            "field": "players.who"
+          },
+          "Open: How good should the computer opponent be?"
+        ],
+        "14": [
+          {
+            "text": "Clear: a tutorial, including progressive hints.",
+            "his": true
+          },
+          {
+            "text": "Clear: moving the space force can be done by the build",
+            "his": true
+          }
+        ]
+      },
+      "questions": [
+        "When two players tie for least Evidence, is it a shared win or does the most Boosters break the tie? (Rulebook)",
+        "How good should the computer opponent be? (Players & Opponents)"
+      ]
+    },
+    "sketches": {
+      "sketches": [
+        {
+          "name": "Space Force preview",
+          "question": "Before you move, can you see at a glance where the Space Force will go and whose Evidence it will grab?"
+        },
+        {
+          "name": "Action picker",
+          "question": "Does picking 2 of 3 actions, with last turn's second one locked, feel quick and clear on a screen?"
+        }
+      ]
+    },
+    "ready": {
+      "onward": "define",
+      "chapters": {
+        "6": [
+          {
+            "text": "Clear: ignore the other tabs in the rules regarding the secret sabateuer mode. it just doesn't work. i'm abandoning it and dont' want to pursue it.",
+            "his": true
+          }
+        ]
+      }
+    }
+  },
+  "retries": {},
+  "finished": [
+    "idea",
+    "material",
+    "fetch",
+    "read",
+    "so-far",
+    "rules-ask",
+    "rules-fetch",
+    "rules-read",
+    "rules-so-far",
+    "next",
+    "next-gdd",
+    "feelings",
+    "feelings-gdd",
+    "open-ideas",
+    "open-gdd",
+    "rules-open",
+    "rules-gdd",
+    "sketches",
+    "sketch-gdd",
+    "page",
+    "ready",
+    "ready-gdd"
+  ],
+  "skipped": [
+    "rules-ask",
+    "rules-fetch",
+    "rules-read",
+    "rules-so-far",
+    "next",
+    "next-gdd",
+    "feelings",
+    "feelings-gdd",
+    "open-ideas",
+    "open-gdd"
+  ],
+  "blocked": null,
+  "startedAt": null,
+  "flow": null,
+  "ask": null,
+  "boxes": [],
+  "opened": null,
+  "said": null,
+  "lastAsk": {
+    "step": "ready",
+    "lines": [
+      "ideate.ready"
+    ]
+  },
+  "activeAt": 1794632446464,
+  "back": null,
+  "asked": {
+    "rules-open": {
+      "decision": "ask",
+      "title": "What Your Rules Leave Open",
+      "fields": [
+        {
+          "field": "rules.gaps",
+          "what": "What your rules leave open",
+          "line": "ideate.rules.gap",
+          "status": "missing",
+          "why": "not in the design document yet"
+        },
+        {
+          "field": "platform.where",
+          "what": "Where people play it",
+          "line": "ideate.pool.where",
+          "status": "missing",
+          "why": "not in the design document yet"
+        },
+        {
+          "field": "players.who",
+          "what": "Who plays on a screen",
+          "line": "ideate.digital.who",
+          "status": "missing",
+          "why": "not in the design document yet"
+        },
+        {
+          "field": "computer.does",
+          "what": "What the computer does for the players",
+          "line": "ideate.digital.computer",
+          "status": "missing",
+          "why": "not in the design document yet"
+        }
+      ],
+      "said": [
+        "ideate.rules",
+        "ideate.open.ask",
+        "ideate.rules.gap",
+        "ideate.pool.where",
+        "ideate.digital.who",
+        "ideate.digital.computer",
+        "ideate.added"
+      ]
+    }
+  }
+}

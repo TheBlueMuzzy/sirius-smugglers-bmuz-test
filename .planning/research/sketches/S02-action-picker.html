@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- /sketch starter (BMUZ). The planner's Sketches tab uses the title as the tab name and the description as its blurb. -->
+<title>S02: Action picker</title>
+<meta name="description" content="Play five turns, picking 2 of the 3 actions each turn. Last turn's 2nd pick is locked for your 1st pick. Look for: the Locked taps count stays at 0 and each turn feels quick.">
+<style>
+  :root { --bg: #05070d; --panel: #0b1224f0; --line: #1e293b; --ink: #e2e8f0; --dim: #64748b; --accent: #a855f7; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: #cbd5e1;
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif; user-select: none; -webkit-user-select: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .bar { position: fixed; left: 0; right: 0; margin: 0 auto; max-width: 560px; box-sizing: border-box;
+    display: flex; gap: 8px; align-items: center; padding: 10px 16px; z-index: 2; }
+  #top { top: 0; padding-top: max(10px, env(safe-area-inset-top)); }
+  #bottom { bottom: 0; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  button { flex: 1; min-height: 40px; padding: 0 6px; border-radius: 12px; border: 1px solid var(--line);
+    background: #0b1224d9; color: var(--ink); font: 600 14px system-ui, sans-serif; touch-action: manipulation; cursor: pointer; }
+  button:active { background: var(--line); }
+  button.on { border-color: var(--accent); color: #e9d5ff; }
+  #bottom button { min-height: 56px; font-size: 20px; }
+  #fps { flex: 0 0 64px; font: 700 13px ui-monospace, monospace; color: #4ade80; }
+  /* Knobs: beside the view on a wide screen (Muzzy tunes on the PC), a bottom sheet on a phone. Never over the view. */
+  #panel { position: fixed; z-index: 3; display: none; box-sizing: border-box; background: var(--panel); overflow-y: auto; }
+  #panel.open { display: block; }
+  body.side #panel { top: 0; bottom: 0; right: 0; width: 300px; border-left: 1px solid var(--line); padding: max(16px, env(safe-area-inset-top)) 16px 16px; }
+  body.side .bar { right: 300px; }
+  body.sheet #panel { left: 0; right: 0; bottom: 0; max-height: 40vh; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+  body.sheet #bottom { bottom: var(--sheet, 0px); padding-bottom: 8px; }
+  #panel h4 { margin: 6px 0 2px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  #panel label { display: flex; align-items: center; gap: 10px; font-size: 13px; margin: 6px 0; }
+  #panel label span { flex: 0 0 84px; }
+  #panel input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+  /* the value box: type any number, even past the slider's ends (the slider then sits at its end, the box turns amber) */
+  #panel input.num { flex: 0 0 52px; width: 52px; box-sizing: border-box; padding: 3px 4px; text-align: right; font: 600 12px ui-monospace, monospace;
+    color: #94a3b8; background: #0b1224; border: 1px solid var(--line); border-radius: 6px; -moz-appearance: textfield; }
+  #panel input.num::-webkit-inner-spin-button, #panel input.num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  #panel input.num:focus { outline: none; border-color: var(--accent); color: var(--ink); }
+  #panel input.num.over { color: #fbbf24; border-color: #fbbf2480; }
+  #panel .help { margin: -4px 0 8px; font-size: 11px; line-height: 1.35; color: var(--dim); }
+  #presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+  #presets button, #bCopy { flex: 0 0 auto; min-height: 32px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
+  #presets .pw { display: inline-flex; }
+  #presets .pw button { border-radius: 10px 0 0 10px; }
+  #presets .pw i { display: flex; align-items: center; padding: 0 8px; border: 1px solid var(--line); border-left: 0;
+    border-radius: 0 10px 10px 0; color: var(--dim); font-style: normal; cursor: pointer; }
+  #presets .pw i:hover { color: #fca5a5; }
+  #presets .add { border-style: dashed; color: #94a3b8; }
+  #bCopy { display: block; margin-top: 10px; width: 100%; }
+
+  /* ----- the action picker (this sketch) ----- */
+  #stage { position: fixed; z-index: 1; left: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center;
+    padding: 8px 16px 16px; }
+  #stage .info { text-align: center; max-width: 520px; }
+  #stage .turn { font: 700 13px system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  #stage .prompt { font: 700 22px system-ui, sans-serif; color: var(--ink); margin: 4px 0 2px; }
+  #stage .stats { font-size: 13px; color: #94a3b8; }
+  #stage .log { font-size: 12px; color: var(--dim); margin-top: 6px; min-height: 16px; }
+  #stage .end { font-size: 15px; color: #4ade80; margin-top: 6px; min-height: 18px; }
+  #stage .grow { flex: 1 1 0; }
+  #stage .row { display: flex; gap: 12px; justify-content: center; padding: 12px 0 0; }
+  #stage .act { flex: 0 0 auto; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    border-radius: 18px; border: 2px solid var(--line); background: #0f172a; color: var(--ink); padding: 4px; gap: 4px;
+    transition: transform .08s, opacity .15s; }
+  #stage .act .nm { font-weight: 700; }
+  #stage .act .sb { font-weight: 500; color: #94a3b8; line-height: 1.15; }
+  #stage .act.picked { background: #1e293b; }
+  #stage .act .tag { position: absolute; top: -10px; right: -8px; min-width: 30px; padding: 2px 7px; border-radius: 10px;
+    font: 800 12px system-ui, sans-serif; color: #05070d; }
+  #stage .act.lk-dim { opacity: .28; }
+  #stage .act.lk-x { opacity: .6; }
+  #stage .act.lk-x::after { content: ''; position: absolute; inset: 10%; pointer-events: none;
+    background: linear-gradient(45deg, transparent 46%, #f87171 46%, #f87171 54%, transparent 54%),
+                linear-gradient(-45deg, transparent 46%, #f87171 46%, #f87171 54%, transparent 54%); }
+  #stage .act.lk-hide { visibility: hidden; }
+  #stage .act .lkl { font: 700 11px system-ui, sans-serif; color: #fca5a5; text-transform: uppercase; letter-spacing: .06em; }
+  #stage .act.shake { animation: shake .3s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+  #stage .done { flex: 0 0 auto; margin-top: 14px; min-height: 52px; min-width: 160px; font-size: 18px; border-color: var(--accent); }
+  #stage .done[disabled] { opacity: .3; cursor: default; }
+  #stage .slot { flex: 0 0 auto; height: 66px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="bar" id="top">
+  <div id="fps">-- fps</div>
+  <button id="bReset">Reset</button><button id="bKnobs">Knobs</button>
+</div>
+<div id="stage"></div>
+<div id="panel"></div>
+<div class="bar" id="bottom"></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+// ===== Tweakable values (the sketch's "content/*.json"). Every knob lives here. =====
+const PICK = {
+  buttonSize: 96,   // px, each action button (shrinks to fit a narrow screen)
+  lockedLook: 1,    // 0 = dim, 1 = X over it, 2 = hidden
+  pickerPos: 0,     // 0 = bottom of the screen, 0.5 = middle, 1 = top
+  confirm: 0,       // 0 = the turn ends by itself after the 2nd pick, 1 = tap Done
+};
+// [name, min, max, step] rows; a one-item row is a group heading. 5–8 sliders max.
+const KNOBS = [['Look'], ['buttonSize', 56, 160, 2], ['lockedLook', 0, 2, 1], ['pickerPos', 0, 1, 0.05],
+  ['Flow'], ['confirm', 0, 1, 1]];
+// One line per knob: what it does IN THIS SKETCH, and when you'd notice it. A knob Muzzy can't see working gets fixed or cut.
+const KNOB_HELP = {
+  buttonSize: 'How big the 3 action buttons are.',
+  lockedLook: 'How the locked action shows: 0 = dimmed, 1 = crossed out, 2 = hidden.',
+  pickerPos: 'Where the buttons sit: 0 = bottom, 0.5 = middle, 1 = top.',
+  confirm: '0 = the turn ends right after your 2nd pick. 1 = you tap Done (tap a pick to undo it first).',
+};
+
+// ===== The sketch itself: pick 2 of 3 actions; last turn's 2nd pick is locked for your 1st pick =====
+// Rule as read from the rulebook: your X token still covers last turn's 2nd action, so your 1st pick can't be it.
+// Then you lift the X onto your 2nd pick, which can be any action but your 1st (the old locked one too).
+const canvas = $('c'), ctx = canvas.getContext('2d'), stage = $('stage');
+let dpr = 1, viewW = 0, viewH = 0;
+const ACTIONS = [
+  { id: 'shuttle', name: 'Shuttle', sub: 'move 1, +1 Booster', col: '#38bdf8' },
+  { id: 'hypergate', name: 'Hypergate', sub: 'jump through a gate', col: '#c084fc' },
+  { id: 'barter', name: 'Barter', sub: 'trade a card', col: '#f59e0b' },
+];
+const GOAL = 5;
+const S = { turn: 1, locked: null, first: null, second: null, lockedTaps: 0, times: [], log: [], ending: false, turnStart: 0 };
+
+function reset() {
+  Object.assign(S, { turn: 1, locked: null, first: null, second: null, lockedTaps: 0, times: [], log: [], ending: false, turnStart: performance.now() });
+  render();
+}
+function isLocked(id) { return S.first === null && id === S.locked; }
+function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+function tap(id, el) {
+  if (S.ending) return;
+  if (isLocked(id)) { S.lockedTaps++; shake(el); renderInfo(); return; } // a mistake: count it
+  if (PICK.confirm >= 0.5) { // with Done: tapping a pick undoes it
+    if (id === S.second) { S.second = null; render(); return; }
+    if (id === S.first) { S.first = null; S.second = null; render(); return; }
+  }
+  if (S.first === null) S.first = id;
+  else if (S.second === null && id !== S.first) S.second = id;
+  else { shake(el); return; }
+  render();
+  if (S.second !== null && PICK.confirm < 0.5) { S.ending = true; renderInfo(); setTimeout(endTurn, 450); }
+}
+function endTurn() {
+  const secs = (performance.now() - S.turnStart) / 1000;
+  S.times.push(secs);
+  const nm = id => ACTIONS.find(a => a.id === id).name;
+  S.log.unshift(`Turn ${S.turn}: ${nm(S.first)}, then ${nm(S.second)} (${secs.toFixed(1)}s). ${nm(S.second)} is now locked.`);
+  S.locked = S.second; S.first = null; S.second = null; S.turn++; S.ending = false; S.turnStart = performance.now();
+  render();
+}
+function promptText() {
+  if (S.ending) return 'Turn done';
+  if (S.first === null) return 'Pick your 1st action';
+  if (S.second === null) return 'Pick your 2nd action';
+  return 'Tap Done';
+}
+function renderInfo() {
+  const q = s => stage.querySelector(s);
+  if (!q('.info')) return;
+  const n = S.times.length, avg = n ? (S.times.reduce((a, b) => a + b, 0) / n).toFixed(1) + 's' : '--';
+  q('.turn').textContent = S.turn > GOAL ? `Turn ${S.turn}` : `Turn ${S.turn} of ${GOAL}`;
+  q('.prompt').textContent = promptText();
+  q('.stats').innerHTML = `Locked taps: <b style="color:${S.lockedTaps ? '#fca5a5' : '#4ade80'}">${S.lockedTaps}</b> · Avg turn: ${avg}`;
+  q('.log').textContent = S.log[0] || 'Turn 1: nothing is locked yet.';
+  q('.end').textContent = n >= GOAL ? `${GOAL} turns done with ${S.lockedTaps} locked tap${S.lockedTaps === 1 ? '' : 's'}. Keep going or Reset.` : '';
+}
+function render() {
+  const pos = Math.max(0, Math.min(1, PICK.pickerPos));
+  const size = Math.max(40, Math.min(PICK.buttonSize, (viewW - 32 - 24) / 3));
+  const look = ['lk-dim', 'lk-x', 'lk-hide'][Math.max(0, Math.min(2, Math.round(PICK.lockedLook)))];
+  const btns = ACTIONS.map(a => {
+    const lk = isLocked(a.id), tag = a.id === S.first ? '1st' : a.id === S.second ? '2nd' : '';
+    const under = lk && look !== 'lk-hide' ? '<span class="lkl">locked</span>'
+      : size >= 80 ? `<span class="sb" style="font-size:${Math.max(10, size * 0.11)}px">${a.sub}</span>` : '';
+    return `<button class="act ${lk ? look : ''} ${tag ? 'picked' : ''}" data-id="${a.id}"
+      style="width:${size}px;height:${size}px;border-color:${tag ? a.col : 'var(--line)'}">
+      ${tag ? `<span class="tag" style="background:${a.col}">${tag}</span>` : ''}
+      <span class="nm" style="font-size:${Math.max(11, size * 0.16)}px;color:${a.col}">${a.name}</span>${under}</button>`;
+  }).join('');
+  const done = PICK.confirm >= 0.5 ? `<button class="done" ${S.second === null ? 'disabled' : ''}>Done</button>` : '<div class="slot"></div>';
+  stage.innerHTML = `<div class="info"><div class="turn"></div><div class="prompt"></div><div class="stats"></div><div class="log"></div><div class="end"></div></div>
+    <div class="grow" style="flex-grow:${pos === 0 ? 1 : 1 - pos}"></div><div class="row">${btns}</div>${done}<div class="grow" style="flex-grow:${pos}"></div>`;
+  stage.querySelectorAll('.act').forEach(el => el.onclick = () => tap(el.dataset.id, el));
+  const d = stage.querySelector('.done'); if (d) d.onclick = () => { if (S.second !== null && !S.ending) endTurn(); };
+  renderInfo();
+}
+function update(dt) {}
+let lastSig = '';
+function draw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#05070d'; ctx.fillRect(0, 0, innerWidth, innerHeight);
+  const sig = JSON.stringify(PICK); if (sig !== lastSig) { lastSig = sig; render(); } // a knob changed: redraw the picker
+}
+function layout() {
+  dockKnobs();
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr);
+  const sheet = document.body.classList.contains('sheet') ? $('panel').offsetHeight : 0, topH = $('top').offsetHeight;
+  viewW = playW(); viewH = innerHeight - sheet; // the view lives left of (or above) the docked knobs
+  Object.assign(stage.style, { top: topH + 'px', width: viewW + 'px', height: Math.max(0, viewH - topH) + 'px' });
+  render();
+}
+$('bReset').onclick = reset;
+S.turnStart = performance.now();
+
+// ===== Sketch kit (keep as is): docked knobs, presets, copy values, help lines, fps =====
+const SIDE = 300;
+function dockKnobs() {
+  const p = $('panel'), open = p.classList.contains('open'), wide = innerWidth >= 700;
+  document.body.classList.toggle('side', open && wide);
+  document.body.classList.toggle('sheet', open && !wide);
+  document.body.style.setProperty('--sheet', open && !wide ? p.offsetHeight + 'px' : '0px');
+}
+function playW() { return document.body.classList.contains('side') ? innerWidth - SIDE : innerWidth; }
+$('panel').innerHTML = '<div id="presets"></div>' + KNOBS.map(([k, lo, hi, st]) => lo === undefined ? `<h4>${k}</h4>` :
+  `<label><span>${k}</span><input type="range" id="k_${k}" min="${lo}" max="${hi}" step="${st}" value="${PICK[k]}"><input class="num" type="number" inputmode="decimal" id="v_${k}" step="${st}" value="${PICK[k]}" title="Type any value, even past the slider's ends"></label>`
+  + (KNOB_HELP[k] ? `<div class="help">${KNOB_HELP[k]}</div>` : '')).join('')
+  + '<button id="bCopy">Copy values for Claude</button>';
+// show a value in both the slider (pinned at its end when past it) and the box (amber when past the slider's ends)
+function showKnob(k) {
+  const row = KNOBS.find(r => r[0] === k), v = PICK[k], box = $('v_' + k);
+  $('k_' + k).value = v; if (document.activeElement !== box) box.value = v;
+  box.classList.toggle('over', v < row[1] || v > row[2]);
+}
+// typing in the box updates the sketch live; Enter or leaving the box applies, Escape puts back what was there
+for (const [k, lo] of KNOBS) if (lo !== undefined) {
+  const box = $('v_' + k); let before = PICK[k];
+  $('k_' + k).oninput = e => { PICK[k] = +e.target.value; showKnob(k); };
+  box.onfocus = () => { before = PICK[k]; };
+  box.oninput = () => { const v = parseFloat(box.value); if (Number.isFinite(v)) { PICK[k] = v; showKnob(k); } };
+  box.onkeydown = e => {
+    if (e.key === 'Enter') box.blur();
+    if (e.key === 'Escape') { PICK[k] = before; box.value = before; showKnob(k); box.blur(); }
+  };
+  box.onblur = () => { box.value = PICK[k]; showKnob(k); };
+}
+$('bKnobs').onclick = () => {
+  $('panel').classList.toggle('open'); $('bKnobs').classList.toggle('on'); layout();
+  try { localStorage.setItem('sketch-knobs-open', $('panel').classList.contains('open') ? '1' : '0'); } catch (e) {}
+};
+// Presets: + Preset saves the current knobs (up to 3); tap one to load it; × deletes. Stored in this browser only.
+const PKEY = 'sketch-presets:' + location.pathname.split('/').pop();
+function readKnobs() { const v = {}; for (const [k, lo] of KNOBS) if (lo !== undefined) v[k] = PICK[k]; return v; }
+function setKnobs(v) { for (const [k, lo] of KNOBS) if (lo !== undefined && k in v) { PICK[k] = v[k]; showKnob(k); } }
+const DEFAULTS = readKnobs();
+let presets = [], activePreset = 'd';
+try { presets = JSON.parse(localStorage.getItem(PKEY)) || []; } catch (e) {}
+function savePresets() { try { localStorage.setItem(PKEY, JSON.stringify(presets)); } catch (e) {} }
+function drawPresets() {
+  $('presets').innerHTML = `<button data-i="d" class="${activePreset === 'd' ? 'on' : ''}">Default</button>`
+    + presets.map((p, i) => `<span class="pw"><button data-i="${i}" class="${activePreset === i ? 'on' : ''}">${p.name}</button><i data-x="${i}" title="Delete">&times;</i></span>`).join('')
+    + (presets.length < 3 ? '<button data-i="+" class="add">+ Preset</button>' : '');
+}
+$('presets').onclick = e => {
+  const x = e.target.dataset.x, i = e.target.dataset.i;
+  if (x !== undefined) { presets.splice(+x, 1); activePreset = null; savePresets(); }
+  else if (i === 'd') { setKnobs(DEFAULTS); activePreset = 'd'; }
+  else if (i === '+') {
+    let n = 1; while (presets.some(p => p.name === 'Preset ' + n)) n++;
+    presets.push({ name: 'Preset ' + n, values: readKnobs() }); activePreset = presets.length - 1; savePresets();
+  }
+  else if (i !== undefined) { setKnobs(presets[+i].values); activePreset = +i; }
+  drawPresets();
+};
+drawPresets();
+$('bCopy').onclick = () => {
+  const text = document.title + String.fromCharCode(10) + JSON.stringify({ now: readKnobs(), presets }, null, 1);
+  const done = ok => { $('bCopy').textContent = ok ? 'Copied! Paste it in the chat' : 'Copy blocked: open full screen and try again';
+    setTimeout(() => $('bCopy').textContent = 'Copy values for Claude', 2500); };
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => done(true), () => done(false));
+};
+try { if (innerWidth >= 700 && localStorage.getItem('sketch-knobs-open') !== '0') { $('panel').classList.add('open'); $('bKnobs').classList.add('on'); } } catch (e) {}
+addEventListener('resize', layout);
+layout();
+// fixed-step loop + fps (one-second average)
+let last = performance.now(), acc = 0, frames = 0, fpsT = 0;
+const STEP = 1 / 120;
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
+  draw();
+  frames++; fpsT += dt; if (fpsT >= 1) { $('fps').textContent = Math.round(frames / fpsT) + ' fps'; frames = 0; fpsT = 0; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.sketch = { PICK, readKnobs, setKnobs }; // for Playwright checks
+</script>
+</body>
+</html>
