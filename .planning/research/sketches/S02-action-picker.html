@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!-- /sketch starter (BMUZ). The planner's Sketches tab uses the title as the tab name and the description as its blurb. -->
 <title>S02: Action picker</title>
-<meta name="description" content="Play five turns, picking 2 of the 3 actions each turn. Last turn's 2nd pick is locked for your 1st pick. Look for: the Locked taps count stays at 0 and each turn feels quick.">
+<meta name="description" content="Play five turns, picking 2 of the 3 actions each turn. Last turn's 2nd pick is locked for the whole turn. Look for: the Locked taps count stays at 0 and each turn feels quick.">
 <style>
   :root { --bg: #05070d; --panel: #0b1224f0; --line: #1e293b; --ink: #e2e8f0; --dim: #64748b; --accent: #a855f7; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: #cbd5e1;
@@ -114,9 +114,8 @@ const KNOB_HELP = {
   confirm: '0 = the turn ends right after your 2nd pick. 1 = you tap Done (tap a pick to undo it first).',
 };
 
-// ===== The sketch itself: pick 2 of 3 actions; last turn's 2nd pick is locked for your 1st pick =====
-// Rule as read from the rulebook: your X token still covers last turn's 2nd action, so your 1st pick can't be it.
-// Then you lift the X onto your 2nd pick, which can be any action but your 1st (the old locked one too).
+// ===== The sketch itself: pick 2 of 3 actions; last turn's 2nd pick is locked for the whole turn =====
+// Rule (Muzzy, B003): pick A then B this turn -> next turn B is locked, so you can only pick A and C.
 const canvas = $('c'), ctx = canvas.getContext('2d'), stage = $('stage');
 let dpr = 1, viewW = 0, viewH = 0;
 const ACTIONS = [
@@ -131,7 +130,7 @@ function reset() {
   Object.assign(S, { turn: 1, locked: null, first: null, second: null, lockedTaps: 0, times: [], log: [], ending: false, turnStart: performance.now() });
   render();
 }
-function isLocked(id) { return S.first === null && id === S.locked; }
+function isLocked(id) { return id === S.locked; } // locked for the whole turn: not your 1st pick, not your 2nd
 function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
 function tap(id, el) {
   if (S.ending) return;
