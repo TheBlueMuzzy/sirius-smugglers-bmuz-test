@@ -15,11 +15,10 @@ Steps: 1. Finish Define step 7 (Scope, First Pass) 2. Engine shows the Concept L
 <!-- /bmuz bug:b002 -->
 
 ## Fixed (newest first)
-### B003 · P1 · fixed 2026-12-05 · found 2026-12-05 in Design · 1 of 10 · Sketches, Round 1 · Guarded by: tests/b003-action-picker-lock.test.mjs
+### B003 · P1 · fixed 2026-12-05 · found 2026-12-05 in Design · 1 of 10 · Sketches, Round 1 · fixed in 8b8a686 · Guarded by: tests/b003-action-picker-lock.test.mjs
 <!-- bmuz bug:b003 · 0ae14c1a -->
 S02 Action picker locks the wrong action
 Steps: 1. Open the S02 Action picker sketch 2. Turn 1: pick two actions, e.g. A then B 3. Go on to turn 2 and see which action is locked · Expected: On the next turn, the second action picked last turn (B) is locked, so you can only pick A or C. · Actual: The sketch's pick-and-lock order doesn't follow that rule. In the creative's words: "the 'flow' of selection is incorrect. If I select A and B this round, then next round I can only select A or C. the second action is locked during the next round." Because of this they couldn't test the knobs. · How often: every time
 Cause: In the S02 sketch (.planning/research/sketches/S02-action-picker.html), isLocked() only locks last turn's 2nd action while the 1st pick is still empty (`S.first === null && id === S.locked`). A code comment shows the helper read the rule wrong ('locked for your 1st pick only'), so once you've made your 1st pick, the locked action can be picked 2nd.
 Don't re-break: Last turn's 2nd action stays locked for the whole next turn: it can't be your 1st pick or your 2nd.
 <!-- /bmuz bug:b003 -->
-
