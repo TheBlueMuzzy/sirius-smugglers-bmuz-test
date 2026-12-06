@@ -170,7 +170,7 @@ const ang = i => -90 + 30 * i;
 const planetXY = i => pt(30, ang(i));
 const cardXY = i => pt(38.6, ang(i));
 const gateXY = g => pt(20.9, -75 + 30 * g);          // gate g sits halfway between Planet g and Planet g+1 (measured off the board's printed circles)
-const leftGate = i => (i + 11) % 12, rightGate = i => i;   // left = the gate on the anticlockwise side
+const leftGate = i => i, rightGate = i => (i + 11) % 12;   // left = facing the sun from your Planet (Muzzy 2026-12-06: Glaz left → the gate toward Hoku; solid yellow arc = left, dotted pink = right)
 const step = (i, d) => (i + d + 12) % 12;
 const meSpot = i => { const p = planetXY(i); return { x: p.x - 2.6, y: p.y + 1.4 }; };
 const sfSpot = i => { const p = planetXY(i); return { x: p.x + 2.6, y: p.y - 0.6 }; };
@@ -309,7 +309,7 @@ function plan(opt, boost) {
     const sfSide = p.boost ? (opt.side === 'left' ? 'right' : 'left') : opt.side;
     const g = sfSide === 'left' ? leftGate(S.sf) : rightGate(S.sf);
     p.sf = { from: S.sf, to: S.gates[g], how: 'gate', gate: g, side: sfSide, why: '' };
-    T.push(`<b>Hypergate (${opt.side}) → ${N(opt.target)}</b>${p.boost ? ': spend 1 Booster' : ''}.`);
+    T.push(`<b>Hypergate (${opt.side}: ${opt.side === 'left' ? 'solid yellow arc' : 'dotted pink arc'}) → ${N(opt.target)}</b>${p.boost ? ': spend 1 Booster' : ''}.`);
   }
   if (p.recover.length) T.push('You recover ' + p.recover.map(r => `${r.n} Evidence on ${N(r.planet)}`).join(', ') + '.');
   if (p.sf.how !== 'stay') {

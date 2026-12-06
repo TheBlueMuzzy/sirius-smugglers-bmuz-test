@@ -18,5 +18,5 @@
   5. The 2 Hypergates you may take are ringed violet and clickable (Planets still clickable). 6. He loves the deal animation: keep it.
   7. Card back cropped to a slim white border; cards 5% smaller (cardScale 0.95). 8. The Space Force's destination Planet gets a red ring OUTSIDE your rings (Shuttle and Hypergate); its gate stays red.
   Also built: revealing a face-down Contract you can't complete = back face up + Evidence back + 1 Booster + action board clears (GDD 2026-12-06).
-- v3 checked in a test browser (gates on their circles, rings, Trap face down, Contract reveal). Waiting on Muzzy's play notes.
-- Open: what the solid vs dashed arc means (which direction). Not needed by the sketch yet.
+- v3 played by Muzzy 2026-12-06: CORE LOOP CONFIRMED ("feels great"). The UI is "off pretty bad": next is the turn UI/UX (GDD Ideas for Later).
+- Arcs ANSWERED: solid yellow = left gate, dotted pink = right, facing the sun from your Planet. Sketch labels fixed (only the labels were mirrored; who goes where was already right).

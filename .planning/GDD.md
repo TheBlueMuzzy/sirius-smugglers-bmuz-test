@@ -256,6 +256,7 @@ Level: loose
 - S02 Action picker — answers: Does picking 2 of 3 actions, with last turn's second one locked, feel quick and clear on a screen?
 - S03 S03 Barter choice — answers: Are the four Barter options clear on a screen?
 - S04 S04 Trap reveal — answers: Does springing a Trap feel like a moment?
+- C01 Core loop — answers: does the loose loop (Shuttle / Hypergate / Barter, the Space Force following, Evidence, Traps, Contracts) feel right? CONFIRMED by Muzzy 2026-12-06 ("feels great… core loop confirmed").
 
 ## Open Questions
 - Where is the digital game played first: computer, phone, or both? (Platform & Play Structure)
@@ -296,7 +297,11 @@ Answered once, never asked again.
 - 2026-12-06 · Cards on Planets turn the same way as the Planet names (you said: "they should turn the same way as the planets. that's better.")
 - 2026-12-06 · Start on a Planet of your own colour, never Atmo; colours cycle green/purple/blue/orange from Atmo (your note 6; the cycle is my reading of the board)
 - 2026-12-06 · Revealing a face-down Contract you can't complete yet: it goes back face up, your Evidence returns, you gain 1 Booster, and your action board clears (every action token comes off, so the lock from last turn is gone too). You still take exactly 2 actions a turn: after a 1st-action Barter you may take any 1 more action, Barter included. Bartering on an already face-up Contract gives none of this. The written rulebook is out of date here (you said: "'clear' means that if there are any action tokens on your action board, they are removed. you still must make exactly 2 actions on a turn... you only gain the benefits stated if you REVEAL a contract you can't complete.")
+- 2026-12-06 · Core loop confirmed by playing sketch C01 (you said: "feels great. the UI is off pretty bad, but we'll get there. core loop confirmed.")
+- 2026-12-06 · Hypergate left and right are as seen from your Planet facing the sun: the solid yellow arc marks the left gate, the dotted pink arc the right one. From Glaz, left is the gate toward Hoku; from Atmo, left is the gate toward Bara (you said: "Yellow solid = left (leave glaz, go to lera. spaceforce leave atmo, go to Erux), and dotted pink - go right")
+- 2026-12-06 · A Trap you place on a Planet always goes face down; you never get the face-up choice for it (your v2 note 1)
 ## Ideas for Later
+- 2026-12-06 · Rework the turn UI/UX once the core loop is in: e.g. Confirm sits far from the action you just took (your v2 note 2: "we'll have to refine the UI experience later")
 
 ## Changes
 - 2026-11-14 · Ideate · rules-open: 2 on Open Questions
