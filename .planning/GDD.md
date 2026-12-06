@@ -295,6 +295,7 @@ Answered once, never asked again.
 - 2026-12-06 · Evidence: you recover your Evidence the moment you land on its Planet, so a Space Force that follows you there takes only 1 (from you). If your Evidence was already there and you stayed (e.g. you Bartered), a Space Force landing there takes both: the one on the Planet and 1 from you (you said: "You are correct, but if I was already there, and I bartered and stayed there, then in a following turn the spaceforce lands on my planet, both are captured")
 - 2026-12-06 · Cards on Planets turn the same way as the Planet names (you said: "they should turn the same way as the planets. that's better.")
 - 2026-12-06 · Start on a Planet of your own colour, never Atmo; colours cycle green/purple/blue/orange from Atmo (your note 6; the cycle is my reading of the board)
+- 2026-12-06 · Revealing a face-down Contract you can't complete yet: it goes back face up, your Evidence returns, you gain 1 Booster, and your action board clears (every action token comes off, so the lock from last turn is gone too). You still take exactly 2 actions a turn: after a 1st-action Barter you may take any 1 more action, Barter included. Bartering on an already face-up Contract gives none of this. The written rulebook is out of date here (you said: "'clear' means that if there are any action tokens on your action board, they are removed. you still must make exactly 2 actions on a turn... you only gain the benefits stated if you REVEAL a contract you can't complete.")
 ## Ideas for Later
 
 ## Changes
