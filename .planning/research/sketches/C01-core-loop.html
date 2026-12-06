@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C01: Core loop</title>
+<meta name="description" content="Sirius Smugglers core loop, loose: board, setup deal, starting hand, then one Smuggler takes turn after turn (Shuttle, Hypergate, Barter) with the Space Force following. Card abilities and Traps don't fire yet.">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0d1226; color: #e8ecff; font: 15px/1.35 system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+  #app { display: flex; height: 100vh; }
+  #boardWrap { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 0; }
+  #board { position: relative; width: var(--S); height: var(--S); background: url(assets/core/board.jpg) center/cover; border-radius: 12px; }
+  .pcard { width: var(--card, 6.6%) !important; }
+  #board svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .abs { position: absolute; transform: translate(-50%, -50%); }
+  .planet { width: 12.5%; height: 12.5%; border-radius: 50%; cursor: default; }
+  .planet.pick { cursor: pointer; box-shadow: 0 0 0 4px #ffd34d, 0 0 28px 8px rgba(255,211,77,.55); animation: pulse 1.1s infinite alternate; }
+  .planet .tag { position: absolute; left: 50%; bottom: -6px; transform: translate(-50%, 100%); background: #ffd34d; color: #1a1300; font-weight: 700; font-size: 12px; padding: 1px 7px; border-radius: 10px; white-space: nowrap; pointer-events: none; }
+  @keyframes pulse { from { box-shadow: 0 0 0 3px #ffd34d, 0 0 14px 4px rgba(255,211,77,.4); } to { box-shadow: 0 0 0 5px #ffd34d, 0 0 30px 10px rgba(255,211,77,.65); } }
+  .pcard { width: 6.6%; aspect-ratio: 330/450; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.6); transition: left .45s cubic-bezier(.2,.8,.2,1), top .45s cubic-bezier(.2,.8,.2,1), transform .35s, opacity .3s; background: #222 center/cover; }
+  .pcard.drop { outline: 4px dashed #ffd34d; outline-offset: 4px; }
+  .pcard.peek { filter: brightness(.75); }
+  .pcard.peek::after { content: "peek"; position: absolute; top: 2px; right: 3px; font-size: 9px; background: #000a; padding: 0 3px; border-radius: 3px; }
+  .gate { width: 5.6%; height: 5.6%; background: center/contain no-repeat; transition: opacity .4s, transform .3s; border-radius: 50%; }
+  .gate.pick { cursor: pointer; box-shadow: 0 0 0 4px #ffd34d, 0 0 22px 6px rgba(255,211,77,.6); transform: translate(-50%,-50%) scale(1.15); }
+  .gate .side { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; padding: 0 6px; border-radius: 8px; color: #111; white-space: nowrap; }
+  .piece { transition: left var(--step,.22s) linear, top var(--step,.22s) linear; pointer-events: none; }
+  .piece.jump { transition: left var(--jump,.55s) cubic-bezier(.5,0,.3,1), top var(--jump,.55s) cubic-bezier(.5,0,.3,1); }
+  #me { width: 4.4%; height: 4.4%; filter: drop-shadow(0 2px 3px #000); z-index: 5; }
+  #sf { width: 5.4%; height: 5.4%; border-radius: 50%; background: url(assets/core/SpaceForce.png) center/cover; box-shadow: 0 0 0 2px #fff, 0 3px 8px #000; z-index: 6; }
+  .ev { width: 3.1%; height: 3.1%; background: url(assets/core/Evidence_Blue.png) center/contain no-repeat; z-index: 4; pointer-events: none; }
+  #side { width: 470px; flex: none; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; background: #141a33; border-left: 1px solid #2a3360; overflow-y: auto; }
+  h1 { margin: 0; font-size: 18px; }
+  .sub { color: #9aa6d8; font-size: 12px; }
+  #prompt { background: #1f2850; border: 1px solid #3a4a8c; border-radius: 10px; padding: 10px 12px; min-height: 58px; }
+  #prompt b { color: #ffd34d; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  #actions { display: flex; gap: 14px; justify-content: center; padding: 4px 0; }
+  .act { position: relative; width: 96px; height: 96px; border-radius: 50%; background: #1f6fd1; border: 5px solid #fff; color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; transition: transform .12s, filter .2s; }
+  .act:hover:not(.off) { transform: scale(1.06); }
+  .act.off { filter: grayscale(.8) brightness(.55); cursor: not-allowed; }
+  .act img { position: absolute; width: 70px; height: 70px; left: 50%; top: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+  .act .lbl { position: relative; z-index: 1; text-shadow: 0 1px 3px #000; }
+  .stat { background: #1a2144; border-radius: 10px; padding: 8px 10px; }
+  .toks { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; min-height: 30px; }
+  .toks img { width: 28px; height: 28px; }
+  .toks img.gone { opacity: .18; }
+  .toks img.caught { opacity: .9; filter: grayscale(1) brightness(.6); outline: 2px solid #ff5a5a; border-radius: 50%; }
+  #hand { display: flex; gap: 8px; min-height: 152px; padding: 6px; background: #1a2144; border-radius: 10px; flex-wrap: wrap; }
+  .hcard { width: 102px; aspect-ratio: 330/450; border-radius: 6px; background: center/cover; box-shadow: 0 2px 8px #000; transition: transform .15s; user-select: none; touch-action: none; }
+  .hcard:hover { transform: translateY(-4px); }
+  .hcard.drag { cursor: grab; outline: 2px solid #ffd34d; }
+  .hcard.new { animation: deal .5s ease-out; }
+  @keyframes deal { from { transform: translateY(-40px) scale(.7); opacity: 0; } }
+  #ghost { position: fixed; width: 130px; aspect-ratio: 330/450; border-radius: 6px; background: center/cover; pointer-events: none; z-index: 50; box-shadow: 0 10px 30px #000; transform: translate(-50%,-50%) rotate(-4deg); display: none; }
+  #preview { position: fixed; width: 260px; aspect-ratio: 330/450; border-radius: 10px; background: center/cover; box-shadow: 0 10px 40px #000; pointer-events: none; z-index: 40; display: none; }
+  #choice { position: fixed; z-index: 60; display: none; background: #1f2850; border: 2px solid #ffd34d; border-radius: 10px; padding: 10px; gap: 8px; box-shadow: 0 8px 30px #000; }
+  button { font: inherit; font-weight: 700; background: #2d3b78; color: #fff; border: 1px solid #5468c4; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  button:hover { background: #3a4c98; }
+  #log { font-size: 12.5px; color: #b9c3ee; background: #10152d; border-radius: 10px; padding: 8px 10px; flex: 1; min-height: 110px; overflow-y: auto; }
+  #log div { padding: 1px 0; border-bottom: 1px solid #1c2447; }
+  #log .sf { color: #ff9b9b; }
+  #banner { position: fixed; left: 50%; top: 40%; transform: translate(-50%,-50%); font-size: 46px; font-weight: 900; color: #fff; text-shadow: 0 4px 20px #000, 0 0 30px #1f6fd1; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 70; }
+  #over { position: fixed; inset: 0; background: #000b; display: none; align-items: center; justify-content: center; z-index: 80; flex-direction: column; gap: 16px; text-align: center; }
+  #over h2 { font-size: 40px; margin: 0; }
+  label { font-size: 13px; color: #9aa6d8; cursor: pointer; }
+  details { background: #1a2144; border-radius: 10px; padding: 6px 10px; }
+  summary { cursor: pointer; font-weight: 700; font-size: 13px; color: #9aa6d8; }
+  #panel label { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; color: #e8ecff; }
+  #panel label span { flex: 0 0 96px; }
+  #panel input[type=range] { flex: 1; min-width: 0; }
+  #panel input.num { flex: 0 0 56px; width: 56px; background: #10152d; color: #cfd6ff; border: 1px solid #3a4a8c; border-radius: 6px; padding: 2px 4px; text-align: right; }
+  #panel input.num.over { color: #fbbf24; }
+  #panel .help { font-size: 11px; color: #8590c0; margin: 2px 0 4px; }
+  #presets { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+  #presets button, #bCopy { padding: 4px 10px; font-size: 12px; }
+  #presets button.on { border-color: #ffd34d; }
+  #presets .pw i { cursor: pointer; padding: 0 4px; color: #8590c0; font-style: normal; }
+  #presets .add { border-style: dashed; }
+  #bCopy { width: 100%; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="boardWrap"><div id="board"><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="lines"></svg></div></div>
+  <div id="side">
+    <div><h1>Sirius Smugglers · core loop</h1><div class="sub">Loose test: one Smuggler, many turns. Card abilities and Traps don't fire yet.</div></div>
+    <div id="prompt"></div>
+    <div id="actions"></div>
+    <div class="row">
+      <div class="stat" style="flex:1"><div class="sub">Boosters (supply <span id="supply"></span>)</div><div class="toks" id="boosters"></div></div>
+    </div>
+    <div class="stat"><div class="sub">Your Evidence: <span id="evText"></span></div><div class="toks" id="evidence"></div></div>
+    <div><div class="sub" style="margin-bottom:4px">Your hand <span id="handHint"></span></div><div id="hand"></div></div>
+    <div class="row"><button id="newGame">New game</button><label><input type="checkbox" id="peek"> Peek at Planet cards (testing)</label></div>
+    <details id="knobsBox"><summary>Knobs (timing only: the loop comes first)</summary><div id="panel"></div></details>
+    <div id="log"></div>
+  </div>
+</div>
+<div id="ghost"></div><div id="preview"></div>
+<div id="choice"><div class="sub" style="margin-bottom:6px">Place it…</div><div class="row"><button data-up="0">Face down</button><button data-up="1">Face up</button></div></div>
+<div id="banner"></div>
+<div id="over"><h2 id="overTitle"></h2><div id="overText"></div><button id="again">New game</button></div>
+
+<script>
+// ===== Tweakable values. Every knob lives here. =====
+const GOO = {
+  stepMs: 240,     // one Planet of Shuttle movement (ms)
+  sfPauseMs: 250,  // pause after your move before the Space Force moves (ms)
+  jumpMs: 550,     // a Hypergate jump (ms)
+  lines: 0.3,      // how strong the Hypergate lines are when you're not hypergating
+  cardSize: 6.6,   // Planet card width, % of the board
+};
+const KNOBS = [['Timing'], ['stepMs', 60, 800, 10], ['sfPauseMs', 0, 1500, 50], ['jumpMs', 150, 1500, 25], ['Board'], ['lines', 0, 1, 0.05], ['cardSize', 4, 10, 0.1]];
+const KNOB_HELP = {
+  stepMs: 'How long your Smuggler takes per Planet when you Shuttle. Notice it on a long Booster shuttle.',
+  sfPauseMs: 'The beat between your move and the Space Force answering it. Longer = you see cause and effect.',
+  jumpMs: 'How long a Hypergate jump takes (you and the Space Force).',
+  lines: 'Strength of the yellow (left) / pink (right) Hypergate lines at rest. They light up fully while you pick a gate.',
+  cardSize: 'Size of the cards sitting on the Planets.',
+};
+
+// ===== The game's pieces (from the V4 GameCrafter art in Muzzy's Drive) =====
+const A = 'assets/core/';
+const PLANETS = ['Atmo','Bara','Cros','Drig','Erux','Falk','Glaz','Hoku','Imzy','Jalo','Kyns','Lera'];  // clockwise from the top
+const ringed = i => i % 2 === 1;  // Bara, Drig, Falk, Hoku, Jalo, Lera have rings
+const CB = 'Artifact_Blackmail_1 Artifact_CallInAFavor_3 Artifact_CharteredShip_3 Artifact_CoverYourTracks_3 Artifact_DealGoneWrong_3 Artifact_HiddenStash_3 Artifact_HighAlert_3 Artifact_InsideMan_3 Artifact_ShadyDealings_4 Artifact_Stowaway_3 Bio_Blackmail Bio_CallInAFavor_2 Bio_CharteredShip_2 Bio_CoverYourTracks_2 Bio_DealGoneWrong_2 Bio_HiddenStash_2 Bio_HighAlert_2 Bio_InsideMan_2 Bio_ShadyDealings_3 Bio_Stowaway_2 Gems_BlackMail_1 Gems_CallInAFavor_1 Gems_CharteredShip_1 Gems_CoverYourTracks_1 Gems_DealGoneWrong_1 Gems_HiddenStash_1 Gems_HighAlert_1 Gems_InsideMan_1 Gems_ShadyDealings_2 Gems_Stowaway_1 Intel_BlackMail Intel_CallInAFavor Intel_CharteredShip Intel_CoverYourTracks Intel_DealGoneWrong Intel_HiddenStash Intel_HighAlert Intel_InsideMan Intel_ShadyDealings_1 Intel_Stowaway Weapon_Blackmail_2 Weapon_CallInAFavor_4 Weapon_CharteredShip_4 Weapon_CoverYourTracks_4 Weapon_DealGoneWrong_4 Weapon_HiddenStash_4 Weapon_HighAlert_4 Weapon_InsideMan_4 Weapon_ShadyDealings_5 Weapon_Stowaway_4'.split(' ');
+const CONTRABAND = CB.map(n => { const [suit, ab] = n.split('_'); return { kind: 'contraband', suit, name: ab.replace(/([a-z])([A-Z])/g, '$1 $2'), img: A + 'cb_' + n + '.jpg' }; });
+// each Contract needs 3 different symbols (read off the card art)
+const CT = { AnookLeshev:'Intel Gems Bio', BaxalKalax_1:'Weapon Bio Artifact', DemginFrow_1:'Weapon Gems Intel', EtypRowg:'Bio Gems Artifact', MibdarBlod:'Weapon Gems Bio', MuziliusAul:'Intel Gems Artifact', NahanSalg:'Intel Bio Artifact', SlevinGrex:'Weapon Intel Artifact', VesharKeev:'Weapon Gems Artifact', WexlainNol:'Weapon Bio Intel' };
+const CONTRACTS = Object.entries(CT).map(([n, s]) => ({ kind: 'contract', needs: s.split(' '), name: n.replace(/_\d$/, '').replace(/([a-z])([A-Z])/g, '$1 $2'), img: A + 'ct_Contract_' + n + '.jpg' }));
+const BACK = A + 'CardBack.jpg';
+
+// ===== Board geometry (percent of the board image) =====
+const pt = (r, deg) => ({ x: 50 + r * Math.cos(deg * Math.PI / 180), y: 50 + r * Math.sin(deg * Math.PI / 180) });
+const planetXY = i => pt(31, -90 + 30 * i);
+const cardXY = i => pt(43.4, -90 + 30 * i);
+const gateXY = g => pt(19.5, -75 + 30 * g);          // gate g sits between Planet g and Planet g+1
+const leftGate = i => (i + 11) % 12, rightGate = i => i;   // left = the gate on the anticlockwise side
+const step = (i, d) => (i + d + 12) % 12;
+
+// ===== State =====
+let S, busy = false;
+const $ = id => document.getElementById(id);
+const board = $('board');
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function log(t, cls) { S.log.unshift({ t, cls }); renderLog(); }
+
+function sizeBoard() { const s = Math.min(innerHeight - 16, innerWidth - 470 - 24); board.style.setProperty('--S', s + 'px'); }
+addEventListener('resize', sizeBoard);
+
+// ===== Build the board's DOM once per game =====
+let planetEls = [], cardEls = [], gateEls = [], meEl, sfEl;
+function build() {
+  board.querySelectorAll('.abs').forEach(e => e.remove());
+  planetEls = PLANETS.map((n, i) => { const e = div('abs planet'); place(e, planetXY(i)); e.onclick = () => clickPlanet(i); e.onmouseenter = () => hoverPlanet(i, true); e.onmouseleave = () => hoverPlanet(i, false); return e; });
+  gateEls = PLANETS.map((n, g) => { const e = div('abs gate'); place(e, gateXY(g)); e.style.opacity = 0; e.onclick = () => clickGate(g); return e; });
+  cardEls = PLANETS.map((n, i) => { const e = div('abs pcard'); place(e, { x: 50, y: 50 }); e.style.opacity = 0; e.style.transform = 'translate(-50%,-50%) scale(.4)';
+    e.onmouseenter = () => { const c = S.planets[i]; if (c.card && (c.up || $('peek').checked)) showPreview(c.card.img, e); }; e.onmouseleave = hidePreview; return e; });
+  sfEl = div('abs piece jump'); sfEl.id = 'sf'; place(sfEl, { x: 50, y: 50 }); sfEl.style.opacity = 0;
+  meEl = div('abs piece'); meEl.id = 'me'; meEl.innerHTML = '<svg viewBox="0 0 40 40"><path d="M20 3a6 6 0 0 1 6 6c0 2.5-1.5 4-2.5 5l9 3c2.5 1 2.5 4.5 0 5.5l-5 1.5 4 10c.6 1.6-.4 3-2 3h-5l-4.5-8-4.5 8H10c-1.6 0-2.6-1.4-2-3l4-10-5-1.5c-2.5-1-2.5-4.5 0-5.5l9-3c-1-1-2.5-2.5-2.5-5a6 6 0 0 1 6-6z" fill="#2f86ff" stroke="#fff" stroke-width="2"/></svg>'; meEl.style.opacity = 0;
+}
+function div(cls) { const e = document.createElement('div'); e.className = cls; board.appendChild(e); return e; }
+function place(e, p) { e.style.left = p.x + '%'; e.style.top = p.y + '%'; }
+const meSpot = i => { const p = planetXY(i); return { x: p.x - 2.6, y: p.y + 1.2 }; };
+const sfSpot = i => { const p = planetXY(i); return { x: p.x + 2.6, y: p.y - 1.8 }; };
+
+// ===== Setup (the rulebook's steps, in order) =====
+async function newGame() {
+  busy = true; $('over').style.display = 'none';
+  S = { planets: [], gates: [], me: { at: -1, boosters: 0, supply: 6, onBoard: 0, caught: 0, hand: [] }, sf: 0, boosterSupply: 12,
+        turn: 1, actionNo: 1, first: null, second: null, locked: null, phase: 'setup', log: [], box: {} };
+  build(); render();
+  // 1-2. shuffle both decks, mix 2 Contracts with 10 Contraband, one face down on each Planet
+  const contraband = shuffle(CONTRABAND.map(c => ({ ...c }))), contracts = shuffle(CONTRACTS.map(c => ({ ...c })));
+  const onPlanets = shuffle([...contracts.splice(0, 2), ...contraband.splice(0, 10)]);
+  S.planets = onPlanets.map(card => ({ card, up: false }));
+  setPrompt('<b>Setup.</b> Shuffling: 2 Contracts + 10 Contraband go face down, one on each Planet…');
+  log('Setup: 2 Contracts and 10 Contraband shuffled together, one face down on each Planet');
+  for (let i = 0; i < 12; i++) { const e = cardEls[i]; e.style.backgroundImage = `url(${BACK})`; e.style.opacity = 1; await wait(70); place(e, cardXY(i)); e.style.transform = 'translate(-50%,-50%)'; }
+  await wait(450);
+  // 3. deal 3 Contraband to your hand  4. the rest go back in the box
+  setPrompt('<b>Setup.</b> Dealing your hand: 3 Contraband.');
+  for (let k = 0; k < 3; k++) { S.me.hand.push(contraband.shift()); renderHand(S.me.hand.length - 1); await wait(260); }
+  S.box = { contraband: contraband.length, contracts: contracts.length };
+  log(`Setup: you're dealt 3 Contraband. ${contraband.length} Contraband and ${contracts.length} Contracts go back in the box`);
+  // 5. Hypergates: random, none next to its own Planet
+  let names; do { names = shuffle([...Array(12).keys()]); } while (names.some((n, g) => n === g || n === step(g, 1)));
+  S.gates = names;
+  for (let g = 0; g < 12; g++) { gateEls[g].style.backgroundImage = `url(${A}Hypergate_${PLANETS[names[g]]}.png)`; gateEls[g].style.opacity = 1; await wait(40); }
+  drawLines();
+  log('Setup: Hypergates placed at random (none next to the Planet it names)');
+  // 6. Boosters in a pile  7. Space Force on Atmo
+  place(sfEl, sfSpot(0)); sfEl.style.opacity = 1;
+  log('Setup: the Space Force starts on Atmo');
+  render(); await wait(400);
+  // 10. place your Smuggler on any unoccupied, non-ringed Planet
+  S.phase = 'start'; busy = false;
+  setPrompt('<b>Pick your starting Planet</b>: any Planet without rings (glowing).');
+  render();
+}
+
+// ===== Turn flow =====
+const ACTIONS = ['Shuttle', 'Hypergate', 'Barter'];
+function allowed(a) {
+  if (S.phase !== 'choose' || busy) return false;
+  if (a === S.locked) return false;            // last turn's 2nd action stays locked all turn
+  if (S.actionNo === 2 && a === S.first) return false;
+  return true;
+}
+function chooseAction(a) {
+  if (!allowed(a)) return;
+  if (S.actionNo === 1) S.first = a; else S.second = a;
+  if (a === 'Shuttle') { S.phase = 'shuttle'; setPrompt('<b>Shuttle</b>: click a glowing Planet. One step gains a Booster; each Booster you spend takes you one Planet further. The Space Force then moves 1 Planet toward you.'); }
+  if (a === 'Hypergate') { S.phase = 'hyper'; setPrompt('<b>Hypergate</b>: click one of your two glowing Hypergates. <span style="color:#ffd34d">Yellow = left</span>, <span style="color:#ff7bd3">pink = right</span>. The Space Force then takes <i>its</i> gate on the same side.'); }
+  if (a === 'Barter') { barter(); return; }
+  render();
+}
+async function actionDone() {
+  if (S.phase === 'over') return;
+  if (S.actionNo === 1) { S.actionNo = 2; S.phase = 'choose'; promptChoose(); render(); return; }
+  // end of turn: the 2nd action token stays where it is = locked next turn; Cosmo passes (back to you)
+  S.locked = S.second; S.turn++; S.actionNo = 1; S.first = S.second = null; S.phase = 'choose';
+  render(); await banner('Turn ' + S.turn); promptChoose(); render();
+}
+function promptChoose() {
+  const lock = S.locked && S.actionNo === 1 ? ` <span class="sub">(${S.locked} is locked this turn: it was your 2nd action last turn)</span>` : '';
+  setPrompt(`<b>Turn ${S.turn} · ${S.actionNo === 1 ? '1st' : '2nd'} action</b>: pick an action.${lock}`);
+}
+
+// ----- Shuttle -----
+function shuttleOptions() {
+  const o = {}; const max = Math.min(11, 1 + S.me.boosters);
+  for (const d of [-1, 1]) for (let k = 1; k <= max; k++) { const t = step(S.me.at, d * k); if (!o[t] || o[t].k > k) o[t] = { d, k }; }
+  return o;
+}
+async function doShuttle(target) {
+  const { d, k } = shuttleOptions()[target]; busy = true; S.phase = 'moving'; render();
+  if (k === 1) { if (S.boosterSupply > 0) { S.me.boosters++; S.boosterSupply--; log(`Shuttle 1 to ${PLANETS[target]}: +1 Booster`); } else log(`Shuttle 1 to ${PLANETS[target]}: Booster supply is empty`); }
+  else { S.me.boosters -= k - 1; S.boosterSupply += k - 1; log(`Shuttle ${k} to ${PLANETS[target]}: spent ${k - 1} Booster${k > 2 ? 's' : ''}`); }
+  meEl.classList.remove('jump');
+  for (let s = 1; s <= k; s++) { S.me.at = step(S.me.at, d); place(meEl, meSpot(S.me.at)); recover(S.me.at); render(); await wait(GOO.stepMs); }
+  // Space Force shuttles 1 toward you (not if same Planet or straight across the sun)
+  await wait(GOO.sfPauseMs);
+  const cw = (S.me.at - S.sf + 12) % 12;
+  if (cw === 0) log('Space Force stays: it is already on your Planet', 'sf');
+  else if (cw === 6) log('Space Force stays: you are straight across the sun', 'sf');
+  else { const from = S.sf; S.sf = step(S.sf, cw < 6 ? 1 : -1); sfEl.classList.remove('jump'); place(sfEl, sfSpot(S.sf)); log(`Space Force shuttles ${PLANETS[from]} → ${PLANETS[S.sf]}`, 'sf'); await wait(GOO.stepMs + 60); sfLands(); }
+  busy = false; render(); actionDone();
+}
+// ----- Hypergate -----
+async function doHyper(g) {
+  const side = g === leftGate(S.me.at) ? 'left' : 'right'; busy = true; S.phase = 'moving'; render();
+  const dest = S.gates[g]; log(`Hypergate (${side}) ${PLANETS[S.me.at]} → ${PLANETS[dest]}`);
+  meEl.classList.add('jump'); S.me.at = dest; place(meEl, meSpot(dest)); await wait(GOO.jumpMs + 50); recover(dest); render();
+  await wait(GOO.sfPauseMs);
+  const sg = side === 'left' ? leftGate(S.sf) : rightGate(S.sf); const from = S.sf; S.sf = S.gates[sg];
+  sfEl.classList.add('jump'); place(sfEl, sfSpot(S.sf)); flashGate(sg);
+  log(`Space Force takes its ${side} Hypergate ${PLANETS[from]} → ${PLANETS[S.sf]}`, 'sf'); await wait(GOO.jumpMs + 50); sfLands();
+  busy = false; render(); actionDone();
+}
+// ----- Barter -----
+async function barter() {
+  busy = true; S.phase = 'moving'; render();
+  const i = S.me.at, P = S.planets[i];
+  if (S.me.supply > 0) { S.me.supply--; P.ev = (P.ev || 0) + 1; S.me.onBoard++; log(`Barter on ${PLANETS[i]}: you leave an Evidence token`); }
+  else log(`Barter on ${PLANETS[i]}: no Evidence left to place`);
+  render(); await wait(350);
+  const card = P.card; P.card = null; cardEls[i].style.opacity = 0;
+  S.me.hand.push(card); renderHand(S.me.hand.length - 1); await wait(500);
+  if (card.kind === 'contract') {
+    const suits = S.me.hand.filter(c => c.kind === 'contraband').map(c => c.suit);
+    const pool = [...suits]; const ok = card.needs.every(n => { const j = pool.indexOf(n); if (j < 0) return false; pool.splice(j, 1); return true; });
+    log(`It's a Contract: ${card.name} wants ${card.needs.join(', ')}`);
+    if (ok) { S.phase = 'over'; render(); return gameOver('Contract complete!', `You delivered ${card.needs.join(', ')} to ${card.name} on turn ${S.turn}. You win.`); }
+    await wait(700);
+    S.me.hand.pop(); P.card = card; P.up = true; showCard(i); renderHand();
+    log(`You don't have ${card.needs.join(' + ')} yet: the Contract goes back on ${PLANETS[i]} face up`);
+    busy = false; render(); actionDone(); return;
+  }
+  log(`It's Contraband: ${card.suit} · ${card.name}. It goes in your hand`);
+  S.phase = 'place'; busy = false;
+  setPrompt(`<b>Barter</b>: drag any card from your hand onto <b>${PLANETS[i]}</b>, then choose face up or face down.`);
+  cardEls[i].style.opacity = 1; cardEls[i].style.backgroundImage = 'none'; cardEls[i].style.background = '#ffffff12'; cardEls[i].classList.add('drop');
+  render();
+}
+function placeCard(handIdx, up) {
+  const i = S.me.at, card = S.me.hand.splice(handIdx, 1)[0];
+  S.phase = 'moving'; S.planets[i].card = card; S.planets[i].up = up; cardEls[i].classList.remove('drop'); showCard(i);
+  log(`You place ${card.suit} · ${card.name} on ${PLANETS[i]} face ${up ? 'up (its ability would happen here: not in this test)' : 'down'}`);
+  renderHand(); render(); actionDone();
+}
+
+// ----- Evidence + the Space Force -----
+function recover(i) {
+  const P = S.planets[i];
+  if (P.ev) { S.me.supply += P.ev; S.me.onBoard -= P.ev; log(`You recover ${P.ev} Evidence from ${PLANETS[i]}`); P.ev = 0; }
+}
+function sfLands() {
+  const P = S.planets[S.sf];
+  if (P.ev) { S.me.caught += P.ev; S.me.onBoard -= P.ev; log(`Space Force collects ${P.ev} of your Evidence on ${PLANETS[S.sf]}!`, 'sf'); P.ev = 0; }
+  if (S.me.at === S.sf && S.me.supply > 0) { S.me.supply--; S.me.caught++; log('Space Force lands on you: takes 1 Evidence straight from you!', 'sf'); }
+  render();
+  if (S.me.caught >= 6) { S.phase = 'over'; gameOver('Arrested!', `The Space Force has all 6 of your Evidence tokens (turn ${S.turn}).`); }
+}
+
+// ===== Clicks =====
+function clickPlanet(i) {
+  if (busy) return;
+  if (S.phase === 'start' && !ringed(i)) {
+    S.me.at = i; meEl.style.opacity = 1; meEl.classList.remove('jump'); place(meEl, meSpot(i));
+    log(`You start on ${PLANETS[i]}`); S.phase = 'choose'; promptChoose(); render(); banner('Turn 1'); return;
+  }
+  if (S.phase === 'shuttle' && shuttleOptions()[i]) doShuttle(i);
+  if (S.phase === 'hyper') { if (S.gates[leftGate(S.me.at)] === i) doHyper(leftGate(S.me.at)); else if (S.gates[rightGate(S.me.at)] === i) doHyper(rightGate(S.me.at)); }
+}
+function clickGate(g) { if (!busy && S.phase === 'hyper' && (g === leftGate(S.me.at) || g === rightGate(S.me.at))) doHyper(g); }
+
+// ===== Drag a hand card onto the Planet (Barter) =====
+let drag = null;
+function startDrag(e, idx) {
+  if (S.phase !== 'place') return;
+  e.preventDefault(); hidePreview();
+  drag = { idx }; const g = $('ghost'); g.style.backgroundImage = `url(${S.me.hand[idx].img})`; g.style.display = 'block'; moveGhost(e);
+  e.target.style.opacity = .3;
+}
+function moveGhost(e) { const g = $('ghost'); g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px'; }
+addEventListener('pointermove', e => { if (drag) moveGhost(e); });
+addEventListener('pointerup', e => {
+  if (!drag) return; const d = drag; drag = null; $('ghost').style.display = 'none';
+  const i = S.me.at; const r1 = cardEls[i].getBoundingClientRect(), r2 = planetEls[i].getBoundingClientRect(); const pad = 30;
+  const hit = [r1, r2].some(r => e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad);
+  if (!hit) { renderHand(); return; }
+  const c = $('choice'); c.style.display = 'block'; c.style.left = (e.clientX - 90) + 'px'; c.style.top = (e.clientY - 40) + 'px';
+  c.querySelectorAll('button').forEach(b => b.onclick = () => { c.style.display = 'none'; placeCard(d.idx, b.dataset.up === '1'); });
+});
+
+// ===== Drawing =====
+function setPrompt(h) { $('prompt').innerHTML = h; }
+function showCard(i) { const e = cardEls[i], P = S.planets[i]; e.style.opacity = 1; e.style.background = ''; e.style.backgroundImage = `url(${P.up || $('peek').checked ? P.card.img : BACK})`; e.classList.toggle('peek', !P.up && $('peek').checked); }
+function drawLines() {
+  let h = '';
+  for (let i = 0; i < 12; i++) {
+    const p = planetXY(i), l = gateXY(leftGate(i)), r = gateXY(rightGate(i));
+    h += `<line id="L${i}" x1="${p.x}" y1="${p.y}" x2="${l.x}" y2="${l.y}" stroke="#ffd34d" stroke-width=".35" opacity=".35"/>`;
+    h += `<line id="R${i}" x1="${p.x}" y1="${p.y}" x2="${r.x}" y2="${r.y}" stroke="#ff7bd3" stroke-width=".35" stroke-dasharray="1 .8" opacity=".35"/>`;
+  }
+  $('lines').innerHTML = h;
+}
+function flashGate(g) { const e = gateEls[g]; e.style.transform = 'translate(-50%,-50%) scale(1.35)'; setTimeout(() => e.style.transform = '', 500); }
+function render() {
+  if (!S) return;
+  // Planets: glow where you can click
+  const opts = S.phase === 'shuttle' ? shuttleOptions() : {};
+  planetEls.forEach((e, i) => {
+    let pick = false, tag = '';
+    if (S.phase === 'start') pick = !ringed(i);
+    if (S.phase === 'shuttle' && opts[i]) { pick = true; tag = opts[i].k === 1 ? '+1 🚀' : `−${opts[i].k - 1} 🚀`; }
+    if (S.phase === 'hyper') pick = S.gates[leftGate(S.me.at)] === i || S.gates[rightGate(S.me.at)] === i;
+    e.classList.toggle('pick', pick && !busy); e.innerHTML = pick && tag && !busy ? `<span class="tag">${tag}</span>` : '';
+  });
+  gateEls.forEach((e, g) => {
+    const l = S.me.at >= 0 && g === leftGate(S.me.at), r = S.me.at >= 0 && g === rightGate(S.me.at), on = S.phase === 'hyper' && !busy && (l || r);
+    e.classList.toggle('pick', on);
+    e.innerHTML = on ? `<span class="side" style="background:${l ? '#ffd34d' : '#ff7bd3'}">${l ? 'left' : 'right'}</span>` : '';
+  });
+  for (let i = 0; i < 12; i++) {
+    const L = document.getElementById('L' + i), R = document.getElementById('R' + i); if (!L) break;
+    const mine = i === S.me.at && S.phase === 'hyper', sfs = i === S.sf && S.phase === 'hyper';
+    L.setAttribute('opacity', mine || sfs ? .95 : GOO.lines); R.setAttribute('opacity', mine || sfs ? .95 : GOO.lines);
+    L.setAttribute('stroke-width', mine ? .7 : .35); R.setAttribute('stroke-width', mine ? .7 : .35);
+  }
+  // Planet cards (face up / peek)
+  if (S.phase !== 'setup') S.planets.forEach((P, i) => { if (P.card) showCard(i); });
+  // Evidence on Planets
+  board.querySelectorAll('.ev').forEach(e => e.remove());
+  S.planets.forEach((P, i) => { for (let k = 0; k < (P.ev || 0); k++) { const p = planetXY(i), c = pt(23.5, -90 + 30 * i); const e = div('abs ev'); place(e, { x: c.x + (p.x - c.x) * 0 + k * 1.4, y: c.y + k * 0.6 }); } });
+  // Action board
+  $('actions').innerHTML = '';
+  ACTIONS.forEach(a => {
+    const e = document.createElement('div'); e.className = 'act' + (allowed(a) ? '' : ' off'); e.innerHTML = `<span class="lbl">${a}</span>`;
+    if (S.first === a) e.innerHTML += `<img src="${A}Cosmos.png" title="1st action (Cosmo token)">`;
+    if ((S.second || S.locked) === a && !(S.actionNo === 2 && S.second == null && S.locked === a && false)) e.innerHTML += `<img src="${A}2ndAction_Blue.png" title="${S.second === a ? '2nd action' : 'Locked: last turn\'s 2nd action'}">`;
+    e.onclick = () => chooseAction(a); $('actions').appendChild(e);
+  });
+  // Boosters + Evidence
+  $('supply').textContent = S.boosterSupply + ' left of 12';
+  $('boosters').innerHTML = S.me.boosters ? Array(S.me.boosters).fill(`<img src="${A}Rocket.png">`).join('') : '<span class="sub">none</span>';
+  let ev = ''; for (let k = 0; k < 6; k++) { const cls = k < S.me.supply ? '' : k < S.me.supply + S.me.onBoard ? 'gone' : 'caught'; ev += `<img class="${cls}" src="${A}Evidence_Blue.png">`; }
+  $('evidence').innerHTML = ev;
+  $('evText').textContent = `${S.me.supply} in hand · ${S.me.onBoard} on Planets · ${S.me.caught} of 6 caught by the Space Force`;
+  $('handHint').textContent = S.phase === 'place' ? '· drag one onto your Planet' : '· hover to read';
+}
+function renderHand(newIdx) {
+  const h = $('hand'); h.innerHTML = '';
+  S.me.hand.forEach((c, i) => {
+    const e = document.createElement('div'); e.className = 'hcard' + (S.phase === 'place' ? ' drag' : '') + (i === newIdx ? ' new' : ''); e.style.backgroundImage = `url(${c.img})`;
+    e.onmouseenter = () => !drag && showPreview(c.img, e); e.onmouseleave = hidePreview; e.onpointerdown = ev => startDrag(ev, i);
+    h.appendChild(e);
+  });
+}
+function renderLog() { $('log').innerHTML = S.log.slice(0, 60).map(l => `<div class="${l.cls || ''}">${l.t}</div>`).join(''); }
+function showPreview(img, el) { const p = $('preview'), r = el.getBoundingClientRect(); p.style.backgroundImage = `url(${img})`; p.style.display = 'block';
+  const left = r.left > innerWidth / 2 ? Math.min(r.left - 275, innerWidth - 480 - 270) : r.right + 15; p.style.left = Math.max(8, left) + 'px'; p.style.top = Math.max(8, Math.min(innerHeight - 370, r.top - 60)) + 'px'; }
+function hidePreview() { $('preview').style.display = 'none'; }
+function hoverPlanet() {}
+async function banner(t) { const b = $('banner'); b.textContent = t; b.style.opacity = 1; await wait(700); b.style.opacity = 0; await wait(250); }
+function gameOver(t, x) { $('overTitle').textContent = t; $('overText').textContent = x; $('over').style.display = 'flex'; }
+
+// ===== Sketch kit: knobs, presets, copy values, help lines =====
+function applyKnobs() { board.style.setProperty('--step', (GOO.stepMs * 0.92 / 1000) + 's'); board.style.setProperty('--jump', (GOO.jumpMs / 1000) + 's'); board.style.setProperty('--card', GOO.cardSize + '%'); if (S) render(); }
+$('panel').innerHTML = '<div id="presets"></div>' + KNOBS.map(([k, lo, hi, st]) => lo === undefined ? `<div class="sub" style="margin-top:6px">${k}</div>` :
+  `<label><span>${k}</span><input type="range" id="k_${k}" min="${lo}" max="${hi}" step="${st}" value="${GOO[k]}"><input class="num" type="number" id="v_${k}" step="${st}" value="${GOO[k]}"></label>`
+  + (KNOB_HELP[k] ? `<div class="help">${KNOB_HELP[k]}</div>` : '')).join('') + '<button id="bCopy">Copy values for Claude</button>';
+function showKnob(k) { const row = KNOBS.find(r => r[0] === k), v = GOO[k], box = $('v_' + k); $('k_' + k).value = v; if (document.activeElement !== box) box.value = v; box.classList.toggle('over', v < row[1] || v > row[2]); applyKnobs(); }
+for (const [k, lo] of KNOBS) if (lo !== undefined) {
+  const box = $('v_' + k); let before = GOO[k];
+  $('k_' + k).oninput = e => { GOO[k] = +e.target.value; showKnob(k); };
+  box.onfocus = () => { before = GOO[k]; };
+  box.oninput = () => { const v = parseFloat(box.value); if (Number.isFinite(v)) { GOO[k] = v; showKnob(k); } };
+  box.onkeydown = e => { if (e.key === 'Enter') box.blur(); if (e.key === 'Escape') { GOO[k] = before; box.value = before; showKnob(k); box.blur(); } };
+  box.onblur = () => { box.value = GOO[k]; showKnob(k); };
+}
+const PKEY = 'sketch-presets:' + location.pathname.split('/').pop();
+function readKnobs() { const v = {}; for (const [k, lo] of KNOBS) if (lo !== undefined) v[k] = GOO[k]; return v; }
+function setKnobs(v) { for (const [k, lo] of KNOBS) if (lo !== undefined && k in v) { GOO[k] = v[k]; showKnob(k); } }
+const DEFAULTS = readKnobs();
+let presets = [], activePreset = 'd';
+try { presets = JSON.parse(localStorage.getItem(PKEY)) || []; } catch (e) {}
+function savePresets() { try { localStorage.setItem(PKEY, JSON.stringify(presets)); } catch (e) {} }
+function drawPresets() {
+  $('presets').innerHTML = `<button data-i="d" class="${activePreset === 'd' ? 'on' : ''}">Default</button>`
+    + presets.map((p, i) => `<span class="pw"><button data-i="${i}" class="${activePreset === i ? 'on' : ''}">${p.name}</button><i data-x="${i}" title="Delete">&times;</i></span>`).join('')
+    + (presets.length < 3 ? '<button data-i="+" class="add">+ Preset</button>' : '');
+}
+$('presets').onclick = e => {
+  const x = e.target.dataset.x, i = e.target.dataset.i;
+  if (x !== undefined) { presets.splice(+x, 1); activePreset = null; savePresets(); }
+  else if (i === 'd') { setKnobs(DEFAULTS); activePreset = 'd'; }
+  else if (i === '+') { let n = 1; while (presets.some(p => p.name === 'Preset ' + n)) n++; presets.push({ name: 'Preset ' + n, values: readKnobs() }); activePreset = presets.length - 1; savePresets(); }
+  else if (i !== undefined) { setKnobs(presets[+i].values); activePreset = +i; }
+  drawPresets();
+};
+drawPresets();
+$('bCopy').onclick = () => {
+  const text = document.title + String.fromCharCode(10) + JSON.stringify({ now: readKnobs(), presets }, null, 1);
+  const done = ok => { $('bCopy').textContent = ok ? 'Copied! Paste it in the chat' : 'Copy blocked'; setTimeout(() => $('bCopy').textContent = 'Copy values for Claude', 2500); };
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => done(true), () => done(false));
+};
+applyKnobs();
+window.sketch = { GOO, readKnobs, setKnobs, get S() { return S; } };
+
+$('newGame').onclick = newGame; $('again').onclick = newGame;
+$('peek').onchange = () => render();
+sizeBoard(); newGame();
+</script>
+</body>
+</html>

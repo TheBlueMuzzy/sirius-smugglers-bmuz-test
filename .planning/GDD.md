@@ -289,6 +289,8 @@ Answered once, never asked again.
 - 2026-11-15 · Cut: No Booster gained when Evidence is captured (an old test rule, dropped) (you said: "I think this is a rule I was testing to reduce the sting of evidence capture, but I didn't move forward with it - it's probably an old rule.")
 - 2026-11-15 · The concept (Part 1: The Feelings to Risks & Unknowns) locked in Define; Design builds on it, and every change is logged under Changes
 - 2026-11-15 · You recover your Evidence when you land on or Shuttle over its Planet (with or without Boosters) (you said: "when you land on, or shuttle (with or without boost) over a planet that has your evidence, it should be picked up.")
+- 2026-12-05 · PC first, not phone yet: Barter uses drag and drop (drag a hand card onto the Planet, choose face up or face down on drop), not buttons or a Next button (you said: "i expected drag and drop, not buttons since this is PC focused and not phone focused yet. the 'next' button is really clunky.")
+- 2026-12-05 · Barter flow: leave an Evidence token on the Planet, then by card: Trap = revealed, its bad effect hits you, discarded, replaced by a new Contraband card from the unused deck; Contract = revealed, your Evidence returns, you gain a Booster, your action tokens clear, and holding its 3 Contraband wins; Contraband = goes to your hand, you drag any hand card to the Planet and choose face down (done) or face up (its action happens) (you said: "When my unit is on a planet, and I choose barter, first I leave an evidence token there, then, based on what that card is, 3 different things may happen. A) it's a trap. it becomes revealed, the bad thing happens to me, and the trap is discarded and a new contraband card is placed there (from the unused deck, since there are a bunch left over because only 10 of all contraband cards + 1 per player are 'in play'). B) it's a contract. it is immediately revealed, my evidence is returned to me. i gain a booster, and my action tokens are cleared (the ones that show which action, or actions I've completed this turn). However, if my hand has the correct 3 contraband in it, I win!. C) it's a contraband card. it automatically goes into my hand. i drag a card from my hand to the planet (any card). on drop, i choose face up or face down. if face down, that's it. if face up, the action on the card takes place.")
 
 ## Ideas for Later
 
@@ -302,3 +304,4 @@ Answered once, never asked again.
 - 2026-11-15 · Define · slice: chapters 6, 7; 2 on Sketches; 3 on Open Questions (chosen)
 - 2026-11-15 · Define · lock: 1 on Decisions
 - 2026-11-15 · Design · sketch-play: 1 on Decisions
+- 2026-12-05 · Design · sketch-play: 1 on Decisions
