@@ -12,4 +12,11 @@
   6. You start on a Planet of your colour: the colours cycle green/purple/blue/orange from Atmo (my reading: blue = Cros, Glaz, Kyns).
   7. Every option shows on the board at once: action colours, an icon badge on each Planet, click → ghost Space Force + Evidence preview + boost choices, then Reset / Confirm.
   8. Booster count clearly visible. 9. Start with 2 Traps + 1 Contraband. 10. ANSWERED: keep recover-on-landing (GDD 2026-12-06). 11. Hypergate + 1 Booster = Space Force takes the opposite gate. 12. Contract win in any card order (already in).
-- Card direction ANSWERED: like the Planet names (top outward). v2 built (b63c862), checked and opened for Muzzy 2026-12-06. Waiting on his play notes. TO BUILD next (answered, GDD 2026-12-06): revealing a face-down Contract you can't complete = back face up + Evidence back + 1 Booster + action board clears (lock gone; still exactly 2 actions a turn). Muzzy has more play notes coming after /clear.
+- v2 built (b63c862). Muzzy's 8 play notes on v2 (2026-12-06), built into v3:
+  1. A Trap you place always goes face down (no face-up choice). 2. LATER, no action now: the UI/UX gets reworked after the core loop is proved (e.g. Confirm sits far from where you acted).
+  3+4. Board art was the 2022 V4 board (no arcs). Now the 2023 Board.png from Drive (sits next to the Hypergate token PNGs, 2023-06-02): each gate circle has a solid orange arc and a dashed pink arc. Gate tokens sit exactly between Planets (r 20.9%, -75°+30°·g), size 5.6%.
+  5. The 2 Hypergates you may take are ringed violet and clickable (Planets still clickable). 6. He loves the deal animation: keep it.
+  7. Card back cropped to a slim white border; cards 5% smaller (cardScale 0.95). 8. The Space Force's destination Planet gets a red ring OUTSIDE your rings (Shuttle and Hypergate); its gate stays red.
+  Also built: revealing a face-down Contract you can't complete = back face up + Evidence back + 1 Booster + action board clears (GDD 2026-12-06).
+- v3 checked in a test browser (gates on their circles, rings, Trap face down, Contract reveal). Waiting on Muzzy's play notes.
+- Open: what the solid vs dashed arc means (which direction). Not needed by the sketch yet.

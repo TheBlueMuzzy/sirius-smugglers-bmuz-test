@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>C01: Core loop (v2)</title>
+<title>C01: Core loop (v3)</title>
 <meta name="description" content="Sirius Smugglers core loop, v2: the V4 board with cards in their slots, every option shown on the board at once (Shuttle cyan, Hypergate violet, Barter gold), a preview with ghost pieces before you Confirm, the Hypergate boost, Traps in the starting hand and on Planets. Card and Trap abilities don't fire yet.">
 <style>
   * { box-sizing: border-box; }
@@ -28,9 +28,10 @@
   .pcard.drop { outline: 4px dashed #ffcc33; outline-offset: 3px; }
   .pcard.peek { filter: brightness(.75); }
   .pcard.peek::after { content: "peek"; position: absolute; top: 4px; right: 5px; font-size: 10px; background: #000a; padding: 0 3px; border-radius: 3px; }
-  .gate { width: 6.6%; height: 6.6%; background: center/contain no-repeat; transition: opacity .4s, transform .3s; border-radius: 50%; z-index: 3; }
-  .gate.mine { box-shadow: 0 0 0 3px #c77dff, 0 0 16px 4px #c77dffaa; }
-  .gate.sfg { box-shadow: 0 0 0 3px #ff5a5a, 0 0 16px 4px #ff5a5a99; }
+  .gate { width: calc(5.6% * var(--gs, 1)); height: calc(5.6% * var(--gs, 1)); background: center/contain no-repeat; transition: opacity .4s, transform .3s; border-radius: 50%; z-index: 3; box-shadow: var(--gring, none); }
+  .gate.can { cursor: pointer; animation: pulse 1.1s infinite alternate; }
+  .gate.can.mine { animation: none; }
+  .planet.sfto { box-shadow: var(--ring); }
   .piece { transition: left var(--step,.22s) linear, top var(--step,.22s) linear, opacity .25s; pointer-events: none; }
   .piece.jump { transition: left var(--jump,.55s) cubic-bezier(.5,0,.3,1), top var(--jump,.55s) cubic-bezier(.5,0,.3,1), opacity .25s; }
   .me { width: 4.4%; height: 4.4%; filter: drop-shadow(0 2px 3px #000); z-index: 5; }
@@ -106,7 +107,7 @@
 <div id="app">
   <div id="boardWrap"><div id="board"></div></div>
   <div id="side">
-    <div><h1>Sirius Smugglers · core loop v2</h1><div class="sub">Loose test: one Smuggler, many turns. Card abilities and Traps don't fire yet.</div></div>
+    <div><h1>Sirius Smugglers · core loop v3</h1><div class="sub">Loose test: one Smuggler, many turns. Card abilities and Traps don't fire yet.</div></div>
     <div id="prompt"></div>
     <div id="sel"></div>
     <div class="stat"><div class="sub" style="margin-bottom:4px">Action board (status: you choose on the board)</div><div id="actions"></div><div style="height:16px"></div></div>
@@ -133,9 +134,10 @@ const GOO = {
   jumpMs: 550,     // a Hypergate jump (ms)
   trapMs: 1000,    // how long a revealed Trap stays face up (ms)
   ghost: 0.45,     // opacity of the preview ghosts
-  cardScale: 1,    // Planet card size (1 = the board's slot)
+  cardScale: 0.95, // Planet card size (1 = the board's slot)
+  gateScale: 1,    // Hypergate token size (1 = sits just inside the board's arcs)
 };
-const KNOBS = [['Timing'], ['stepMs', 60, 800, 10], ['sfPauseMs', 0, 1500, 50], ['jumpMs', 150, 1500, 25], ['trapMs', 300, 3000, 50], ['Look'], ['ghost', 0.15, 0.9, 0.05], ['cardScale', 0.7, 1.2, 0.01]];
+const KNOBS = [['Timing'], ['stepMs', 60, 800, 10], ['sfPauseMs', 0, 1500, 50], ['jumpMs', 150, 1500, 25], ['trapMs', 300, 3000, 50], ['Look'], ['ghost', 0.15, 0.9, 0.05], ['cardScale', 0.7, 1.2, 0.01], ['gateScale', 0.7, 1.3, 0.01]];
 const KNOB_HELP = {
   stepMs: 'How long your Smuggler takes per Planet when you Shuttle. Notice it on a long Booster shuttle.',
   sfPauseMs: 'The beat between your move and the Space Force answering it. Longer = you see cause and effect.',
@@ -143,6 +145,7 @@ const KNOB_HELP = {
   trapMs: 'How long a Trap stays face up when you Barter on it, before it is discarded.',
   ghost: 'How solid the preview ghosts are (your Smuggler, the Space Force, the Evidence) before you Confirm.',
   cardScale: 'Size of the cards in their slots. 1 fills the slot printed on the board.',
+  gateScale: 'Size of the Hypergate tokens. 1 sits just inside the two arcs printed around each gate circle.',
 };
 
 // ===== The game's pieces (from the V4 GameCrafter art in Muzzy's Drive) =====
@@ -166,7 +169,7 @@ const pt = (r, deg) => ({ x: 50 + r * Math.cos(deg * Math.PI / 180), y: 50 + r *
 const ang = i => -90 + 30 * i;
 const planetXY = i => pt(30, ang(i));
 const cardXY = i => pt(38.6, ang(i));
-const gateXY = g => pt(21.05, -81.8 + 30 * g);       // gate g sits between Planet g and Planet g+1
+const gateXY = g => pt(20.9, -75 + 30 * g);          // gate g sits halfway between Planet g and Planet g+1 (measured off the board's printed circles)
 const leftGate = i => (i + 11) % 12, rightGate = i => i;   // left = the gate on the anticlockwise side
 const step = (i, d) => (i + d + 12) % 12;
 const meSpot = i => { const p = planetXY(i); return { x: p.x - 2.6, y: p.y + 1.4 }; };
@@ -191,7 +194,7 @@ function build() {
   board.querySelectorAll('.abs').forEach(e => e.remove());
   cardEls = PLANETS.map((n, i) => { const e = div('abs pcard'); place(e, { x: 50, y: 50 }); e.style.opacity = 0; e.style.transform = `translate(-50%,-50%) rotate(${30 * i}deg) scale(.4)`;
     e.onclick = () => clickPlanet(i); e.onmouseenter = () => hoverCard(i, e); e.onmouseleave = hidePreview; return e; });
-  gateEls = PLANETS.map((n, g) => { const e = div('abs gate'); place(e, gateXY(g)); e.style.opacity = 0; return e; });
+  gateEls = PLANETS.map((n, g) => { const e = div('abs gate'); place(e, gateXY(g)); e.style.opacity = 0; e.onclick = () => clickGate(g); return e; });
   planetEls = PLANETS.map((n, i) => { const e = div('abs planet'); place(e, planetXY(i)); e.onclick = () => clickPlanet(i); e.onmouseenter = () => hoverCard(i, cardEls[i]); e.onmouseleave = hidePreview; return e; });
   sfEl = div('abs piece jump sf'); sfEl.id = 'sf'; place(sfEl, { x: 50, y: 50 }); sfEl.style.opacity = 0;
   meEl = div('abs piece me'); meEl.id = 'me'; meEl.innerHTML = SMUGGLER + '<div id="meBadge"><img src="' + A + 'Rocket.png" alt=""><span id="meB">0</span></div>'; meEl.style.opacity = 0;
@@ -358,7 +361,7 @@ function applyCollect(p) {
 
 // ----- Barter -----
 async function barter(p) {
-  const i = S.me.at, P = S.planets[i];
+  const i = S.me.at, P = S.planets[i], wasUp = P.up;
   if (p.placeEv) { S.me.supply--; P.ev = (P.ev || 0) + 1; S.me.onBoard++; log(`Barter on ${PLANETS[i]}: you leave an Evidence token`); }
   else log(`Barter on ${PLANETS[i]}: no Evidence left to place`);
   render(); await wait(350);
@@ -387,11 +390,19 @@ async function barter(p) {
     await wait(700);
     S.me.hand.pop(); P.card = card; P.up = true; showCard(i); renderHand();
     log(`You don't have ${card.needs.join(' + ')} yet: the Contract goes back on ${PLANETS[i]} face up`);
+    if (!wasUp) {
+      // Revealing a face-down Contract you can't complete (GDD 2026-12-06): Evidence back, +1 Booster, action board clears
+      if (p.placeEv) { P.ev--; S.me.onBoard--; S.me.supply++; }
+      const gain = S.boosterSupply > 0 ? 1 : 0; S.me.boosters += gain; S.boosterSupply -= gain;
+      S.first = S.second = S.locked = null;
+      log(`You revealed it: ${p.placeEv ? 'your Evidence comes back, ' : ''}${gain ? '+1 Booster' : 'the Booster supply is empty'}, and your action board clears${S.actionNo === 1 ? ': your 2nd action can be anything' : ''}`);
+      render(); await wait(400);
+    }
     busy = false; render(); actionDone(); return;
   }
   log(`It's Contraband: ${cardName(card)}. It goes in your hand`);
   S.phase = 'place'; busy = false;
-  setPrompt(`<b>Barter</b>: drag any card from your hand onto <b>${PLANETS[i]}</b>, then choose face up or face down.`);
+  setPrompt(`<b>Barter</b>: drag any card from your hand onto <b>${PLANETS[i]}</b>, then choose face up or face down (a Trap always goes face down).`);
   const e = cardEls[i]; e.style.opacity = 1; e.style.backgroundImage = 'none'; e.style.backgroundColor = '#ffffff14'; e.classList.add('drop');
   render();
 }
@@ -413,6 +424,12 @@ function clickPlanet(i) {
   const here = optsAt(i); if (!here.length) return;
   if (S.sel && S.sel.target === i) return;
   S.sel = { target: i, idx: 0, boost: false }; render();
+}
+function clickGate(g) {
+  if (busy || !S || S.phase !== 'choose') return;
+  const here = optsAt(S.gates[g]); const idx = here.findIndex(o => o.action === 'Hypergate' && o.gate === g);
+  if (idx < 0) return;
+  S.sel = { target: S.gates[g], idx, boost: false }; render();
 }
 function currentPlan() {
   if (!S || !S.sel || S.phase !== 'choose') return null;
@@ -442,6 +459,7 @@ addEventListener('pointerup', e => {
   const i = S.me.at; const r1 = cardEls[i].getBoundingClientRect(), r2 = planetEls[i].getBoundingClientRect(); const pad = 20;
   const hit = [r1, r2].some(r => e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad);
   if (!hit) { renderHand(); return; }
+  if (S.me.hand[d.idx].kind === 'trap') { placeCard(d.idx, false); return; }   // Traps always go face down
   const c = $('choice'); c.style.display = 'block'; c.style.left = Math.min(innerWidth - 230, e.clientX - 90) + 'px'; c.style.top = (e.clientY - 40) + 'px';
   c.querySelectorAll('button').forEach(b => b.onclick = () => { c.style.display = 'none'; placeCard(d.idx, b.dataset.up === '1'); });
 });
@@ -465,7 +483,9 @@ function render() {
       if (o.action === 'Shuttle') { tag = o.k === 1 ? '+1 🚀' : `−${o.k - 1} 🚀`; paid = o.k > 1 && here.length === 1; }
     });
     const sel = !!(S.sel && S.sel.target === i && S.phase === 'choose');
-    e.className = 'abs planet' + (pick ? ' pick' : '') + (paid ? ' paid' : '') + (sel ? ' sel' : '');
+    const sfto = !!(cur && cur.sf.how !== 'stay' && cur.sf.to === i);
+    if (sfto) ring.push(`0 0 0 ${4 + ring.length * 4 + 5}px #ff5a5a`);   // red sits outside your rings
+    e.className = 'abs planet' + (pick ? ' pick' : '') + (paid ? ' paid' : '') + (sel ? ' sel' : '') + (sfto && !pick ? ' sfto' : '');
     e.style.setProperty('--ring', ring.join(',') || '0 0 0 0 #0000'); e.style.setProperty('--glow', glow);
     // badges and the Booster label sit on the Planet's sun side, clear of its card
     const at = (r) => { const u = ang(i) * Math.PI / 180, d = (30 - r) / 12 * 100; return `left:${50 - d * Math.cos(u)}%;top:${50 - d * Math.sin(u)}%`; };
@@ -473,7 +493,13 @@ function render() {
     cardEls[i].classList.toggle('pick', pick);
   });
   // Gates: in a Hypergate preview, ring yours (violet) and the Space Force's (red)
-  gateEls.forEach((e, g) => { e.classList.toggle('mine', !!(cur && cur.action === 'Hypergate' && cur.opt.gate === g)); e.classList.toggle('sfg', !!(cur && cur.sf.how === 'gate' && cur.sf.gate === g)); });
+  const canGates = busy ? [] : opts.filter(o => o.action === 'Hypergate').map(o => o.gate);
+  gateEls.forEach((e, g) => {
+    const can = canGates.includes(g), mine = !!(cur && cur.action === 'Hypergate' && cur.opt.gate === g), sfg = !!(cur && cur.sf.how === 'gate' && cur.sf.gate === g);
+    const r = []; if (mine) r.push('0 0 0 3px #fff'); if (can) r.push(`0 0 0 ${mine ? 7 : 4}px ${COL.Hypergate}`); if (sfg) r.push(`0 0 0 ${r.length ? (mine ? 12 : 9) : 4}px #ff5a5a`);
+    if (r.length) r.push(`0 0 16px 5px ${sfg ? '#ff5a5a99' : '#c77dffaa'}`);
+    e.style.setProperty('--gring', r.join(',') || 'none'); e.classList.toggle('can', can); e.classList.toggle('mine', mine);
+  });
   // Ghosts
   gMe.style.display = gSf.style.display = gEv.style.display = 'none';
   if (cur) {
@@ -511,7 +537,7 @@ function render() {
 function renderSel(cur) {
   const box = $('sel');
   if (S.phase !== 'choose') { box.className = ''; box.innerHTML = `<div class="sub">${S.phase === 'start' ? 'Pick where you start.' : S.phase === 'place' ? 'Place a card to finish the Barter.' : 'Moving…'}</div>`; return; }
-  if (!cur) { box.className = ''; box.innerHTML = '<div class="sub">Nothing selected. Click a glowing Planet: <b style="color:#3fd0ff">Shuttle</b> · <b style="color:#c77dff">Hypergate</b> · <b style="color:#ffcc33">Barter</b>.</div>'; return; }
+  if (!cur) { box.className = ''; box.innerHTML = '<div class="sub">Nothing selected. Click a glowing Planet (or a ringed Hypergate): <b style="color:#3fd0ff">Shuttle</b> · <b style="color:#c77dff">Hypergate</b> · <b style="color:#ffcc33">Barter</b>.</div>'; return; }
   const here = optsAt(S.sel.target); let h = '';
   if (here.length > 1) h += '<div class="row" style="flex-wrap:wrap"><span class="sub">Two ways here:</span>' + here.map((o, n) => `<button data-do="opt" data-i="${n}" class="optbtn${n === S.sel.idx ? ' on' : ''}" style="--c:${COL[o.action]}">${o.action}${o.action === 'Hypergate' ? ' (' + o.side + ')' : o.action === 'Shuttle' ? ' ' + o.k : ''}</button>`).join('') + '</div>';
   h += `<div class="what">${cur.text}</div>`;
@@ -536,7 +562,7 @@ async function banner(t) { const b = $('banner'); b.textContent = t; b.style.opa
 function gameOver(t, x) { $('overTitle').textContent = t; $('overText').textContent = x; $('over').style.display = 'flex'; }
 
 // ===== Sketch kit: knobs, presets, copy values, help lines =====
-function applyKnobs() { board.style.setProperty('--step', (GOO.stepMs * 0.92 / 1000) + 's'); board.style.setProperty('--jump', (GOO.jumpMs / 1000) + 's'); board.style.setProperty('--cs', GOO.cardScale); board.style.setProperty('--ghost', GOO.ghost); if (S) render(); }
+function applyKnobs() { board.style.setProperty('--step', (GOO.stepMs * 0.92 / 1000) + 's'); board.style.setProperty('--jump', (GOO.jumpMs / 1000) + 's'); board.style.setProperty('--cs', GOO.cardScale); board.style.setProperty('--gs', GOO.gateScale); board.style.setProperty('--ghost', GOO.ghost); if (S) render(); }
 $('panel').innerHTML = '<div id="presets"></div>' + KNOBS.map(([k, lo, hi, st]) => lo === undefined ? `<div class="sub" style="margin-top:6px">${k}</div>` :
   `<label><span>${k}</span><input type="range" id="k_${k}" min="${lo}" max="${hi}" step="${st}" value="${GOO[k]}"><input class="num" type="number" id="v_${k}" step="${st}" value="${GOO[k]}"></label>`
   + (KNOB_HELP[k] ? `<div class="help">${KNOB_HELP[k]}</div>` : '')).join('') + '<button id="bCopy">Copy values for Claude</button>';
