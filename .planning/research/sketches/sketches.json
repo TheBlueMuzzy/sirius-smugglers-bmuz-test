@@ -32,7 +32,16 @@
       "numbers": false,
       "file": ".planning/research/sketches/S02-action-picker.html",
       "link": "file:///C:/Users/Muzzy/Documents/dev/.scratch/sirius-live4/.planning/research/sketches/S02-action-picker.html",
-      "starterPrint": "0876e9182a1e"
+      "starterPrint": "0876e9182a1e",
+      "values": {
+        "now": {
+          "buttonSize": 110,
+          "lockedLook": 0,
+          "pickerPos": 0,
+          "confirm": 0
+        },
+        "presets": []
+      }
     },
     {
       "id": "S03",
@@ -48,7 +57,20 @@
       "numbers": false,
       "file": ".planning/research/sketches/S03-barter-choice.html",
       "link": "file:///C:/Users/Muzzy/Documents/dev/.scratch/sirius-live4/.planning/research/sketches/S03-barter-choice.html",
-      "starterPrint": "9c838f1495ec"
+      "starterPrint": "9c838f1495ec",
+      "notes": [
+        "i expected drag and drop, not buttons since this is PC focused and not phone focused yet. the 'next' button is really clunky. When my unit is on a planet, and I choose barter, first I leave an evidence token there, then, based on what that card is, 3 different things may happen. A) it's a trap. it becomes revealed, the bad thing happens to me, and the trap is discarded and a new contraband card is placed there (from the unused deck, since there are a bunch left over because only 10 of all contraband cards + 1 per player are 'in play'). B) it's a contract. it is immediately revealed, my evidence is returned to me. i gain a booster, and my action tokens are cleared (the ones that show which action, or actions I've completed this turn). However, if my hand has the correct 3 contraband in it, I win!. C) it's a contraband card. it automatically goes into my hand. i drag a card from my hand to the planet (any card). on drop, i choose face up or face down. if face down, that's it. if face up, the action on the card takes place. I realize you aren't making ALL of that right now, but that's the system and what you need to design towards.",
+        "file:///C:/Users/Muzzy/Documents/dev/games/sirius-smugglers-bmuz-test/.planning/research/sketches/S03-barter-choice.html < i'm testing this, and it just isn't reflective of what I'm expecting the experience to be like, so I don't htink it's useful at all."
+      ],
+      "values": {
+        "now": {
+          "layout": 1,
+          "onlyAllowed": 1,
+          "labels": 0,
+          "cardSize": 220
+        },
+        "presets": []
+      }
     },
     {
       "id": "S04",
@@ -65,7 +87,26 @@
       "numbers": false,
       "file": ".planning/research/sketches/S04-trap-reveal.html",
       "link": "file:///C:/Users/Muzzy/Documents/dev/.scratch/sirius-live4/.planning/research/sketches/S04-trap-reveal.html",
-      "starterPrint": "0f0d82f0cf24"
+      "starterPrint": "0f0d82f0cf24",
+      "notes": [
+        "This is pretty off the mark as well, but i guess the effect is okay. it's not great though and doesn't really represent how the functionality of the game works. i don't think any of these settings matter, so i'm not approving it and therefore not sending anything forward. it needs a rework entirely it seems",
+        "tha'ts not a bmuz bug, that's not a bug at all. if you deliver something that I don't like the design of, you need to be able to handle it. i didn't like what you made, so i told you. you then need to talk and think through how it should be done. unless you were referring to something else that was a bug."
+      ]
+    },
+    {
+      "id": "C01",
+      "name": "Core loop (v3)",
+      "question": "Does the core loop play: the board, the cards, the deal, a hand, the actions, several turns?",
+      "test": "",
+      "knobs": [],
+      "numbers": false,
+      "file": ".planning/research/sketches/C01-core-loop.html",
+      "link": "file:///C:/Users/Muzzy/Documents/dev/games/sirius-smugglers-bmuz-test/.planning/research/sketches/C01-core-loop.html",
+      "made": "by hand",
+      "status": "built",
+      "notes": [
+        "Core loop confirmed on v3 (2026-12-06): \"feels great\""
+      ]
     }
   ]
 }
