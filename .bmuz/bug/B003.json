@@ -1,0 +1,17 @@
+{
+  "id": "B003",
+  "repro": {
+    "test": "tests/b003-action-picker-lock.test.mjs",
+    "cmd": "node --test --test-reporter=tap tests/b003-action-picker-lock.test.mjs",
+    "exitCode": 1,
+    "sha": "7be67f14d83a",
+    "at": "2026-12-05T19:07:11.639Z",
+    "out": "nymous> (file:///C:/Users/Muzzy/Documents/dev/games/sirius-smugglers-bmuz-test/tests/b003-action-picker-lock.test.mjs:24:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1106:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:788:18)\n    Test.postRun (node:internal/test_runner/test:1235:19)\n    Test.run (node:internal/test_runner/test:1163:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 1\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 294.7649"
+  },
+  "verify": {
+    "at": "2026-12-05T19:07:44.070Z",
+    "test": "tests/b003-action-picker-lock.test.mjs",
+    "suite": []
+  },
+  "hits": []
+}

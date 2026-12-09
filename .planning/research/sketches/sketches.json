@@ -106,7 +106,8 @@
       "status": "built",
       "notes": [
         "Core loop confirmed on v3 (2026-12-06): \"feels great\""
-      ]
+      ],
+      "kind": "core"
     }
   ]
 }

@@ -1,0 +1,31 @@
+{"t":1796497609317,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"stage.enter","side":true,"from":"design","to":"bug","bug":"B003","at":null,"place":"Design · 1 of 10 · Sketches, Round 1","state":{"pipeline":"bug","current":null,"status":"idle","results":{},"resultsBy":{},"retries":{},"finished":[],"skipped":[],"blocked":null,"startedAt":null,"given":{"bug":"B003"}}}
+{"t":1796497609675,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"checkpoint","step":"pick","files":[".planning/BUGS.md"]}
+{"t":1796497609681,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.start","step":"pick","kind":"script","attempt":1}
+{"t":1796497610157,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"script.ran","step":"pick","exitCode":0,"stdout":"✔ fixing B003 · S02 Action picker locks the wrong action · P1 — a feature doesn't work"}
+{"t":1796497610162,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.done","step":"pick","kind":"script","result":null,"ms":496}
+{"t":1796497610177,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"show","step":"pick","path":".bmuz/bug/say-start.md"}
+{"t":1796497613791,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"said","step":"pick","lines":["show:.bmuz/bug/say-start.md"],"missing":[],"checked":"transcript"}
+{"t":1796497613798,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.start","step":"reproduce","kind":"talk","attempt":1}
+{"t":1796497631649,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"check.ran","step":"reproduce","exitCode":0,"stdout":"✔ tests/b003-action-picker-lock.test.mjs fails, as it should while the bug is there"}
+{"t":1796497631655,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.done","step":"reproduce","kind":"talk","result":{"test":"tests/b003-action-picker-lock.test.mjs"},"ms":17858}
+{"t":1796497633850,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.start","step":"repro-show","kind":"script","attempt":1}
+{"t":1796497634175,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"script.ran","step":"repro-show","exitCode":0,"stdout":"✔ .bmuz/bug/say-repro.md"}
+{"t":1796497634184,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.done","step":"repro-show","kind":"script","result":null,"ms":333}
+{"t":1796497634201,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"show","step":"repro-show","path":".bmuz/bug/say-repro.md"}
+{"t":1796497637913,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"said","step":"repro-show","lines":["show:.bmuz/bug/say-repro.md"],"missing":[],"checked":"transcript"}
+{"t":1796497637919,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.start","step":"cause","kind":"talk","attempt":1}
+{"t":1796497647311,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.done","step":"cause","kind":"talk","result":{"cause":"In the S02 sketch (.planning/research/sketches/S02-action-picker.html), isLocked() only locks last turn's 2nd action while the 1st pick is still empty (`S.first === null && id === S.locked`). A code comment shows the helper read the rule wrong ('locked for your 1st pick only'), so once you've made your 1st pick, the locked action can be picked 2nd.","repeat":"none","rule":"Last turn's 2nd action stays locked for the whole next turn: it can't be your 1st pick or your 2nd."},"ms":9394}
+{"t":1796497650030,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.start","step":"fix","kind":"talk","attempt":1}
+{"t":1796497664078,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"check.ran","step":"fix","exitCode":0,"stdout":"✔ the test passes now"}
+{"t":1796497664084,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.done","step":"fix","kind":"talk","result":{"files":[".planning/research/sketches/S02-action-picker.html"]},"ms":14053}
+{"t":1796497666615,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.start","step":"matching","kind":"talk","attempt":1}
+{"t":1796497672230,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"check.ran","step":"matching","exitCode":0,"stdout":"✔ 0 matching place(s) to fix, each test failing first"}
+{"t":1796497672236,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.done","step":"matching","kind":"talk","result":{"hits":[]},"ms":5620}
+{"t":1796497673802,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.skip","step":"matching-fix","when":"{hits}","empties":{"matching-fix":{"alsoFiles":null}}}
+{"t":1796497673820,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"checkpoint","step":"record","files":[".planning/BUGS.md",".planning/STATE.md"]}
+{"t":1796497673826,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.start","step":"record","kind":"script","attempt":1}
+{"t":1796497675376,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"script.ran","step":"record","exitCode":0,"stdout":"✔ .planning/BUGS.md updated, committed 8b8a686"}
+{"t":1796497675382,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"step.done","step":"record","kind":"script","result":null,"ms":1569}
+{"t":1796497675396,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"show","step":"record","path":".bmuz/bug/say-done.md"}
+{"t":1796497680677,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"said","step":"record","lines":["show:.bmuz/bug/say-done.md"],"missing":[],"checked":"transcript"}
+{"t":1796497680685,"session":"fdfd0d6e-8066-43f6-ab2b-ee78319136fa","ev":"pipeline.done"}

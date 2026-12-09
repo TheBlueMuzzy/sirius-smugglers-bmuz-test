@@ -1,0 +1,18 @@
+{
+  "steps": {
+    "reproduce": {
+      "tests/b003-action-picker-lock.test.mjs": {
+        "after": "0737331b",
+        "keys": null,
+        "created": true
+      }
+    },
+    "fix": {
+      ".planning/research/sketches/S02-action-picker.html": {
+        "after": "a88590c7",
+        "keys": null,
+        "created": false
+      }
+    }
+  }
+}

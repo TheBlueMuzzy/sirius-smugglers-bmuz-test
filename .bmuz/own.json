@@ -21,6 +21,13 @@
         "keys": null,
         "created": false
       }
+    },
+    "rules-research": {
+      ".planning/research/design-rulebooks.md": {
+        "after": "eefed129",
+        "keys": null,
+        "created": true
+      }
     }
   }
 }

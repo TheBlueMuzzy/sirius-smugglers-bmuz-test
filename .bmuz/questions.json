@@ -1,0 +1,119 @@
+[
+  {
+    "n": 1,
+    "key": "conflict-f-5943b6-6a2638",
+    "q": "Rulebook: the GDD says \"Also: 4 Smuggler figurines, 1 Space Force figurine, a 2nd Action ('X') token per player, 1 Cosmo token (first action), 5 optional Undercover tokens.\", GDD ch 6 Won't (the 5 Undercover tokens belong to the cut mode) says \"Undercover Agent mode (\"it just doesn't work. i'm abandoning it\")\". Which holds?",
+    "kind": "choice",
+    "options": [
+      "The GDD: \"Also: 4 Smuggler figurines, 1 Space Force figurine, a 2nd Action ('X') token per player, 1 Cosmo token (first action), 5 optional Undercover tokens.\"",
+      "GDD ch 6 Won't (the 5 Undercover tokens belong to the cut mode): \"Undercover Agent mode (\"it just doesn't work. i'm abandoning it\")\""
+    ],
+    "askedIn": 0,
+    "status": "open",
+    "addedAt": "2026-12-07"
+  },
+  {
+    "n": 2,
+    "key": "conflict-f-bf52fd-6a2638",
+    "q": "Rulebook: the GDD says \"The UA works for the Space Force, and so will secretly be working against the other players.\", GDD ch 6 Won't says \"Undercover Agent mode (\"it just doesn't work. i'm abandoning it\")\". Which holds?",
+    "kind": "choice",
+    "options": [
+      "The GDD: \"The UA works for the Space Force, and so will secretly be working against the other players.\"",
+      "GDD ch 6 Won't: \"Undercover Agent mode (\"it just doesn't work. i'm abandoning it\")\""
+    ],
+    "askedIn": 0,
+    "status": "open",
+    "addedAt": "2026-12-07"
+  },
+  {
+    "n": 3,
+    "key": "conflict-f-a860ad-6a2638",
+    "q": "Rulebook: the GDD says \"Have both Contracts in your hand.\", GDD ch 6 Won't (this is the Undercover Agent's win condition) says \"Undercover Agent mode (\"it just doesn't work. i'm abandoning it\")\". Which holds?",
+    "kind": "choice",
+    "options": [
+      "The GDD: \"Have both Contracts in your hand.\"",
+      "GDD ch 6 Won't (this is the Undercover Agent's win condition): \"Undercover Agent mode (\"it just doesn't work. i'm abandoning it\")\""
+    ],
+    "askedIn": 0,
+    "status": "open",
+    "addedAt": "2026-12-07"
+  },
+  {
+    "n": 4,
+    "key": "conflict-f-1db488-6a2638",
+    "q": "Rulebook: the GDD says \"You cannot lose by having your Evidence tokens collected by the Space Force.\", GDD ch 6 Won't (this is an Undercover Agent rule) says \"Undercover Agent mode (\"it just doesn't work. i'm abandoning it\")\". Which holds?",
+    "kind": "choice",
+    "options": [
+      "The GDD: \"You cannot lose by having your Evidence tokens collected by the Space Force.\"",
+      "GDD ch 6 Won't (this is an Undercover Agent rule): \"Undercover Agent mode (\"it just doesn't work. i'm abandoning it\")\""
+    ],
+    "askedIn": 0,
+    "status": "open",
+    "addedAt": "2026-12-07"
+  },
+  {
+    "n": 5,
+    "key": "conflict-f-b594d0-e4ad7e",
+    "q": "Rulebook: the GDD says \"Starting with that player, in clockwise order each player places their Smuggler figurine on any unoccupied non-ringed Planet.\", GDD Decisions 2026-12-06 (Muzzy's v1 note 6) says \"Start on a Planet of your own colour, never Atmo; colours cycle green/purple/blue/orange from Atmo\". Which holds?",
+    "kind": "choice",
+    "options": [
+      "The GDD: \"Starting with that player, in clockwise order each player places their Smuggler figurine on any unoccupied non-ringed Planet.\"",
+      "GDD Decisions 2026-12-06 (Muzzy's v1 note 6): \"Start on a Planet of your own colour, never Atmo; colours cycle green/purple/blue/orange from Atmo\""
+    ],
+    "askedIn": 0,
+    "status": "open",
+    "addedAt": "2026-12-07"
+  },
+  {
+    "n": 6,
+    "key": "conflict-f-c25e50-a5369a",
+    "q": "Rulebook: the GDD says \"From the Contraband deck, deal 3 Contraband cards to each player to form their hand.\", STATE.md, Muzzy's 12 notes on v1 (2026-12-06); GDD Decisions 2026-12-05: \"only 10 of all contraband cards + 1 per player are 'in play'\" says \"9. Start with 2 Traps + 1 Contraband.\". Which holds?",
+    "kind": "choice",
+    "options": [
+      "The GDD: \"From the Contraband deck, deal 3 Contraband cards to each player to form their hand.\"",
+      "STATE.md, Muzzy's 12 notes on v1 (2026-12-06); GDD Decisions 2026-12-05: \"only 10 of all contraband cards + 1 per player are 'in play'\": \"9. Start with 2 Traps + 1 Contraband.\""
+    ],
+    "askedIn": 0,
+    "status": "open",
+    "addedAt": "2026-12-07"
+  },
+  {
+    "n": 7,
+    "key": "conflict-f-7447bd-0cdfb8",
+    "q": "Content & Balance: the GDD says \"Framed - Move another Smuggler’s Evidence token to this Planet and collect yours.\", STATE.md RESUME HERE; C01 card list (Artifact_DealGoneWrong_3, Artifact_HiddenStash_3 …) says \"the V4 card art has Deal Gone Wrong + Hidden Stash (the slice names Framed)\". Which holds?",
+    "kind": "choice",
+    "options": [
+      "The GDD: \"Framed - Move another Smuggler’s Evidence token to this Planet and collect yours.\"",
+      "STATE.md RESUME HERE; C01 card list (Artifact_DealGoneWrong_3, Artifact_HiddenStash_3 …): \"the V4 card art has Deal Gone Wrong + Hidden Stash (the slice names Framed)\""
+    ],
+    "askedIn": 0,
+    "status": "open",
+    "addedAt": "2026-12-07"
+  },
+  {
+    "n": 8,
+    "key": "conflict-f-7a46ad-0cdfb8",
+    "q": "Content & Balance: the GDD says \"Stolen Stash - Steal 1 Booster from each Smuggler and clear your Action tokens.\", STATE.md RESUME HERE; C01 card list says \"the V4 card art has Deal Gone Wrong + Hidden Stash (the slice names Framed)\". Which holds?",
+    "kind": "choice",
+    "options": [
+      "The GDD: \"Stolen Stash - Steal 1 Booster from each Smuggler and clear your Action tokens.\"",
+      "STATE.md RESUME HERE; C01 card list: \"the V4 card art has Deal Gone Wrong + Hidden Stash (the slice names Framed)\""
+    ],
+    "askedIn": 0,
+    "status": "open",
+    "addedAt": "2026-12-07"
+  },
+  {
+    "n": 9,
+    "key": "conflict-f-109094-d08f21",
+    "q": "Content & Balance: the GDD says \"The Tabletopia card art matches this list: 10 abilities in 5 colours (R, Y, P, G, B) = 50 Contraband cards.\", C01-core-loop.html line 158: the card art has 5 symbols (Artifact, Bio, Gems, Intel, Weapon) and includes Deal Gone Wrong + Hidden Stash, not Framed + Stolen Stash says \"Artifact_DealGoneWrong_3 Artifact_HiddenStash_3 … Bio_ … Gems_ … Intel_ … Weapon_\". Which holds?",
+    "kind": "choice",
+    "options": [
+      "The GDD: \"The Tabletopia card art matches this list: 10 abilities in 5 colours (R, Y, P, G, B) = 50 Contraband cards.\"",
+      "C01-core-loop.html line 158: the card art has 5 symbols (Artifact, Bio, Gems, Intel, Weapon) and includes Deal Gone Wrong + Hidden Stash, not Framed + Stolen Stash: \"Artifact_DealGoneWrong_3 Artifact_HiddenStash_3 … Bio_ … Gems_ … Intel_ … Weapon_\""
+    ],
+    "askedIn": 0,
+    "status": "open",
+    "addedAt": "2026-12-07"
+  }
+]

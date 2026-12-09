@@ -1,0 +1,64 @@
+{
+  "pipeline": "bug",
+  "current": null,
+  "status": "done",
+  "results": {
+    "alsoFiles": null,
+    "test": "tests/b003-action-picker-lock.test.mjs",
+    "cause": "In the S02 sketch (.planning/research/sketches/S02-action-picker.html), isLocked() only locks last turn's 2nd action while the 1st pick is still empty (`S.first === null && id === S.locked`). A code comment shows the helper read the rule wrong ('locked for your 1st pick only'), so once you've made your 1st pick, the locked action can be picked 2nd.",
+    "repeat": "none",
+    "rule": "Last turn's 2nd action stays locked for the whole next turn: it can't be your 1st pick or your 2nd.",
+    "files": [
+      ".planning/research/sketches/S02-action-picker.html"
+    ],
+    "hits": []
+  },
+  "resultsBy": {
+    "reproduce": {
+      "test": "tests/b003-action-picker-lock.test.mjs"
+    },
+    "cause": {
+      "cause": "In the S02 sketch (.planning/research/sketches/S02-action-picker.html), isLocked() only locks last turn's 2nd action while the 1st pick is still empty (`S.first === null && id === S.locked`). A code comment shows the helper read the rule wrong ('locked for your 1st pick only'), so once you've made your 1st pick, the locked action can be picked 2nd.",
+      "repeat": "none",
+      "rule": "Last turn's 2nd action stays locked for the whole next turn: it can't be your 1st pick or your 2nd."
+    },
+    "fix": {
+      "files": [
+        ".planning/research/sketches/S02-action-picker.html"
+      ]
+    },
+    "matching": {
+      "hits": []
+    },
+    "matching-fix": {
+      "alsoFiles": null
+    }
+  },
+  "retries": {},
+  "finished": [
+    "pick",
+    "reproduce",
+    "repro-show",
+    "cause",
+    "fix",
+    "matching",
+    "matching-fix",
+    "record"
+  ],
+  "skipped": [
+    "matching-fix"
+  ],
+  "blocked": null,
+  "startedAt": null,
+  "given": {
+    "bug": "B003"
+  },
+  "said": null,
+  "flow": null,
+  "ask": null,
+  "boxes": [],
+  "opened": null,
+  "waitFor": null,
+  "lastBox": null,
+  "back": null
+}

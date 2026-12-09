@@ -7,5 +7,14 @@
     "outcome": "stopped",
     "record": ".bmuz/bug-runs/1-B002",
     "at": 1794640643583
+  },
+  {
+    "n": 2,
+    "bug": "B003",
+    "from": "design",
+    "status": "done",
+    "outcome": "done",
+    "record": ".bmuz/bug-runs/2-B003",
+    "at": 1796497683366
   }
 ]

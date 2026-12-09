@@ -1,8 +1,10 @@
 {
   "pipeline": "design",
-  "current": "sketch-play",
-  "status": "working",
+  "current": "variations",
+  "status": "blocked",
   "results": {
+    "due": null,
+    "wave": null,
     "ok": "shown",
     "plan": [
       {
@@ -59,7 +61,210 @@
         ]
       }
     ],
-    "build": "yes"
+    "build": "yes",
+    "answers": [
+      {
+        "id": "C01",
+        "answer": "yes",
+        "values": "",
+        "how": [],
+        "change": "",
+        "notes": [
+          "Core loop confirmed on v3 (2026-12-06): \"feels great\"",
+          "The UI is \"off pretty bad\": next is the turn UI/UX (GDD Ideas for Later)"
+        ]
+      }
+    ],
+    "decisions": [
+      "C01 Core loop (v3): kept — the board, cards, deal, hand, actions and several turns play; Muzzy 2026-12-06: \"feels great\" (no knobs, no values)"
+    ],
+    "questions": [],
+    "order": [
+      {
+        "part": "rules",
+        "why": "The rules are mostly fixed, but 9 conflicts (start hand, start Planet, Framed vs Deal Gone Wrong) and gaps (first player, ties, High Alert) need settling before anything is built on them",
+        "risks": [
+          1,
+          4
+        ]
+      },
+      {
+        "part": "sketches",
+        "why": "Playing showed the turn UI is the big worry (\"off pretty bad\"); Muzzy describes or sketches it first, or starts from a few different sketches, then rounds of revisions",
+        "risks": [
+          6,
+          10
+        ]
+      },
+      {
+        "part": "players",
+        "why": "Hidden hands plus a good computer opponent and online play could change what every screen shows, so it comes before the screens",
+        "risks": [
+          2,
+          3,
+          8,
+          9
+        ]
+      },
+      {
+        "part": "screens",
+        "why": "Built on the settled rules, the UI sketches and the online decisions",
+        "risks": []
+      },
+      {
+        "part": "content",
+        "why": "Cards, Contracts and Planets are mostly read off the art already; fills in the tables (ringed Planets, the final 10 abilities)",
+        "risks": [
+          5
+        ]
+      },
+      {
+        "part": "time",
+        "why": "Little to decide (each game is random); a short pass",
+        "risks": []
+      },
+      {
+        "part": "scope2",
+        "why": "Sizes up what the rulebook, content and Change Over Time added",
+        "risks": [
+          7
+        ]
+      },
+      {
+        "part": "look",
+        "why": "The art already exists, so it's polish and goes last",
+        "risks": []
+      }
+    ],
+    "research": "yes",
+    "brief": "Race rival smugglers to fill one secret contract while you steer the Space Force onto their trail. Muzzy's angle for this research: the game is fairly unique, so don't hunt for similar games; read the rulebooks of top BoardGameGeek games and analyse their order of information, style and how they explain things, to guide how this rulebook is written.",
+    "rulebook": {
+      "overview": "You're a smuggler racing rivals to fill one secret Contract. Every Shuttle and Hypergate also moves the Space Force, so you steer it onto your rivals' Evidence instead of yours. Fill a Contract to win, or be the cleanest smuggler left when someone is caught.",
+      "components": [
+        "1 Board: 12 Planets around the sun (Atmo, Bara, Cros, Drig, Erux, Falk, Glaz, Hoku, Imzy, Jalo, Kyns, Lera)",
+        "12 Hypergate tokens",
+        "10 Contract cards (2 in play each game)",
+        "50 Contraband cards: 10 abilities × 5 symbols (Artifact, Bio, Gems, Intel, Weapon)",
+        "Trap cards (A–H art)",
+        "12 Booster tokens",
+        "7 Evidence tokens per player",
+        "4 Smuggler figures",
+        "1 Space Force figure",
+        "1 2nd-action (X) token per player",
+        "1 1st-action (Cosmo) token"
+      ],
+      "win": "Win by Contract: Barter on a Contract, face up or face down, while holding its 3 Contraband symbols (a face-down Contract is always revealed); you win at once. Win as the cleanest smuggler: when the game ends, the player with the least Evidence collected wins. Tie: most Boosters; still tied, the player closer to Atmo (equal distance goes alphabetical: Bara beats Lera).",
+      "setup": [
+        "Shuffle 2 Contracts + 10 Contraband and deal one face down to each Planet.",
+        "Place the Space Force on Atmo.",
+        "Place the Hypergates at random, never next to the Planet they name.",
+        "Each player: 2 Traps + 1 Contraband in hand, 1 Booster, 7 Evidence, a 2nd-action token.",
+        "Choose the first player at random; they take the 1st-action token.",
+        "In turn order from the first player, place your Smuggler on a Planet showing your colour.",
+        "(Physical setup; the digital game may hide some of this in the UI.)"
+      ],
+      "actions": [
+        {
+          "name": "Shuttle",
+          "text": "Move 1 Planet left or right and gain 1 Booster (none if the 12 are gone). Or spend any number of Boosters to move 1 more Planet each in the same direction, gaining none. Then the Space Force moves 1 Planet toward you, the shorter way (straight across the sun: it doesn't move)."
+        },
+        {
+          "name": "Hypergate",
+          "text": "Take one of the 2 Hypergates beside your Planet (left = solid yellow arc, right = dotted pink, facing the sun) to the Planet it names. Then the Space Force takes the same side's gate from its Planet; if you spent 1 Booster, it takes the opposite gate."
+        },
+        {
+          "name": "Barter",
+          "text": "Place 1 Evidence on your Planet (none left: place none). Then the card decides. Contract, holding its 3 symbols: you win. Contract face down, can't complete: turn it face up, your Evidence there comes back, +1 Booster, your action board clears. Contract face up, can't complete: nothing more. Trap: reveal, it hits you (effects TBD), discard, a new Contraband goes face down. Contraband: to your hand, then place any hand card on the Planet face down, or face up to use its ability; a Trap always goes face down. Bartering on the Space Force's Planet: it takes nothing (it didn't land)."
+        },
+        {
+          "name": "Moving (any)",
+          "text": "Every Planet you land on or pass through, you collect your Evidence there. Card-ability movement never moves the Space Force."
+        },
+        {
+          "name": "The Space Force",
+          "text": "Moves only after a Shuttle or Hypergate (or a card that says so). Collects only where it lands: every Evidence on that Planet, plus 1 from each Smuggler there; if you stayed there with your Evidence, it takes both."
+        },
+        {
+          "name": "High Alert (edge case)",
+          "text": "Every Smuggler moves one Planet away from the Space Force and loses a Booster; the Space Force stays put. On its Planet: you choose the direction. Straight across the sun: you don't move (still lose a Booster: TBD)."
+        },
+        {
+          "name": "Hidden information",
+          "text": "Your hand is hidden; only peek abilities (Inside Man, Shady Dealings, Blackmail) show a hidden card. A face-down Planet card is hidden until revealed (placed face up, found as a Trap or a Contract). Face up is open to everyone."
+        }
+      ],
+      "end": "The game ends at once when a Contract is completed, or when the Space Force has collected all 7 of at least one player's Evidence.",
+      "scoring": "No points. Contract win: the player who completes it. Otherwise least Evidence collected wins; ties to most Boosters, then closest to Atmo (alphabetical on an equal distance).",
+      "keywords": [
+        {
+          "term": "Smuggler",
+          "meaning": "your figure (a player)"
+        },
+        {
+          "term": "Planet",
+          "meaning": "one of the 12 spaces around the sun"
+        },
+        {
+          "term": "Atmo",
+          "meaning": "the Space Force's starting Planet; you can't start there"
+        },
+        {
+          "term": "Space Force",
+          "meaning": "the neutral figure that follows your moves and collects Evidence"
+        },
+        {
+          "term": "Shuttle",
+          "meaning": "move left or right around the ring"
+        },
+        {
+          "term": "Hypergate",
+          "meaning": "a gate token between Planets; also the action of taking one"
+        },
+        {
+          "term": "Barter",
+          "meaning": "place Evidence and deal with the card on your Planet"
+        },
+        {
+          "term": "Booster",
+          "meaning": "a rocket token: extra Shuttle distance, flips the Space Force's gate, breaks ties"
+        },
+        {
+          "term": "Evidence",
+          "meaning": "your 7 tokens; the Space Force collecting them is how you get caught"
+        },
+        {
+          "term": "Contraband",
+          "meaning": "a card with a symbol and an ability"
+        },
+        {
+          "term": "Contract",
+          "meaning": "a card naming 3 Contraband symbols; fill it to win"
+        },
+        {
+          "term": "Trap",
+          "meaning": "a card that hits whoever Barters on it; always placed face down"
+        },
+        {
+          "term": "Action board",
+          "meaning": "your 3 actions; tokens cover the ones used"
+        },
+        {
+          "term": "Cosmo token",
+          "meaning": "marks your 1st action"
+        },
+        {
+          "term": "X token",
+          "meaning": "marks your 2nd action; that action is locked next turn"
+        },
+        {
+          "term": "Peek",
+          "meaning": "look at a hidden card without revealing it"
+        }
+      ]
+    },
+    "chapters": {
+      "4": "**You pick 2 of your 3 actions to move and barter, then the Space Force follows your move, so you can gather the right Contraband for a Contract while the heat lands on someone else**\n- **Most often:** Barter\n- **Each step:** the Space Force and your locked action are in the way; you Shuttle, Hypergate or Barter; you get a new card (or the Contract), and the Space Force moves toward or away from rivals' Evidence\n- **The Flow:** 28 steps, in the rulebook, as modules strung together by what you do: THE TURN: choose a 1st action (not locked) → do its module → the Space Force follows a Shuttle or Hypergate → choose a 2nd action → do it, the Space Force follows → the 2nd action is locked next turn; always exactly 2 actions. A.1/A.2 Shuttle (gain 1 Booster, or spend Boosters to go further and gain none). B.1/B.2 Hypergate (the Space Force takes the same-side gate, or the opposite one if you spend a Booster). Any move collects your Evidence on Planets you land on or pass. C Barter: place Evidence, then C.1 face-down Contract (face up, Evidence back, +1 Booster, board clears) · C.2 face-up Contract with its 3 symbols = WIN · C.3 face-up Contract without = nothing · C.4 Trap (hits you, replaced) · C.5 Contraband to hand, then place a hand card face down / face up (its ability) / a Trap always face down. SF Space Force: 1 toward you after a Shuttle (none straight across the sun), mirrors your gate after a Hypergate, collects only where it lands; 7 Evidence each, the game ends when it has all 7 of one player's; least collected wins, ties to most Boosters, then closest to Atmo (alphabetical)."
+    }
   },
   "resultsBy": {
     "welcome": {
@@ -122,43 +327,382 @@
         }
       ],
       "build": "yes"
+    },
+    "record-sweep": {},
+    "record-table": {},
+    "sketch-due": {
+      "due": null,
+      "wave": null
+    },
+    "sketch-play": {
+      "answers": [
+        {
+          "id": "C01",
+          "answer": "yes",
+          "values": "",
+          "how": [],
+          "change": "",
+          "notes": [
+            "Core loop confirmed on v3 (2026-12-06): \"feels great\"",
+            "The UI is \"off pretty bad\": next is the turn UI/UX (GDD Ideas for Later)"
+          ]
+        }
+      ],
+      "decisions": [
+        "C01 Core loop (v3): kept — the board, cards, deal, hand, actions and several turns play; Muzzy 2026-12-06: \"feels great\" (no knobs, no values)"
+      ],
+      "questions": []
+    },
+    "order": {
+      "order": [
+        {
+          "part": "rules",
+          "why": "The rules are mostly fixed, but 9 conflicts (start hand, start Planet, Framed vs Deal Gone Wrong) and gaps (first player, ties, High Alert) need settling before anything is built on them",
+          "risks": [
+            1,
+            4
+          ]
+        },
+        {
+          "part": "sketches",
+          "why": "Playing showed the turn UI is the big worry (\"off pretty bad\"); Muzzy describes or sketches it first, or starts from a few different sketches, then rounds of revisions",
+          "risks": [
+            6,
+            10
+          ]
+        },
+        {
+          "part": "players",
+          "why": "Hidden hands plus a good computer opponent and online play could change what every screen shows, so it comes before the screens",
+          "risks": [
+            2,
+            3,
+            8,
+            9
+          ]
+        },
+        {
+          "part": "screens",
+          "why": "Built on the settled rules, the UI sketches and the online decisions",
+          "risks": []
+        },
+        {
+          "part": "content",
+          "why": "Cards, Contracts and Planets are mostly read off the art already; fills in the tables (ringed Planets, the final 10 abilities)",
+          "risks": [
+            5
+          ]
+        },
+        {
+          "part": "time",
+          "why": "Little to decide (each game is random); a short pass",
+          "risks": []
+        },
+        {
+          "part": "scope2",
+          "why": "Sizes up what the rulebook, content and Change Over Time added",
+          "risks": [
+            7
+          ]
+        },
+        {
+          "part": "look",
+          "why": "The art already exists, so it's polish and goes last",
+          "risks": []
+        }
+      ]
+    },
+    "rules-ask": {
+      "research": "yes",
+      "brief": "Race rival smugglers to fill one secret contract while you steer the Space Force onto their trail. Muzzy's angle for this research: the game is fairly unique, so don't hunt for similar games; read the rulebooks of top BoardGameGeek games and analyse their order of information, style and how they explain things, to guide how this rulebook is written."
+    },
+    "flow": {
+      "rulebook": {
+        "overview": "You're a smuggler racing rivals to fill one secret Contract. Every Shuttle and Hypergate also moves the Space Force, so you steer it onto your rivals' Evidence instead of yours. Fill a Contract to win, or be the cleanest smuggler left when someone is caught.",
+        "flow": [
+          "THE TURN (a string of modules, strung together by what you do):",
+          "1. Choose your 1st action from the ones not locked: usually 2 are open (last turn's 2nd action is locked), all 3 on your first turn or after your action board clears. Mark it (Cosmo token).",
+          "2. Do that action: run its module (A, B or C below).",
+          "3. If it was a Shuttle or a Hypergate, the Space Force moves (module SF). A Barter never moves it.",
+          "4. Choose your 2nd action from the ones still open (Barter may repeat only after a cleared board, see C.1b). Mark it (your X token).",
+          "5. Do it, and the Space Force follows again if it was a Shuttle or a Hypergate.",
+          "6. Your turn is over. Your 2nd action stays covered: it's locked on your next turn. Play passes left.",
+          "You always take exactly 2 actions a turn.",
+          "A.1 Shuttle, no Booster spent: move 1 Planet left or right. Gain 1 Booster (none if the supply of 12 is empty). Then SF.",
+          "A.2 Shuttle, Boosters spent: move 1 Planet left or right, then 1 more Planet in the same direction for each Booster you discard (any number). Gain a Booster too: TBD (rulebook says gain only without spending). Then SF: it still moves only 1.",
+          "B.1 Hypergate, no Booster spent: take one of the 2 Hypergates beside your Planet (left = solid yellow arc, right = dotted pink, facing the sun) to the Planet it names. Then SF: it takes the same side's gate (left or right) from its own Planet.",
+          "B.2 Hypergate, 1 Booster spent: you go as in B.1; the Space Force takes the OPPOSITE gate from its Planet.",
+          "Moving (A and B): land on a Planet with your Evidence, or Shuttle over it, and you recover it. Movement from a card ability never moves the Space Force.",
+          "C Barter (any card): first place 1 of your Evidence on your Planet (none left = place none). Then the card on the Planet decides:",
+          "C.1a Contract, you hold its 3 Contraband symbols: reveal it. YOU WIN.",
+          "C.1b Contract face down, you can't complete it: turn it face up, your Evidence comes back, gain 1 Booster, your action board clears (every action open again; you still take exactly 2 actions this turn). Bartering on an already face-up Contract gives none of this: TBD what it does.",
+          "C.2 Trap: reveal it, its bad effect hits you (each Trap's effect TBD), discard it, put a new Contraband from the unused deck face down on the Planet.",
+          "C.3 Contraband: it goes into your hand. Then drag any one card from your hand onto the Planet:",
+          "C.3a Contraband, face down (hidden): it sits there. Done.",
+          "C.3b Contraband, face up (visible): it sits there and its ability happens now.",
+          "C.3c Trap: always face down, never the face-up choice.",
+          "SF The Space Force (after every Shuttle and Hypergate):",
+          "SF.1 After a Shuttle: it moves 1 Planet toward you, the shorter way round. Straight across the sun from you: it doesn't move.",
+          "SF.2 After a Hypergate: it takes a gate from its own Planet (same side as yours, or opposite if you spent a Booster, B.2).",
+          "SF.3 Where it lands: it collects every Evidence token on that Planet, and 1 Evidence directly from each Smuggler standing there. It only collects at the moment it lands.",
+          "SF.4 If you're on its Planet with your Evidence already there (you stayed, e.g. Bartered), it takes both: the one on the Planet and 1 from you.",
+          "SF.5 Game end: when it has collected all 6 of a player's Evidence, the game ends; the player with the least Evidence collected wins. Tie for least: TBD (shared win / most Boosters, to test)."
+        ],
+        "log": "First pass written from the concept and the rules, organised as modules strung together by what the player does (Muzzy: \"create all of those capsules so that they can be strung together based on what the player does\"). To test: a tie for least Evidence, a shared win vs most Boosters."
+      }
+    },
+    "flow-check": {
+      "chapters": {
+        "4": "**You pick 2 of your 3 actions to move and barter, then the Space Force follows your move, so you can gather the right Contraband for a Contract while the heat lands on someone else**\n- **Most often:** Barter\n- **Each step:** the Space Force and your locked action are in the way; you Shuttle, Hypergate or Barter; you get a new card (or the Contract), and the Space Force moves toward or away from rivals' Evidence\n- **The Flow:** 28 steps, in the rulebook, as modules strung together by what you do: THE TURN: choose a 1st action (not locked) → do its module → the Space Force follows a Shuttle or Hypergate → choose a 2nd action → do it, the Space Force follows → the 2nd action is locked next turn; always exactly 2 actions. A.1/A.2 Shuttle (gain 1 Booster, or spend Boosters to go further and gain none). B.1/B.2 Hypergate (the Space Force takes the same-side gate, or the opposite one if you spend a Booster). Any move collects your Evidence on Planets you land on or pass. C Barter: place Evidence, then C.1 face-down Contract (face up, Evidence back, +1 Booster, board clears) · C.2 face-up Contract with its 3 symbols = WIN · C.3 face-up Contract without = nothing · C.4 Trap (hits you, replaced) · C.5 Contraband to hand, then place a hand card face down / face up (its ability) / a Trap always face down. SF Space Force: 1 toward you after a Shuttle (none straight across the sun), mirrors your gate after a Hypergate, collects only where it lands; 7 Evidence each, the game ends when it has all 7 of one player's; least collected wins, ties to most Boosters, then closest to Atmo (alphabetical)."
+      },
+      "rulebook": {
+        "flow": [
+          "THE TURN (a string of modules, strung together by what you do):",
+          "Choose your 1st action from the ones not locked: usually 2 are open (last turn's 2nd action is locked), all 3 on your first turn or after your action board clears. Mark it (Cosmo token).",
+          "Do that action: run its module (A, B or C below).",
+          "If it was a Shuttle or a Hypergate, the Space Force moves (module SF). A Barter never moves it.",
+          "Choose your 2nd action from the ones still open (Barter may repeat only after a cleared board, see C.1). Mark it (your X token).",
+          "Do it, and the Space Force follows again if it was a Shuttle or a Hypergate.",
+          "Your turn is over. Your 2nd action stays covered: it's locked on your next turn. Play passes left.",
+          "You always take exactly 2 actions a turn.",
+          "A.1 Shuttle, no Booster spent: move 1 Planet left or right. Gain 1 Booster (none if the supply of 12 is empty). Then SF.",
+          "A.2 Shuttle, Boosters spent: move 1 Planet left or right, then 1 more Planet in the same direction for each Booster you discard (any number). You gain no Booster. Then SF: it still moves only 1.",
+          "B.1 Hypergate, no Booster spent: take one of the 2 Hypergates beside your Planet (left = solid yellow arc, right = dotted pink, facing the sun) to the Planet it names. Then SF: it takes the same side's gate (left or right) from its own Planet.",
+          "B.2 Hypergate, 1 Booster spent: you go as in B.1; the Space Force takes the OPPOSITE gate from its Planet.",
+          "Moving (any move, actions and card abilities alike): every Planet you land on or pass through, you collect your Evidence tokens there. Movement from a card ability never moves the Space Force.",
+          "C Barter (any card): first place 1 of your Evidence on your Planet (none left = place none). Then the card on the Planet decides:",
+          "C.1 Contract, face down: turn it face up (it stays face up, visible to everyone), your Evidence on that Planet comes back to you, gain 1 Booster, your action board clears (every action open again; you still take exactly 2 actions this turn). Finding it never wins on its own.",
+          "C.2 Contract, face up, you hold its 3 Contraband symbols: YOU WIN. This is the only way to win by Contract.",
+          "C.3 Contract, face up, you don't hold its 3: nothing more happens (no bonuses; your Evidence stays).",
+          "C.4 Trap: reveal it, its bad effect hits you (each Trap's effect TBD), discard it, put a new Contraband from the unused deck face down on the Planet.",
+          "C.5 Contraband: it goes into your hand. Then drag any one card from your hand onto the Planet:",
+          "C.5a Contraband, face down (hidden): it sits there. Done.",
+          "C.5b Contraband, face up (visible): it sits there and its ability happens now.",
+          "C.5c Trap: always face down, never the face-up choice.",
+          "SF The Space Force (after every Shuttle and Hypergate):",
+          "SF.1 After a Shuttle: it moves 1 Planet toward you, the shorter way round. Straight across the sun from you: it doesn't move.",
+          "SF.2 After a Hypergate: it takes a gate from its own Planet (same side as yours, or opposite if you spent a Booster, B.2).",
+          "SF.3 It collects only where it lands (finishes its move): every Evidence token on that Planet, and 1 Evidence directly from each Smuggler standing there.",
+          "SF.4 Bartering on the Space Force's Planet: your Evidence goes down and it takes nothing (it didn't land). If it later lands on a Planet where you stayed with your Evidence, it takes both: the one on the Planet and 1 from you.",
+          "SF.5 Game end: each player has 7 Evidence. When the Space Force has collected all 7 of at least one player's Evidence, the game ends; the player with the least Evidence collected wins. Tie: most Boosters wins; still tied, the player closer to Atmo wins (an equal distance goes alphabetical: Bara beats Lera)."
+        ]
+      }
+    },
+    "sections": {
+      "rulebook": {
+        "overview": "You're a smuggler racing rivals to fill one secret Contract. Every Shuttle and Hypergate also moves the Space Force, so you steer it onto your rivals' Evidence instead of yours. Fill a Contract to win, or be the cleanest smuggler left when someone is caught.",
+        "components": [
+          "1 Board: 12 Planets around the sun (Atmo, Bara, Cros, Drig, Erux, Falk, Glaz, Hoku, Imzy, Jalo, Kyns, Lera)",
+          "12 Hypergate tokens",
+          "10 Contract cards (2 in play each game)",
+          "50 Contraband cards: 10 abilities × 5 symbols (Artifact, Bio, Gems, Intel, Weapon)",
+          "Trap cards (A–H art)",
+          "12 Booster tokens",
+          "7 Evidence tokens per player",
+          "4 Smuggler figures",
+          "1 Space Force figure",
+          "1 2nd-action (X) token per player",
+          "1 1st-action (Cosmo) token"
+        ],
+        "win": "Win by Contract: Barter on a Contract, face up or face down, while holding its 3 Contraband symbols (a face-down Contract is always revealed); you win at once. Win as the cleanest smuggler: when the game ends, the player with the least Evidence collected wins. Tie: most Boosters; still tied, the player closer to Atmo (equal distance goes alphabetical: Bara beats Lera).",
+        "setup": [
+          "Shuffle 2 Contracts + 10 Contraband and deal one face down to each Planet.",
+          "Place the Space Force on Atmo.",
+          "Place the Hypergates at random, never next to the Planet they name.",
+          "Each player: 2 Traps + 1 Contraband in hand, 1 Booster, 7 Evidence, a 2nd-action token.",
+          "Choose the first player at random; they take the 1st-action token.",
+          "In turn order from the first player, place your Smuggler on a Planet showing your colour.",
+          "(Physical setup; the digital game may hide some of this in the UI.)"
+        ],
+        "actions": [
+          {
+            "name": "Shuttle",
+            "text": "Move 1 Planet left or right and gain 1 Booster (none if the 12 are gone). Or spend any number of Boosters to move 1 more Planet each in the same direction, gaining none. Then the Space Force moves 1 Planet toward you, the shorter way (straight across the sun: it doesn't move)."
+          },
+          {
+            "name": "Hypergate",
+            "text": "Take one of the 2 Hypergates beside your Planet (left = solid yellow arc, right = dotted pink, facing the sun) to the Planet it names. Then the Space Force takes the same side's gate from its Planet; if you spent 1 Booster, it takes the opposite gate."
+          },
+          {
+            "name": "Barter",
+            "text": "Place 1 Evidence on your Planet (none left: place none). Then the card decides. Contract, holding its 3 symbols: you win. Contract face down, can't complete: turn it face up, your Evidence there comes back, +1 Booster, your action board clears. Contract face up, can't complete: nothing more. Trap: reveal, it hits you (effects TBD), discard, a new Contraband goes face down. Contraband: to your hand, then place any hand card on the Planet face down, or face up to use its ability; a Trap always goes face down. Bartering on the Space Force's Planet: it takes nothing (it didn't land)."
+          },
+          {
+            "name": "Moving (any)",
+            "text": "Every Planet you land on or pass through, you collect your Evidence there. Card-ability movement never moves the Space Force."
+          },
+          {
+            "name": "The Space Force",
+            "text": "Moves only after a Shuttle or Hypergate (or a card that says so). Collects only where it lands: every Evidence on that Planet, plus 1 from each Smuggler there; if you stayed there with your Evidence, it takes both."
+          },
+          {
+            "name": "High Alert (edge case)",
+            "text": "Every Smuggler moves one Planet away from the Space Force and loses a Booster; the Space Force stays put. On its Planet: you choose the direction. Straight across the sun: you don't move (still lose a Booster: TBD)."
+          },
+          {
+            "name": "Hidden information",
+            "text": "Your hand is hidden; only peek abilities (Inside Man, Shady Dealings, Blackmail) show a hidden card. A face-down Planet card is hidden until revealed (placed face up, found as a Trap or a Contract). Face up is open to everyone."
+          }
+        ],
+        "end": "The game ends at once when a Contract is completed, or when the Space Force has collected all 7 of at least one player's Evidence.",
+        "scoring": "No points. Contract win: the player who completes it. Otherwise least Evidence collected wins; ties to most Boosters, then closest to Atmo (alphabetical on an equal distance).",
+        "keywords": [
+          {
+            "term": "Smuggler",
+            "meaning": "your figure (a player)"
+          },
+          {
+            "term": "Planet",
+            "meaning": "one of the 12 spaces around the sun"
+          },
+          {
+            "term": "Atmo",
+            "meaning": "the Space Force's starting Planet; you can't start there"
+          },
+          {
+            "term": "Space Force",
+            "meaning": "the neutral figure that follows your moves and collects Evidence"
+          },
+          {
+            "term": "Shuttle",
+            "meaning": "move left or right around the ring"
+          },
+          {
+            "term": "Hypergate",
+            "meaning": "a gate token between Planets; also the action of taking one"
+          },
+          {
+            "term": "Barter",
+            "meaning": "place Evidence and deal with the card on your Planet"
+          },
+          {
+            "term": "Booster",
+            "meaning": "a rocket token: extra Shuttle distance, flips the Space Force's gate, breaks ties"
+          },
+          {
+            "term": "Evidence",
+            "meaning": "your 7 tokens; the Space Force collecting them is how you get caught"
+          },
+          {
+            "term": "Contraband",
+            "meaning": "a card with a symbol and an ability"
+          },
+          {
+            "term": "Contract",
+            "meaning": "a card naming 3 Contraband symbols; fill it to win"
+          },
+          {
+            "term": "Trap",
+            "meaning": "a card that hits whoever Barters on it; always placed face down"
+          },
+          {
+            "term": "Action board",
+            "meaning": "your 3 actions; tokens cover the ones used"
+          },
+          {
+            "term": "Cosmo token",
+            "meaning": "marks your 1st action"
+          },
+          {
+            "term": "X token",
+            "meaning": "marks your 2nd action; that action is locked next turn"
+          },
+          {
+            "term": "Peek",
+            "meaning": "look at a hidden card without revealing it"
+          }
+        ]
+      }
     }
   },
-  "retries": {},
+  "retries": {
+    "variations": 3
+  },
   "finished": [
     "welcome",
     "sketches",
     "sketch-prep",
     "sketch-build",
-    "sims"
+    "sims",
+    "sketch-due",
+    "sketch-play",
+    "record-sweep",
+    "record-table",
+    "sketch-play-gdd",
+    "order",
+    "order-save",
+    "rules-ask",
+    "rules-research",
+    "flow",
+    "flow-rb",
+    "flow-check",
+    "flow-check-rb",
+    "flow-check-gdd",
+    "sections",
+    "sections-rb",
+    "rules-done"
   ],
-  "skipped": [],
-  "blocked": null,
-  "startedAt": 1794722085263,
+  "skipped": [
+    "sketch-due"
+  ],
+  "blocked": {
+    "step": "variations",
+    "why": "the check node design.mjs said: ✘ S02 Action picker is a feel sketch, and the core loop hasn't been kept (it missed and was moved on from): feel sketches wait for a core loop that works; list numbers questions only, or none; S03 Barter drop is a feel sketch, and the core loop hasn't been kept (it missed and was moved on from): feel sketches wait for a core loop that works; list numbers questions only, or none; S05 Rival's turn is a feel sketch, and the core loop hasn't been kept (it missed and was moved on from): feel sketches wait for a core loop that works; list numbers questions only, or none; S04 Trap reveal is a feel sk…"
+  },
+  "startedAt": 1796779399403,
   "given": {},
   "entered": null,
   "said": {
-    "step": "sketch-play",
+    "step": "variations",
     "lines": [
-      "design.sketch.ready",
-      "design.sketch.answered"
+      "design.sketches",
+      "design.sketches.list",
+      "design.sketches.order"
     ]
   },
-  "opened": "sketch-play",
-  "shownOpening": "sketches",
+  "opened": "variations",
+  "shownOpening": "variations",
   "flow": null,
-  "ask": {
-    "step": "sketch-play",
-    "line": "design.sketch.answered",
-    "text": "Did S02 answer the question?"
-  },
+  "ask": null,
   "boxes": [],
   "back": null,
-  "activeAt": 1794723151744,
+  "activeAt": 1796779591210,
   "lastAsk": {
-    "step": "sketch-play",
+    "step": "variations",
     "lines": [
-      "design.sketch.answered"
+      "design.sketches.order"
     ]
-  }
+  },
+  "waitFor": null,
+  "lastBox": {
+    "step": "variations",
+    "line": "design.sketches.order",
+    "slots": {}
+  },
+  "sketchWait": null,
+  "sketchValues": {
+    "S02": {
+      "now": {
+        "buttonSize": 110,
+        "lockedLook": 0,
+        "pickerPos": 0,
+        "confirm": 0
+      },
+      "presets": []
+    },
+    "S03": {
+      "now": {
+        "layout": 1,
+        "onlyAllowed": 1,
+        "labels": 0,
+        "cardSize": 220
+      },
+      "presets": []
+    }
+  },
+  "recordResweep": [
+    "record-sweep",
+    "record-table"
+  ],
+  "recordAsk": 0
 }
